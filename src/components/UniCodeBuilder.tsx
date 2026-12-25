@@ -79,18 +79,17 @@ export default function UniCodeBuilder({
     URL.revokeObjectURL(url);
   };
 
-  const handleShareWhatsApp = () => {
-    const text =
-      studentInput && results
-        ? buildWhatsAppSummary(studentInput, results, selectedCourses)
-        : [
-            `📋 *My UGC Uni-Code Preference List (${selectedCourses.length}):*`,
-            ...selectedCourses.map(
-              (c, idx) => `${idx + 1}. *${c.uniCode}* — ${c.name.en} (${c.university.en})`
-            ),
-          ].join('\n');
-    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
-  };
+  const whatsappText =
+    studentInput && results
+      ? buildWhatsAppSummary(studentInput, results, selectedCourses)
+      : [
+          `📋 *My UGC Uni-Code Preference List (${selectedCourses.length}):*`,
+          ...selectedCourses.map(
+            (c, idx) => `${idx + 1}. *${c.uniCode}* — ${c.name.en} (${c.university.en})`
+          ),
+        ].join('\n');
+
+  const whatsappUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(whatsappText)}`;
 
   return (
     <div className="space-y-5">
@@ -146,14 +145,15 @@ export default function UniCodeBuilder({
 
           {selectedCourses.length > 0 && (
             <div className="flex flex-wrap items-center gap-2 print:hidden">
-              <button
-                type="button"
-                onClick={handleShareWhatsApp}
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-[#1FAF5B] px-4 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-[#19964D]"
               >
                 <Share2 className="h-3.5 w-3.5" />
                 WhatsApp
-              </button>
+              </a>
               <button
                 type="button"
                 onClick={handleExportCsv}

@@ -107,10 +107,9 @@ export default function CourseResults({
     }
   };
 
-  const handleShareWhatsApp = () => {
-    const text = buildWhatsAppSummary(studentInput, results, selectedCourses);
-    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
-  };
+  const whatsappUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(
+    buildWhatsAppSummary(studentInput, results, selectedCourses)
+  )}`;
 
   const renderCourseCard = (course: MatchedUGCCourse) => {
     const isAdded = selectedUniCodes.includes(course.uniCode);
@@ -479,14 +478,15 @@ export default function CourseResults({
             )}
           </button>
 
-          <button
-            type="button"
-            onClick={handleShareWhatsApp}
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full bg-[#1FAF5B] px-4 py-1.5 text-xs font-semibold text-white shadow-sm transition hover:bg-[#19964D]"
           >
             <Share2 className="h-3.5 w-3.5" />
             WhatsApp
-          </button>
+          </a>
         </div>
       </div>
 
