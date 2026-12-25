@@ -1,0 +1,429 @@
+[
+  {
+    "id": "nts-nursing",
+    "institution": {
+      "en": "Ministry of Health — Nursing Training Schools (NTS)",
+      "si": "සෞඛ්‍ය අමාත්‍යාංශය — හෙද විදුහල් (NTS)",
+      "ta": "சுகாதார அமைச்சு — தாதியர் பயிற்சிப் பாடசாலைகள் (NTS)"
+    },
+    "programName": {
+      "en": "Diploma in Nursing (Government)",
+      "si": "රජයේ හෙද ඩිප්ලෝමාව",
+      "ta": "அரச தாதியர் டிப்ளோமா"
+    },
+    "category": "Medicine & Healthcare",
+    "fundingType": "FREE_WITH_STIPEND",
+    "costBreakdown": {
+      "tuition": "Rs. 0 (100% Free)",
+      "stipend": "~Rs. 30,000+ / month allowance during training",
+      "extraCosts": "Uniforms & hostel/living basics"
+    },
+    "bondDetails": {
+      "en": "Free training + monthly stipend + permanent government nursing job. Requires a 10-year service bond.",
+      "si": "නොමිලේ පුහුණුව + මාසික දීමනාව + ස්ථිර රජයේ රැකියාව. වසර 10ක සේවා ගිවිසුමක් අවශ්‍ය වේ.",
+      "ta": "இலவச பயிற்சி + மாதாந்த கொடுப்பனவு + நிரந்தர அரச வேலை. 10 ஆண்டு சேவை ஒப்பந்தம் தேவை."
+    },
+    "eligibleStreams": ["BIOLOGICAL_SCIENCE", "PHYSICAL_SCIENCE"],
+    "minALPasses": 3,
+    "subjectRules": [{ "olRequirements": { "english": "C", "maths": "C", "science": "C" } }],
+    "ageLimit": 28,
+    "description": {
+      "en": "3-year full-time nursing diploma in English medium. District-based Z-score selection—much more accessible than UGC BSc Nursing cutoffs.",
+      "si": "ඉංග්‍රීසි මාධ්‍යයෙන් වසර 3ක පූර්ණ කාලීන හෙද ඩිප්ලෝමාව. දිස්ත්‍රික් Z-ලකුණු පදනම මත තෝරා ගැනේ.",
+      "ta": "ஆங்கில மொழிமூல 3 ஆண்டு முழுநேர தாதியர் டிப்ளோமா. மாவட்ட Z-புள்ளி அடிப்படையில் தெரிவு செய்யப்படும்."
+    },
+    "officialUrl": "https://www.health.gov.lk",
+    "intakeWindow": "Gazette notification (Annual)"
+  },
+  {
+    "id": "moh-paramedical",
+    "institution": {
+      "en": "Ministry of Health — Paramedical & PSM Training",
+      "si": "සෞඛ්‍ය අමාත්‍යාංශය — පරිපූරක වෛද්‍ය සහ සෞඛ්‍ය සේවා පුහුණුව",
+      "ta": "சுகாதார அமைச்சு — துணை மருத்துவப் பயிற்சிகள்"
+    },
+    "programName": {
+      "en": "PHI, Dental Technician, Dispenser, ECG/EEG, Health Entomology",
+      "si": "මහජන සෞඛ්‍ය පරීක්ෂක (PHI), දන්ත කාර්මික, ඖෂධ සංයෝජක, ECG/EEG",
+      "ta": "பொது சுகாதார பரிசோதகர் (PHI), பல் தொழில்நுட்பவியலாளர், மருந்து விநியோகிப்பாளர்"
+    },
+    "category": "Medicine & Healthcare",
+    "fundingType": "FREE_WITH_STIPEND",
+    "costBreakdown": {
+      "tuition": "Rs. 0 (100% Free)",
+      "stipend": "Monthly government training allowance",
+      "extraCosts": "Minimal registration/living costs"
+    },
+    "bondDetails": {
+      "en": "Free government training with monthly allowance and permanent public-sector placement upon completion.",
+      "si": "මාසික දීමනාවක් සහිත නොමිලේ රජයේ පුහුණුව සහ ස්ථිර රජයේ පත්වීම.",
+      "ta": "மாதாந்த கொடுப்பனவுடன் இலவச அரச பயிற்சி மற்றும் நிரந்தர அரச நியமனம்."
+    },
+    "eligibleStreams": ["BIOLOGICAL_SCIENCE", "PHYSICAL_SCIENCE"],
+    "minALPasses": 3,
+    "ageLimit": 28,
+    "description": {
+      "en": "High-demand government healthcare diplomas for Bio and Maths A/L students with direct Ministry of Health employment.",
+      "si": "ජීව විද්‍යා සහ ගණිත අංශයේ සිසුන් සඳහා සෘජු රජයේ රැකියා සහිත සෞඛ්‍ය ඩිප්ලෝමා.",
+      "ta": "உயிரியல் மற்றும் கணிதப் பிரிவு மாணவர்களுக்கான நேரடி அரச வேலைவாய்ப்பு கொண்ட சுகாதார டிப்ளோமாக்கள்."
+    },
+    "officialUrl": "https://www.health.gov.lk",
+    "intakeWindow": "Gazette notification"
+  },
+  {
+    "id": "kdu-cadet",
+    "institution": {
+      "en": "General Sir John Kotelawala Defence University (KDU)",
+      "si": "ජෙනරාල් ශ්‍රීමත් ජෝන් කොතලාවල ආරක්ෂක විශ්වවිද්‍යාලය (KDU)",
+      "ta": "ஜெனரல் சேர் ஜோன் கொத்தலாவல பாதுகாப்புப் பல்கலைக்கழகம் (KDU)"
+    },
+    "programName": {
+      "en": "Officer Cadet Degree Programs (Medicine, Engineering, Nursing, IT, Law, Management)",
+      "si": "කැඩෙට් නිලධාරී උපාධි වැඩසටහන් (වෛද්‍ය, ඉංජිනේරු, හෙද, තොරතුරු තාක්ෂණ, නීති)",
+      "ta": "அதிகாரி கெடெட் பட்டப்படிப்புகள் (மருத்துவம், பொறியியல், தாதியர், தகவல் தொழில்நுட்பம், சட்டம்)"
+    },
+    "category": "State & Defence Universities",
+    "fundingType": "FREE_WITH_BOND",
+    "costBreakdown": {
+      "tuition": "Rs. 0 (100% Free + Board & Lodging)",
+      "stipend": "Paid Officer Cadet salary during degree",
+      "extraCosts": "None (Tri-Forces funded)"
+    },
+    "freeEducationWarning": "Registering as an enlisted KDU Officer Cadet makes you ineligible for UGC State Universities later (UGC Section 1.7).",
+    "bondDetails": {
+      "en": "100% free degree + paid officer cadet training. Requires military/medical fitness, unmarried status, and Tri-Forces service commitment.",
+      "si": "100% නොමිලේ උපාධිය + වැටුප් සහිත පුහුණුව. ත්‍රිවිධ හමුදා සේවා ගිවිසුම සහ ශාරීරික යෝග්‍යතාවය අවශ්‍ය වේ.",
+      "ta": "100% இலவச பட்டம் + சம்பளத்துடன் கூடிய பயிற்சி. முப்படை சேவை ஒப்பந்தம் மற்றும் உடற்தகுதி அவசியம்."
+    },
+    "eligibleStreams": ["PHYSICAL_SCIENCE", "BIOLOGICAL_SCIENCE", "COMMERCE", "ARTS", "ENGINEERING_TECH", "BIOSYSTEMS_TECH"],
+    "minALPasses": 3,
+    "subjectRules": [{ "olRequirements": { "english": "C" } }],
+    "ageLimit": 22,
+    "description": {
+      "en": "UGC-recognized state degrees across multiple streams for Sri Lankan citizens aged 18–22 with ≥30 marks in the Common General Test.",
+      "si": "වයස අවුරුදු 18–22 අතර සාමාන්‍ය පොදු පරීක්ෂණයට ලකුණු 30+ ලබාගත් සිසුන් සඳහා රාජ්‍ය උපාධි.",
+      "ta": "18–22 வயதுக்குட்பட்ட, பொதுப் பரீட்சையில் 30+ புள்ளிகள் பெற்ற மாணவர்களுக்கான அரச பட்டங்கள்."
+    },
+    "officialUrl": "https://www.kdu.ac.lk",
+    "intakeWindow": "Annual (Usually Feb–Apr)"
+  },
+  {
+    "id": "kdu-non-payment-nursing",
+    "institution": {
+      "en": "General Sir John Kotelawala Defence University (KDU)",
+      "si": "කොතලාවල ආරක්ෂක විශ්වවිද්‍යාලය (KDU) — ගාස්තු රහිත",
+      "ta": "கொத்தலாவல பாதுகாப்புப் பல்கலைக்கழகம் (KDU) — கட்டணமற்ற பிரிவு"
+    },
+    "programName": {
+      "en": "BSc (Hons) in Nursing — Non-Payment Basis",
+      "si": "හෙද විද්‍යාවේදී ගෞරව උපාධිය (BSc Nursing) — ගාස්තු රහිත",
+      "ta": "தாதியர் இளமானிப் பட்டம் (BSc Nursing) — கட்டணமற்ற அடிப்படையில்"
+    },
+    "category": "Medicine & Healthcare",
+    "fundingType": "FREE_WITH_BOND",
+    "costBreakdown": {
+      "tuition": "Rs. 0 (Tuition-Free)",
+      "stipend": "None (Day scholar / self-accommodation)",
+      "extraCosts": "Nominal registration & refundable library deposit"
+    },
+    "bondDetails": {
+      "en": "Tuition-free state degree under a government surety bond (2 guarantors required). Only nominal registration/library deposits apply.",
+      "si": "රජයේ ඇප ගිවිසුමක් යටතේ උපාධි ගාස්තු රහිතයි (ඇපකරුවන් දෙදෙනෙකු අවශ්‍යයි). ලියාපදිංචි ගාස්තු පමණක් අදාළ වේ.",
+      "ta": "அரச பிணை ஒப்பந்தத்தின் கீழ் கல்விக் கட்டணம் இலவசம் (2 பிணையாளிகள் தேவை). பதிவு கட்டணம் மட்டுமே."
+    },
+    "eligibleStreams": ["BIOLOGICAL_SCIENCE"],
+    "minALPasses": 3,
+    "ageLimit": 25,
+    "description": {
+      "en": "4-year BSc Honours Nursing degree at KDU Werahera / Ratmalana without tuition fees for eligible Biological Science students.",
+      "si": "ජීව විද්‍යා සිසුන් සඳහා KDU හි උපාධි ගාස්තු රහිත වසර 4ක හෙද ගෞරව උපාධිය.",
+      "ta": "உயிரியல் மாணவர்களுக்கான KDU இன் கட்டணமற்ற 4 ஆண்டு தாதியர் கௌரவப் பட்டம்."
+    },
+    "officialUrl": "https://www.kdu.ac.lk",
+    "intakeWindow": "Annual Intake"
+  },
+  {
+    "id": "kdu-day-scholar",
+    "institution": {
+      "en": "General Sir John Kotelawala Defence University (KDU)",
+      "si": "කොතලාවල ආරක්ෂක විශ්වවිද්‍යාලය (KDU) — Day Scholar",
+      "ta": "கொத்தலாவல பாதுகாப்புப் பல்கலைக்கழகம் (KDU) — Day Scholar"
+    },
+    "programName": {
+      "en": "Day Scholar Civilian Degrees (Nursing, Pharmacy, IT, Engineering, Architecture, Law)",
+      "si": "සිවිල් සිසුන් සඳහා උපාධි (හෙද, ඖෂධවේදය, තොරතුරු තාක්ෂණ, ඉංජිනේරු, නීති)",
+      "ta": "சிவில் மாணவர்களுக்கான பட்டங்கள் (தாதியர், மருந்தியல், IT, பொறியியல், சட்டம்)"
+    },
+    "category": "State & Defence Universities",
+    "fundingType": "FEE_PAYING",
+    "costBreakdown": {
+      "tuition": "~Rs. 1.2M – 2.5M total (varies by degree; paid per semester)",
+      "stipend": "None",
+      "extraCosts": "Registration & exam fees"
+    },
+    "eligibleStreams": ["PHYSICAL_SCIENCE", "BIOLOGICAL_SCIENCE", "COMMERCE", "ARTS", "ENGINEERING_TECH", "BIOSYSTEMS_TECH"],
+    "minALPasses": 3,
+    "description": {
+      "en": "Fee-paying civilian degrees at a state university with no military service bond or upper age limit.",
+      "si": "හමුදා ගිවිසුමකින් තොරව ගෙවීම් පදනම මත රාජ්‍ය විශ්වවිද්‍යාල උපාධියක් හැදෑරීමේ අවස්ථාව.",
+      "ta": "இராணுவ ஒப்பந்தம் இன்றி கட்டண அடிப்படையில் அரச பல்கலைக்கழகப் பட்டம் பெறும் வாய்ப்பு."
+    },
+    "officialUrl": "https://www.kdu.ac.lk",
+    "intakeWindow": "Annual Intake"
+  },
+  {
+    "id": "ifsls-loan",
+    "institution": {
+      "en": "Ministry of Higher Education (IFSLS)",
+      "si": "උසස් අධ්‍යාපන අමාත්‍යාංශය (පොලී රහිත ශිෂ්‍ය ණය යෝජනා ක්‍රමය)",
+      "ta": "உயர்கல்வி அமைச்சு (வட்டி இல்லாத மாணவர் கடன் திட்டம்)"
+    },
+    "programName": {
+      "en": "Interest-Free Student Loan Scheme (SLIIT, NSBM, CINEC, Horizon, KIU, SLTC, ICBT)",
+      "si": "පොලී රහිත රජයේ ශිෂ්‍ය ණය උපාධි (SLIIT, NSBM, CINEC, Horizon, KIU, SLTC)",
+      "ta": "வட்டி இல்லாத அரச மாணவர் கடன் பட்டங்கள் (SLIIT, NSBM, CINEC, Horizon, KIU)"
+    },
+    "category": "Government Loan Degrees",
+    "fundingType": "GOVT_INTEREST_FREE_LOAN",
+    "costBreakdown": {
+      "tuition": "Loan covers Rs. 800,000 – 1,500,000 (0% interest for 12 yrs)",
+      "stipend": "Optional living stipend loan (~Rs. 75,000/yr)",
+      "extraCosts": "Check if institute's total fee exceeds loan cap (balance paid out-of-pocket)"
+    },
+    "bondDetails": {
+      "en": "Government pays 100% of interest for 12 years (4 years study + 1 year grace + 7 years repayment). Requires 2 guarantors.",
+      "si": "වසර 12ක් සඳහා 100% පොලිය රජය ගෙවයි (අධ්‍යයන වසර 4 + සහන කාලය 1 + ගෙවීමේ වසර 7).",
+      "ta": "12 ஆண்டுகளுக்கு 100% வட்டியை அரசாங்கம் செலுத்தும் (கல்வி 4 + சலுகை 1 + மீளச்செலுத்தல் 7)."
+    },
+    "eligibleStreams": ["PHYSICAL_SCIENCE", "BIOLOGICAL_SCIENCE", "COMMERCE", "ARTS", "ENGINEERING_TECH", "BIOSYSTEMS_TECH", "COMMON"],
+    "minALPasses": 3,
+    "subjectRules": [{ "olRequirements": { "english": "S" } }],
+    "ageLimit": 25,
+    "description": {
+      "en": "Open to students with 3 'S' passes in one sitting and ≥30 marks in Common General Test across 16+ approved private universities.",
+      "si": "එක් වරකින් A/L 'S' සාමාර්ථ 3ක් සහ සාමාන්‍ය පොදු පරීක්ෂණයට ලකුණු 30+ ලබාගත් සිසුන් සඳහා.",
+      "ta": "ஒரே அமர்வில் 3 'S' சித்திகள் மற்றும் பொதுப் பரீட்சையில் 30+ புள்ளிகள் பெற்ற மாணவர்களுக்கு."
+    },
+    "officialUrl": "https://studentloans.mohe.gov.lk",
+    "intakeWindow": "Annual (Post A/L Results)"
+  },
+  {
+    "id": "sliate-hnd",
+    "institution": {
+      "en": "SLIATE — Advanced Technological Institutes (ATI)",
+      "si": "ශ්‍රී ලංකා උසස් තාක්ෂණ අධ්‍යාපන ආයතනය (SLIATE / ATI)",
+      "ta": "இலங்கை உயர் தொழில்நுட்ப கல்வி நிறுவனம் (SLIATE / ATI)"
+    },
+    "programName": {
+      "en": "Higher National Diplomas (HNDIT, HNDA, HNDE, HND English, HNDM, HNDTHM, HNDQS)",
+      "si": "උසස් ජාතික ඩිප්ලෝමා (HNDIT, HNDA, HNDE, ඉංග්‍රීසි, කළමනාකරණ, ප්‍රමාණ සමීක්ෂණ)",
+      "ta": "உயர் தேசிய டிப்ளோமாக்கள் (HNDIT, HNDA, HNDE, ஆங்கிலம், முகாமைத்துவம்)"
+    },
+    "category": "State Diplomas & Technical",
+    "fundingType": "FREE",
+    "costBreakdown": {
+      "tuition": "Rs. 0 (100% Free Full-Time Day)",
+      "stipend": "Mahapola / Bursary eligible for qualifying families",
+      "extraCosts": "Nominal registration (~Rs. 2,000–5,000)"
+    },
+    "freeEducationWarning": "2nd-Shy Warning: Registering for a 3-year full-time SLIATE HND disqualifies you from future UGC admission unless withdrawn within 60 days (UGC Section 1.7).",
+    "eligibleStreams": ["PHYSICAL_SCIENCE", "BIOLOGICAL_SCIENCE", "COMMERCE", "ARTS", "ENGINEERING_TECH", "BIOSYSTEMS_TECH", "COMMON"],
+    "minALPasses": 3,
+    "description": {
+      "en": "100% free state NVQ Level 6 equivalent diplomas offered across 19 ATIs islandwide. HNDA is recognized as equivalent to a B.Com degree.",
+      "si": "දිවයින පුරා ATI ආයතන 19ක නොමිලේ පිරිනමන NVQ 6 මට්ටමේ රාජ්‍ය ඩිප්ලෝමා.",
+      "ta": "நாடு முழுவதும் உள்ள 19 ATI நிறுவனங்களில் இலவசமாக வழங்கப்படும் NVQ 6 நிலை அரச டிப்ளோமாக்கள்."
+    },
+    "officialUrl": "https://www.sliate.ac.lk",
+    "intakeWindow": "Annual"
+  },
+  {
+    "id": "univotec-btech",
+    "institution": {
+      "en": "University of Vocational Technology (UNIVOTEC) & University Colleges",
+      "si": "වෘත්තීය තාක්ෂණ විශ්වවිද්‍යාලය (UNIVOTEC) සහ විශ්වවිද්‍යාල විද්‍යාල",
+      "ta": "தொழில்நுட்பப் பல்கலைக்கழகம் (UNIVOTEC) மற்றும் பல்கலைக்கழகக் கல்லூரிகள்"
+    },
+    "programName": {
+      "en": "17 State B.Tech / B.Eng.Tech Degrees & 24 NVQ Level 5/6 Diplomas",
+      "si": "රාජ්‍ය B.Tech / B.Eng.Tech උපාධි 17 සහ NVQ 5/6 ඩිප්ලෝමා 24",
+      "ta": "17 அரச B.Tech பட்டங்கள் மற்றும் 24 NVQ 5/6 டிப்ளோமாக்கள்"
+    },
+    "category": "Technology & Vocational",
+    "fundingType": "FREE",
+    "costBreakdown": {
+      "tuition": "Rs. 0 (Free Weekday State Degrees)",
+      "stipend": "Bursary available for eligible students",
+      "extraCosts": "Weekend/part-time streams charge affordable state fees"
+    },
+    "freeEducationWarning": "2nd-Shy Warning: Registering for a free UNIVOTEC degree or 3-year University College diploma permanently disqualifies future UGC admission (UGC Section 1.7).",
+    "eligibleStreams": ["PHYSICAL_SCIENCE", "BIOLOGICAL_SCIENCE", "COMMERCE", "ARTS", "ENGINEERING_TECH", "BIOSYSTEMS_TECH", "COMMON"],
+    "minALPasses": 3,
+    "description": {
+      "en": "Free weekday state degrees in Software Tech, Network Tech, Film & TV, Mechatronics, Hotel Mgmt, and Quantity Surveying, plus 6 regional University Colleges.",
+      "si": "මෘදුකාංග, ජාලකරණ, චිත්‍රපට හා රූපවාහිනී, හෝටල් කළමනාකරණ ඇතුළු නොමිලේ රාජ්‍ය B.Tech උපාධි.",
+      "ta": "மென்பொருள், வலையமைப்பு, திரைப்படம் & தொலைக்காட்சி, ஹோட்டல் முகாமைத்துவம் உள்ளிட்ட இலவச அரச B.Tech பட்டங்கள்."
+    },
+    "officialUrl": "https://univotec.ac.lk",
+    "intakeWindow": "Annual"
+  },
+  {
+    "id": "ncoe-vidyapeeta",
+    "institution": {
+      "en": "National Colleges of Education (NCoE / Vidyapeeta)",
+      "si": "ජාතික අධ්‍යාපන විද්‍යාපීඨ (විද්‍යාපීඨ)",
+      "ta": "தேசிய கல்வியியற் கல்லூரிகள் (NCoE)"
+    },
+    "programName": {
+      "en": "National Diploma in Teaching (NDT) — Sinhala, Tamil & English Medium",
+      "si": "ජාතික ශික්ෂණ විද්‍යා ඩිප්ලෝමාව (ගුරු පුහුණුව)",
+      "ta": "தேசிய கற்பித்தல் டிப்ளோமா (ஆசிரியர் பயிற்சி)"
+    },
+    "category": "Education & Teaching",
+    "fundingType": "FREE_WITH_BOND",
+    "costBreakdown": {
+      "tuition": "Rs. 0 (Free Residential Training)",
+      "stipend": "Monthly meal/internship allowance during 3rd year",
+      "extraCosts": "Minimal residential & uniform basics"
+    },
+    "freeEducationWarning": "2nd-Shy Warning: Registering at a National College of Education disqualifies you from UGC State University admission later (UGC Section 1.7).",
+    "bondDetails": {
+      "en": "Free 3-year residential training (2 years college + 1 year internship) with direct permanent government teaching appointment.",
+      "si": "නොමිලේ වසර 3ක නේවාසික පුහුණුව සහ ස්ථිර රජයේ ගුරු පත්වීම.",
+      "ta": "இலவச 3 ஆண்டு விடுதிப் பயிற்சி மற்றும் நிரந்தர அரச ஆசிரியர் நியமனம்."
+    },
+    "eligibleStreams": ["PHYSICAL_SCIENCE", "BIOLOGICAL_SCIENCE", "COMMERCE", "ARTS", "ENGINEERING_TECH", "BIOSYSTEMS_TECH"],
+    "minALPasses": 3,
+    "ageLimit": 25,
+    "description": {
+      "en": "19 National Colleges islandwide offering Science, Maths, IT, English, Primary, Commerce, and Arts teaching diplomas.",
+      "si": "දිවයින පුරා විද්‍යාපීඨ 19ක විද්‍යා, ගණිත, IT, ඉංග්‍රීසි, ප්‍රාථමික සහ වාණිජ ගුරු පුහුණුව.",
+      "ta": "நாடு முழுவதும் உள்ள 19 கல்லூரிகளில் விஞ்ஞானம், கணிதம், IT, ஆங்கிலம் மற்றும் ஆரம்பக் கல்வி ஆசிரியர் பயிற்சி."
+    },
+    "officialUrl": "https://ncoe.moe.gov.lk",
+    "intakeWindow": "Gazette notification"
+  },
+  {
+    "id": "itum-ndt",
+    "institution": {
+      "en": "Institute of Technology, University of Moratuwa (ITUM)",
+      "si": "මොරටුව විශ්වවිද්‍යාලයීය තාක්ෂණ ආයතනය (ITUM)",
+      "ta": "மொரட்டுவ பல்கலைக்கழக தொழில்நுட்ப நிறுவனம் (ITUM)"
+    },
+    "programName": {
+      "en": "National Diploma in Technology (NDT) — Engineering & IT",
+      "si": "ජාතික තාක්ෂණ ඩිප්ලෝමාව (NDT)",
+      "ta": "தேசிய தொழில்நுட்ப டிப்ளோமா (NDT)"
+    },
+    "category": "Engineering",
+    "fundingType": "FREE",
+    "costBreakdown": {
+      "tuition": "Rs. 0 (100% Free State Diploma)",
+      "stipend": "Mahapola / Bursary eligible + paid 1-year industrial training",
+      "extraCosts": "Nominal registration fees"
+    },
+    "freeEducationWarning": "2nd-Shy Warning: Registering as an internal ITUM student disqualifies you from future UGC admission (UGC Section 1.7).",
+    "eligibleStreams": ["PHYSICAL_SCIENCE"],
+    "minALPasses": 3,
+    "subjectRules": [
+      { "requiredAll": ["Combined Mathematics", "Physics", "Chemistry"] },
+      { "requiredAll": ["Combined Mathematics", "Physics", "ICT"] }
+    ],
+    "description": {
+      "en": "Prestigious 3-year free state engineering diploma (Civil, Mechanical, Electrical, Chemical, IT, Marine, Textile) with strong industry demand.",
+      "si": "ඉංජිනේරු සහ IT ක්ෂේත්‍රවල ඉහළ පිළිගැනීමක් ඇති නොමිලේ වසර 3ක රාජ්‍ය ඩිප්ලෝමාව.",
+      "ta": "பொறியியல் மற்றும் IT துறைகளில் அதிக மதிப்புடைய 3 ஆண்டு இலவச அரச டிப்ளோமா."
+    },
+    "officialUrl": "https://itum.mrt.ac.lk",
+    "intakeWindow": "Annual (Aptitude/Selection Test)"
+  },
+  {
+    "id": "ocean-university",
+    "institution": {
+      "en": "Ocean University of Sri Lanka (OCUSL)",
+      "si": "ශ්‍රී ලංකා සාගර විශ්වවිද්‍යාලය",
+      "ta": "இலங்கை சமுத்திரப் பல்கலைக்கழகம்"
+    },
+    "programName": {
+      "en": "BSc Degrees & NVQ 5/6 Diplomas (Maritime Logistics, Marine Eng, Aquaculture, Seafood Tech)",
+      "si": "සාගර ඉංජිනේරු, සමුද්‍රීය සැපයුම් කළමනාකරණ, ජලජීවී වගා උපාධි සහ ඩිප්ලෝමා",
+      "ta": "கடல்சார் பொறியியல், தளவாட முகாமைத்துவம், மீன்வளர்ப்பு பட்டங்கள் மற்றும் டிப்ளோமாக்கள்"
+    },
+    "category": "State & Defence Universities",
+    "fundingType": "FREE",
+    "costBreakdown": {
+      "tuition": "Rs. 0 (Free State Degrees)",
+      "stipend": "Bursary eligible",
+      "extraCosts": "Nominal registration & sea-training certificates if applicable"
+    },
+    "freeEducationWarning": "2nd-Shy Warning: Registering for a free Ocean University degree disqualifies future UGC admission (UGC Section 1.7).",
+    "eligibleStreams": ["PHYSICAL_SCIENCE", "BIOLOGICAL_SCIENCE", "COMMERCE", "ENGINEERING_TECH", "BIOSYSTEMS_TECH"],
+    "minALPasses": 3,
+    "description": {
+      "en": "State university offering specialized maritime, coastal, and fisheries degrees and diplomas outside the standard UGC cutoffs.",
+      "si": "සාගර හා ධීවර ක්ෂේත්‍රයට අදාළ රාජ්‍ය උපාධි සහ NVQ ඩිප්ලෝමා.",
+      "ta": "கடல்சார் மற்றும் மீன்பிடித் துறைக்கான சிறப்பு அரச பட்டங்கள் மற்றும் NVQ டிப்ளோமாக்கள்."
+    },
+    "officialUrl": "https://www.ocu.ac.lk",
+    "intakeWindow": "Annual"
+  },
+  {
+    "id": "law-college",
+    "institution": {
+      "en": "Sri Lanka Law College",
+      "si": "ශ්‍රී ලංකා නීති විද්‍යාලය",
+      "ta": "இலங்கை சட்டக் கல்லூரி"
+    },
+    "programName": {
+      "en": "Attorney-at-Law Qualification (Direct Entrance Exam)",
+      "si": "නීතිඥ සුදුසුකම (සෘජු ප්‍රවේශ විභාගය)",
+      "ta": "சட்டத்தரணி தகுதி (நேரடி நுழைவுப் பரீட்சை)"
+    },
+    "category": "Law & Humanities",
+    "fundingType": "FEE_PAYING",
+    "costBreakdown": {
+      "tuition": "Low state tuition (~Rs. 50,000–100,000 total across 3 years)",
+      "stipend": "None (can work/apprentice in final phase)",
+      "extraCosts": "Entrance exam & exam registration fees"
+    },
+    "eligibleStreams": ["PHYSICAL_SCIENCE", "BIOLOGICAL_SCIENCE", "COMMERCE", "ARTS", "ENGINEERING_TECH", "BIOSYSTEMS_TECH", "COMMON"],
+    "minALPasses": 3,
+    "subjectRules": [{ "olRequirements": { "english": "C" } }],
+    "description": {
+      "en": "Open to any stream via the Law College Entrance Examination (requires 2 'C' and 1 'S' at A/L + O/L English 'C'). Low state tuition.",
+      "si": "ඕනෑම විෂය ධාරාවකින් A/L 'C' 2ක් සහ 'S' 1ක් සහිතව ප්‍රවේශ විභාගය හරහා නීතිඥයෙකු වීමේ මග.",
+      "ta": "எந்தப் பிரிவிலும் 2 'C' மற்றும் 1 'S' சித்திகளுடன் நுழைவுப் பரீட்சை மூலம் சட்டத்தரணியாகும் வாய்ப்பு."
+    },
+    "officialUrl": "https://www.sllc.ac.lk",
+    "intakeWindow": "Annual Entrance Exam"
+  },
+  {
+    "id": "ousl-external",
+    "institution": {
+      "en": "Open University (OUSL) & State External Degrees (UCSC/UOM BIT, SJP, Kelaniya)",
+      "si": "විවෘත විශ්වවිද්‍යාලය (OUSL) සහ රාජ්‍ය බාහිර උපාධි (BIT, SJP, කැලණිය)",
+      "ta": "திறந்த பல்கலைக்கழகம் (OUSL) மற்றும் அரச வெளிவாரிப் பட்டங்கள் (BIT, SJP, களனி)"
+    },
+    "programName": {
+      "en": "State External & Open Degrees (BIT, BSc, B.Com, BA, LLB, B.Eng)",
+      "si": "රාජ්‍ය බාහිර සහ විවෘත උපාධි (BIT, BSc, B.Com, BA, LLB, ඉංජිනේරු)",
+      "ta": "அரச வெளிவாரி மற்றும் திறந்த பட்டங்கள் (BIT, BSc, B.Com, BA, LLB)"
+    },
+    "category": "Open & External Degrees",
+    "fundingType": "FEE_PAYING",
+    "costBreakdown": {
+      "tuition": "~Rs. 150,000 – 450,000 total (pay per credit/year)",
+      "stipend": "Work-friendly (part-time / weekend)",
+      "extraCosts": "Safe to follow while preparing for a 2nd shy!"
+    },
+    "eligibleStreams": ["PHYSICAL_SCIENCE", "BIOLOGICAL_SCIENCE", "COMMERCE", "ARTS", "ENGINEERING_TECH", "BIOSYSTEMS_TECH", "COMMON"],
+    "minALPasses": 3,
+    "description": {
+      "en": "No Z-score cutoff—3 A/L 'S' passes qualify you for UGC-recognized state degrees (like Colombo/Moratuwa BIT or OUSL BSc/LLB) at affordable state fees.",
+      "si": "Z-ලකුණු සීමාවක් නොමැතිව A/L සාමාර්ථ 3න් ලබාගත හැකි UGC පිළිගත් රාජ්‍ය උපාධි.",
+      "ta": "Z-புள்ளி வரம்பு இன்றி 3 A/L சித்திகளுடன் UGC அங்கீகரிக்கப்பட்ட அரச பட்டங்களைப் பெறலாம்."
+    },
+    "officialUrl": "https://www.ou.ac.lk",
+    "intakeWindow": "Annual / Bi-annual"
+  }
+]

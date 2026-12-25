@@ -1,0 +1,388 @@
+'use client';
+
+import React, { useState } from 'react';
+import { ArrowRight, RotateCcw, Info, Loader2, Award } from 'lucide-react';
+import { ALGrade, ALStream, District } from '@/types';
+import {
+  ALL_AL_SUBJECTS,
+  DISTRICTS,
+  SUBJECTS_BY_STREAM,
+  DEFAULT_SUBJECTS,
+  detectStreamForSubjects,
+} from '@/data/subjects';
+import { StudentInput, StudentSubject } from '@/engine/matcher';
+import { useLanguage } from '@/i18n/LanguageContext';
+import SoftSelect from './SoftSelect';
+
+interface Props {
+  onSubmit: (input: StudentInput) => void;
+  onReset: () => void;
+  isSearching?: boolean;
+}
+
+const GRADES: ALGrade[] = ['A', 'B', 'C', 'S'];
+const STREAMS: ALStream[] = [
+  'PHYSICAL_SCIENCE',
+  'BIOLOGICAL_SCIENCE',
+  'COMMERCE',
+  'ARTS',
+  'ENGINEERING_TECH',
+  'BIOSYSTEMS_TECH',
+  'COMMON',
+];
+
+export default function ResultInputForm({
+  onSubmit,
+  onReset,
+  isSearching = false,
+}: Props) {
+  const { t } = useLanguage();
+
+  const [stream, setStream] = useState<ALStream>('PHYSICAL_SCIENCE');
+  const [autoSwitchedToCommon, setAutoSwitchedToCommon] = useState(false);
+  const [district, setDistrict] = useState<District>('COLOMBO');
+  const [zScore, setZScore] = useState<string>('');
+  const [commonGeneralTest, setCommonGeneralTest] = useState<string>('');
+  const [hasExtracurricular, setHasExtracurricular] = useState(false);
+
+  const [subjects, setSubjects] = useState<StudentSubject[]>([
+    { subject: DEFAULT_SUBJECTS.PHYSICAL_SCIENCE[0], grade: 'C' },
+    { subject: DEFAULT_SUBJECTS.PHYSICAL_SCIENCE[1], grade: 'C' },
+    { subject: DEFAULT_SUBJECTS.PHYSICAL_SCIENCE[2], grade: 'S' },
+  ]);
+
+  const [includeOL, setIncludeOL] = useState(false);
+  const [olEnglish, setOlEnglish] = useState<ALGrade>('C');
+  const [olMaths, setOlMaths] = useState<ALGrade>('C');
+  const [olScience, setOlScience] = useState<ALGrade>('C');
+
+  const handleStreamChange = (newStream: ALStream) => {
+    setStream(newStream);
+    setAutoSwitchedToCommon(false);
+    const defs = DEFAULT_SUBJECTS[newStream];
+    setSubjects([
+      { subject: defs[0], grade: subjects[0].grade },
+      { subject: defs[1], grade: subjects[1].grade },
+      { subject: defs[2], grade: subjects[2].grade },
+    ]);
+  };
+
+  const updateSubject = (index: number, field: 'subject' | 'grade', value: string) => {
+    const nextSubjects = subjects.map((item, idx) =>
+      idx === index ? { ...item, [field]: value } : item
+    );
+    setSubjects(nextSubjects);
+
+    if (field === 'subject' && stream !== 'COMMON') {
+      const detected = detectStreamForSubjects(
+        stream,
+        nextSubjects.map((s) => s.subject)
+      );
+      if (detected === 'COMMON') {
+        setStream('COMMON');
+        setAutoSwitchedToCommon(true);
+      }
+    }
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const parsedZ = parseFloat(zScore);
+    if (isNaN(parsedZ)) return;
+
+    const parsedCgt =
+      commonGeneralTest.trim() !== '' ? parseInt(commonGeneralTest, 10) : undefined;
+
+    onSubmit({
+      stream,
+      district,
+      zScore: parsedZ,
+      subjects,
+      commonGeneralTest: parsedCgt !== undefined && !isNaN(parsedCgt) ? parsedCgt : undefined,
+      hasExtracurricular,
+      olGrades: includeOL
+        ? { english: olEnglish, maths: olMaths, science: olScience }
+        : undefined,
+    });
+  };
+
+  const handleReset = () => {
+    setZScore('');
+    setCommonGeneralTest('');
+    setHasExtracurricular(false);
+    setAutoSwitchedToCommon(false);
+    onReset();
+  };
+
+  const primarySubjects = SUBJECTS_BY_STREAM[stream];
+  const primarySet = new Set(primarySubjects);
+  const otherSubjects = ALL_AL_SUBJECTS.filter((s) => !primarySet.has(s));
+
+  const streamOptions = STREAMS.map((s) => ({ value: s, label: t.streams[s] }));
+  const districtOptions = DISTRICTS.map((d) => ({ value: d, label: d }));
+  const gradeOptions = GRADES.map((g) => ({ value: g, label: g }));
+  const subjectGroups = [
+    {
+      label: t.streams[stream],
+      options: primarySubjects.map((s) => ({ value: s, label: s })),
+    },
+    ...(otherSubjects.length > 0
+      ? [
+          {
+            label: 'All Other Official A/L Subjects',
+            options: otherSubjects.map((s) => ({ value: s, label: s })),
+          },
+        ]
+      : []),
+  ];
+
+  return (
+    <form
+      onSubmit={handleSubmit}
+      className="glass-panel rounded-[26px] p-5 sm:p-7"
+    >
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
+        <h2 className="text-lg font-bold tracking-tight text-[#1A172B]">
+          {t.formTitle}
+        </h2>
+        <span className="rounded-full bg-white/75 px-3 py-1 text-[11px] font-semibold text-[#584ED4] shadow-sm">
+          255 Uni-Codes · 25 Districts
+        </span>
+      </div>
+
+      {/* Row 1: Stream, District, Z-Score */}
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <div>
+          <label className="mb-1.5 block text-xs font-semibold text-[#534D6B]">
+            {t.streamLabel}
+          </label>
+          <SoftSelect
+            value={stream}
+            onChange={(val) => handleStreamChange(val as ALStream)}
+            options={streamOptions}
+            ariaLabel={t.streamLabel}
+          />
+        </div>
+
+        <div>
+          <label className="mb-1.5 block text-xs font-semibold text-[#534D6B]">
+            {t.districtLabel}
+          </label>
+          <SoftSelect
+            value={district}
+            onChange={(val) => setDistrict(val as District)}
+            options={districtOptions}
+            searchable
+            ariaLabel={t.districtLabel}
+          />
+        </div>
+
+        <div>
+          <label className="mb-1.5 block text-xs font-semibold text-[#534D6B]">
+            {t.zScoreLabel} *
+          </label>
+          <input
+            type="number"
+            inputMode="decimal"
+            step="0.0001"
+            min="-3"
+            max="4"
+            required
+            placeholder={t.zScorePlaceholder}
+            value={zScore}
+            onChange={(e) => setZScore(e.target.value)}
+            className="input-soft min-h-[46px] w-full rounded-2xl px-3.5 py-2.5 font-mono"
+          />
+        </div>
+      </div>
+
+      {/* Soft Info Banner when auto-switched to Common / Mixed */}
+      {autoSwitchedToCommon && (
+        <div className="mt-4 flex items-start gap-2.5 rounded-2xl border border-white/80 bg-white/55 px-4 py-3 text-xs text-[#3C3570] backdrop-blur-md">
+          <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#6258DC]" />
+          <span>
+            Mixed-stream combination detected — switched to{' '}
+            <strong>{t.streams.COMMON}</strong>. We will match courses using your exact 3 subjects.
+          </span>
+        </div>
+      )}
+
+      {/* Row 2: Exact 3 A/L Subjects & Grades */}
+      <div className="mt-5">
+        <label className="mb-2 block text-xs font-semibold text-[#534D6B]">
+          {t.subjectsLabel}
+        </label>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+          {subjects.map((item, idx) => (
+            <div key={idx} className="flex gap-2">
+              <SoftSelect
+                value={item.subject}
+                onChange={(val) => updateSubject(idx, 'subject', val)}
+                groups={subjectGroups}
+                searchable
+                className="min-w-0 flex-1"
+                ariaLabel={`Subject ${idx + 1}`}
+              />
+              <SoftSelect
+                value={item.grade}
+                onChange={(val) => updateSubject(idx, 'grade', val)}
+                options={gradeOptions}
+                compact
+                className="w-[74px] shrink-0"
+                ariaLabel={`Subject ${idx + 1} grade`}
+              />
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Row 3: Common General Test (Optional) */}
+      <div className="mt-5 border-t border-white/70 pt-5">
+        <div className="max-w-sm">
+          <label className="mb-1.5 block text-xs font-semibold text-[#534D6B]">
+            Common General Test (Optional)
+          </label>
+          <input
+            type="number"
+            inputMode="numeric"
+            min="0"
+            max="100"
+            value={commonGeneralTest}
+            onChange={(e) => setCommonGeneralTest(e.target.value)}
+            placeholder="e.g. 62 (Min 30% for UGC)"
+            className="input-soft min-h-[46px] w-full rounded-2xl px-3.5 py-2.5"
+          />
+        </div>
+      </div>
+
+      {/* Row 4: Tactile Switches — O/L Grades & Extra-Curricular Special Intake */}
+      <div className="mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+        {/* O/L Toggle */}
+        <div className="rounded-2xl border border-white/80 bg-white/50 p-3.5 backdrop-blur-md">
+          <div className="flex items-center justify-between gap-3">
+            <span className="text-xs font-semibold text-[#3C3656]">{t.olToggle}</span>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={includeOL}
+              onClick={() => setIncludeOL((prev) => !prev)}
+              className={`relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-full p-1 transition-colors ${
+                includeOL
+                  ? 'bg-gradient-to-r from-[#8C84F5] to-[#6258DC]'
+                  : 'bg-[#D6D0EA]'
+              }`}
+            >
+              <span
+                className={`h-5 w-5 rounded-full bg-white shadow-md transition-transform ${
+                  includeOL ? 'translate-x-5' : 'translate-x-0'
+                }`}
+              />
+            </button>
+          </div>
+
+          {includeOL && (
+            <div className="mt-3 flex flex-wrap gap-2.5 border-t border-white/70 pt-3">
+              <div className="flex items-center gap-1.5 text-xs">
+                <span className="font-medium text-[#534D6B]">{t.olEnglish}:</span>
+                <SoftSelect
+                  value={olEnglish}
+                  onChange={(val) => setOlEnglish(val as ALGrade)}
+                  options={gradeOptions}
+                  compact
+                  className="w-[68px]"
+                  ariaLabel={t.olEnglish}
+                />
+              </div>
+              <div className="flex items-center gap-1.5 text-xs">
+                <span className="font-medium text-[#534D6B]">{t.olMaths}:</span>
+                <SoftSelect
+                  value={olMaths}
+                  onChange={(val) => setOlMaths(val as ALGrade)}
+                  options={gradeOptions}
+                  compact
+                  className="w-[68px]"
+                  ariaLabel={t.olMaths}
+                />
+              </div>
+              <div className="flex items-center gap-1.5 text-xs">
+                <span className="font-medium text-[#534D6B]">Sci:</span>
+                <SoftSelect
+                  value={olScience}
+                  onChange={(val) => setOlScience(val as ALGrade)}
+                  options={gradeOptions}
+                  compact
+                  className="w-[68px]"
+                  ariaLabel="O/L Science"
+                />
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* Extra-Curricular / Sports Special Intake Toggle (Section 6.2) */}
+        <div className="flex flex-col justify-center rounded-2xl border border-white/80 bg-white/50 p-3.5 backdrop-blur-md">
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex items-start gap-2">
+              <Award className="mt-0.5 h-4 w-4 shrink-0 text-[#6258DC]" />
+              <div>
+                <div className="text-xs font-semibold text-[#3C3656]">
+                  National / International Sports or Extra-Curriculars
+                </div>
+                <div className="text-[11px] text-[#6E6886]">
+                  Unlocks UGC Section 6.2 special intake (-0.2000 Z-score window)
+                </div>
+              </div>
+            </div>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={hasExtracurricular}
+              onClick={() => setHasExtracurricular((prev) => !prev)}
+              className={`relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-full p-1 transition-colors ${
+                hasExtracurricular
+                  ? 'bg-gradient-to-r from-[#8C84F5] to-[#6258DC]'
+                  : 'bg-[#D6D0EA]'
+              }`}
+            >
+              <span
+                className={`h-5 w-5 rounded-full bg-white shadow-md transition-transform ${
+                  hasExtracurricular ? 'translate-x-5' : 'translate-x-0'
+                }`}
+              />
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Primary & Secondary Pill Actions */}
+      <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
+        <button
+          type="submit"
+          disabled={isSearching}
+          className="btn-primary-pill inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full px-7 py-3 text-sm font-semibold disabled:opacity-70 sm:w-auto"
+        >
+          {isSearching ? (
+            <>
+              <Loader2 className="h-4 w-4 animate-spin" />
+              Searching...
+            </>
+          ) : (
+            <>
+              <span>{t.findBtn}</span>
+              <ArrowRight className="h-4 w-4" />
+            </>
+          )}
+        </button>
+
+        <button
+          type="button"
+          onClick={handleReset}
+          className="btn-secondary-pill inline-flex min-h-[46px] w-full items-center justify-center gap-1.5 rounded-full px-5 py-2.5 text-sm font-semibold sm:w-auto"
+        >
+          <RotateCcw className="h-4 w-4" />
+          {t.resetBtn}
+        </button>
+      </div>
+    </form>
+  );
+}
