@@ -28,7 +28,7 @@ body::before {
     radial-gradient(circle at 15% 85%, rgba(255, 226, 186, 0.48) 0%, transparent 46%);
 }
 
-/* Static Frosted Glass Surfaces (No backdrop-filter so floating bars can blur over them) */
+/* Static Frosted Glass Surfaces */
 .glass-panel {
   position: relative;
   background: linear-gradient(
@@ -100,7 +100,7 @@ body::before {
   background: #ffffff;
 }
 
-/* Soft Inputs (no nested backdrop-filter so parent blur stays active) */
+/* Soft Inputs (16px on mobile prevents iOS Safari auto-zoom) */
 .input-soft {
   background: rgba(255, 255, 255, 0.92);
   border: 1px solid rgba(139, 132, 240, 0.24);
@@ -120,12 +120,11 @@ body::before {
 
 .input-soft:focus {
   outline: none;
-  background: rgba(255, 255, 255, 0.94);
+  background: rgba(255, 255, 255, 0.98);
   border-color: rgba(123, 116, 228, 0.75);
   box-shadow: 0 0 0 4px rgba(123, 116, 228, 0.18);
 }
 
-/* Smooth Progress Shimmer */
 @keyframes shimmerSlide {
   0% { transform: translateX(-100%); }
   100% { transform: translateX(200%); }
