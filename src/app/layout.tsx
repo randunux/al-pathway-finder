@@ -22,9 +22,9 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://zcore.randunu.com'),
-  title: 'A/L Pathway Finder — Sri Lanka UGC University & Career Guide',
+  title: 'A/L Pathway Finder — Sri Lanka UGC Z-Score & Degree Guide',
   description:
-    'Match your A/L Z-Score to 255 UGC state university degrees (2022–2025 cutoffs), compare courses side-by-side, and build your Uni-Code preference list. Available in English, සිංහල & தமிழ்.',
+    'Match your A/L Z-Score to 255 UGC degrees (2022–2025 cutoffs), compare courses side-by-side & build your Uni-Code list in EN, සිංහල & தமிழ்.',
   keywords: [
     'Sri Lanka UGC',
     'A/L Z-Score',
@@ -39,11 +39,11 @@ export const metadata: Metadata = {
     siteName: 'A/L Pathway Finder',
     title: 'A/L Pathway Finder — Match Your Z-Score to 255 UGC Degrees',
     description:
-      'Free Sri Lankan A/L tool: check 4-year UGC Z-Score cutoffs (2022–2025), explore syllabi & career briefs, compare degrees side-by-side, and build your Uni-Code table in EN / සිංහල / தமிழ்.',
+      'Check 2022–2025 UGC Z-Score cutoffs, compare 255 degrees & build your Uni-Code list free in EN, සිංහල & தமிழ்.',
     locale: 'en_LK',
     images: [
       {
-        url: '/og-image.png',
+        url: '/og-image.png?v=2',
         width: 1200,
         height: 630,
         alt: 'A/L Pathway Finder — Sri Lanka UGC University & Career Guide',
@@ -54,8 +54,8 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'A/L Pathway Finder — Match Your Z-Score to 255 UGC Degrees',
     description:
-      'Check 2022–2025 UGC Z-Score cutoffs, compare degrees, and build your Uni-Code list in English, සිංහල & தமிழ்.',
-    images: ['/og-image.png'],
+      'Check 2022–2025 UGC Z-Score cutoffs, compare 255 degrees & build your Uni-Code list free in EN, සිංහල & தமிழ்.',
+    images: ['/og-image.png?v=2'],
   },
 };
 
