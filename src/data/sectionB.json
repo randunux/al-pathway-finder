@@ -26,6 +26,11 @@
     "eligibleStreams": ["BIOLOGICAL_SCIENCE", "PHYSICAL_SCIENCE"],
     "minALPasses": 3,
     "subjectRules": [{ "olRequirements": { "english": "C", "maths": "C", "science": "C" } }],
+    "extraConditions": [
+      { "en": "O/L Eng, Maths & Sci 'C'", "si": "O/L ඉංග්‍රීසි, ගණිතය, විද්‍යාව 'C'", "ta": "O/L ஆங், கணிதம், விஞ் 'C'" },
+      { "en": "Min Height Required", "si": "අවම උස අනිවාර්යයි", "ta": "குறைந்தபட்ச உயரம் அவசியம்" },
+      { "en": "Unmarried (Gazette)", "si": "අවිවාහක (ගැසට්)", "ta": "திருமணமாகாதவர் (வர்த்தமானி)" }
+    ],
     "ageLimit": 28,
     "description": {
       "en": "3-year full-time nursing diploma in English medium. District-based Z-score selection—much more accessible than UGC BSc Nursing cutoffs.",
@@ -36,16 +41,16 @@
     "intakeWindow": "Gazette notification (Annual)"
   },
   {
-    "id": "moh-paramedical",
+    "id": "moh-dispenser-ecg",
     "institution": {
       "en": "Ministry of Health — Paramedical & PSM Training",
-      "si": "සෞඛ්‍ය අමාත්‍යාංශය — පරිපූරක වෛද්‍ය සහ සෞඛ්‍ය සේවා පුහුණුව",
-      "ta": "சுகாதார அமைச்சு — துணை மருத்துவப் பயிற்சிகள்"
+      "si": "සෞඛ්‍ය අමාත්‍යාංශය — පරිපූරක වෛද්‍ය පුහුණුව",
+      "ta": "சுகாதார அமைச்சு — துணை மருத்துவப் பயிற்சி"
     },
     "programName": {
-      "en": "PHI, Dental Technician, Dispenser, ECG/EEG, Health Entomology",
-      "si": "මහජන සෞඛ්‍ය පරීක්ෂක (PHI), දන්ත කාර්මික, ඖෂධ සංයෝජක, ECG/EEG",
-      "ta": "பொது சுகாதார பரிசோதகர் (PHI), பல் தொழில்நுட்பவியலாளர், மருந்து விநியோகிப்பாளர்"
+      "en": "Dispenser & ECG Recordist (Government)",
+      "si": "ඖෂධ සංයෝජක (Dispenser) සහ ECG රෙකෝඩිස්ට්",
+      "ta": "மருந்து விநியோகிப்பாளர் (Dispenser) & ECG பதிவு செய்பவர்"
     },
     "category": "Medicine & Healthcare",
     "fundingType": "FREE_WITH_STIPEND",
@@ -61,11 +66,142 @@
     },
     "eligibleStreams": ["BIOLOGICAL_SCIENCE", "PHYSICAL_SCIENCE"],
     "minALPasses": 3,
+    "extraConditions": [
+      { "en": "Open to Male & Female", "si": "ගැහැණු/පිරිමි දෙපාර්ශවයටම", "ta": "ஆண் & பெண் இருபாலருக்கும்" },
+      { "en": "Check Annual Gazette Rules", "si": "වාර්ෂික ගැසට් නිවේදනය බලන්න", "ta": "வருடாந்த வர்த்தமானியைப் பார்க்கவும்" }
+    ],
     "ageLimit": 28,
     "description": {
-      "en": "High-demand government healthcare diplomas for Bio and Maths A/L students with direct Ministry of Health employment.",
-      "si": "ජීව විද්‍යා සහ ගණිත අංශයේ සිසුන් සඳහා සෘජු රජයේ රැකියා සහිත සෞඛ්‍ය ඩිප්ලෝමා.",
-      "ta": "உயிரியல் மற்றும் கணிதப் பிரிவு மாணவர்களுக்கான நேரடி அரச வேலைவாய்ப்பு கொண்ட சுகாதார டிப்ளோமாக்கள்."
+      "en": "Government healthcare training diplomas for Bio and Maths A/L students with direct Ministry of Health employment.",
+      "si": "ජීව විද්‍යා සහ ගණිත A/L සිසුන් සඳහා සෘජු රජයේ රැකියා සහිත සෞඛ්‍ය පුහුණු පාඨමාලා.",
+      "ta": "உயிரியல் மற்றும் கணித A/L மாணவர்களுக்கான நேரடி அரச வேலைவாய்ப்பு கொண்ட சுகாதாரப் பயிற்சிகள்."
+    },
+    "officialUrl": "https://www.health.gov.lk",
+    "intakeWindow": "Gazette notification"
+  },
+  {
+    "id": "moh-dental-tech",
+    "institution": {
+      "en": "Ministry of Health — Paramedical & PSM Training",
+      "si": "සෞඛ්‍ය අමාත්‍යාංශය — පරිපූරක වෛද්‍ය පුහුණුව",
+      "ta": "சுகாதார அமைச்சு — துணை மருத்துவப் பயிற்சி"
+    },
+    "programName": {
+      "en": "Dental Technician (Government)",
+      "si": "දන්ත කාර්මික ශිල්පී (Dental Technician)",
+      "ta": "பல் தொழில்நுட்பவியலாளர் (Dental Technician)"
+    },
+    "category": "Medicine & Healthcare",
+    "fundingType": "FREE_WITH_STIPEND",
+    "costBreakdown": {
+      "tuition": "Rs. 0 (100% Free)",
+      "stipend": "Monthly government training allowance",
+      "extraCosts": "Minimal registration/living costs"
+    },
+    "bondDetails": {
+      "en": "Free government training with monthly allowance and permanent Ministry of Health placement.",
+      "si": "මාසික දීමනාවක් සහිත නොමිලේ රජයේ පුහුණුව සහ ස්ථිර සෞඛ්‍ය අමාත්‍යාංශ පත්වීම.",
+      "ta": "மாதாந்த கொடுப்பனவுடன் இலவச அரச பயிற்சி மற்றும் நிரந்தர சுகாதார அமைச்சு நியமனம்."
+    },
+    "eligibleStreams": ["BIOLOGICAL_SCIENCE", "PHYSICAL_SCIENCE"],
+    "minALPasses": 3,
+    "subjectRules": [
+      { "requiredAll": ["Chemistry"], "minGrades": { "Chemistry": "C" } }
+    ],
+    "extraConditions": [
+      { "en": "Requires A/L Chemistry 'C'", "si": "A/L රසායන විද්‍යාව 'C' අවශ්‍යයි", "ta": "A/L இரசாயனவியல் 'C' அவசியம்" },
+      { "en": "Open to Male & Female", "si": "ගැහැණු/පිරිමි දෙපාර්ශවයටම", "ta": "ஆண் & பெண் இருபாலருக்கும்" }
+    ],
+    "ageLimit": 28,
+    "description": {
+      "en": "Specialized government dental laboratory training for Science A/L students with a Credit ('C') pass in Chemistry.",
+      "si": "A/L රසායන විද්‍යාවට 'C' සාමාර්ථයක් ඇති විද්‍යා සිසුන් සඳහා රජයේ දන්ත කාර්මික පුහුණුව.",
+      "ta": "A/L இரசாயனவியலில் 'C' சித்தி பெற்ற விஞ்ஞான மாணவர்களுக்கான அரச பல் தொழில்நுட்பப் பயிற்சி."
+    },
+    "officialUrl": "https://www.health.gov.lk",
+    "intakeWindow": "Gazette notification"
+  },
+  {
+    "id": "moh-eeg",
+    "institution": {
+      "en": "Ministry of Health — Paramedical & PSM Training",
+      "si": "සෞඛ්‍ය අමාත්‍යාංශය — පරිපූරක වෛද්‍ය පුහුණුව",
+      "ta": "சுகாதார அமைச்சு — துணை மருத்துவப் பயிற்சி"
+    },
+    "programName": {
+      "en": "EEG Recordist (Government)",
+      "si": "EEG රෙකෝඩිස්ට් (රජයේ පුහුණුව)",
+      "ta": "EEG பதிவு செய்பவர் (அரச பயிற்சி)"
+    },
+    "category": "Medicine & Healthcare",
+    "fundingType": "FREE_WITH_STIPEND",
+    "costBreakdown": {
+      "tuition": "Rs. 0 (100% Free)",
+      "stipend": "Monthly government training allowance",
+      "extraCosts": "Minimal registration/living costs"
+    },
+    "bondDetails": {
+      "en": "Free government training with monthly allowance and permanent Ministry of Health placement.",
+      "si": "මාසික දීමනාවක් සහිත නොමිලේ රජයේ පුහුණුව සහ ස්ථිර රජයේ පත්වීම.",
+      "ta": "மாதாந்த கொடுப்பனவுடன் இலவச அரச பயிற்சி மற்றும் நிரந்தர அரச நியமனம்."
+    },
+    "eligibleStreams": ["BIOLOGICAL_SCIENCE"],
+    "minALPasses": 3,
+    "subjectRules": [
+      { "requiredAll": ["Biology"], "minGrades": { "Biology": "C" } }
+    ],
+    "extraConditions": [
+      { "en": "Requires A/L Biology 'C'", "si": "A/L ජීව විද්‍යාව 'C' අවශ්‍යයි", "ta": "A/L உயிரியல் 'C' அவசியம்" },
+      { "en": "Open to Male & Female", "si": "ගැහැණු/පිරිමි දෙපාර්ශවයටම", "ta": "ஆண் & பெண் இருபாலருக்கும்" }
+    ],
+    "ageLimit": 28,
+    "description": {
+      "en": "Hospital neuro-diagnostic training for Biological Science students with a Credit ('C') pass in Biology.",
+      "si": "A/L ජීව විද්‍යාවට 'C' සාමාර්ථයක් ඇති සිසුන් සඳහා රජයේ රෝහල් EEG පුහුණුව.",
+      "ta": "A/L உயிரியலில் 'C' சித்தி பெற்ற மாணவர்களுக்கான அரச வைத்தியசாலை EEG பயிற்சி."
+    },
+    "officialUrl": "https://www.health.gov.lk",
+    "intakeWindow": "Gazette notification"
+  },
+  {
+    "id": "moh-phi-entomology",
+    "institution": {
+      "en": "Ministry of Health — Public Health Training",
+      "si": "සෞඛ්‍ය අමාත්‍යාංශය — මහජන සෞඛ්‍ය පුහුණුව",
+      "ta": "சுகாதார அமைச்சு — பொது சுகாதாரப் பயிற்சி"
+    },
+    "programName": {
+      "en": "Public Health Inspector (PHI) & Health Entomology Officer",
+      "si": "මහජන සෞඛ්‍ය පරීක්ෂක (PHI) සහ සෞඛ්‍ය කීට විද්‍යා නිලධාරී",
+      "ta": "பொது சுகாதார பரிசோதகர் (PHI) & சுகாதார பூச்சியியல் அதிகாரி"
+    },
+    "category": "Medicine & Healthcare",
+    "fundingType": "FREE_WITH_STIPEND",
+    "costBreakdown": {
+      "tuition": "Rs. 0 (100% Free)",
+      "stipend": "Monthly government training allowance",
+      "extraCosts": "Minimal registration/living costs"
+    },
+    "bondDetails": {
+      "en": "Free government training with monthly allowance and permanent public-sector appointment.",
+      "si": "මාසික දීමනාවක් සහිත නොමිලේ රජයේ පුහුණුව සහ ස්ථිර රජයේ පත්වීම.",
+      "ta": "மாதாந்த கொடுப்பனவுடன் இலவச அரச பயிற்சி மற்றும் நிரந்தர அரச நியமனம்."
+    },
+    "eligibleStreams": ["BIOLOGICAL_SCIENCE"],
+    "minALPasses": 3,
+    "subjectRules": [
+      { "requiredAll": ["Biology"], "minGrades": { "Biology": "C" } }
+    ],
+    "extraConditions": [
+      { "en": "Requires A/L Biology 'C'", "si": "A/L ජීව විද්‍යාව 'C' අවශ්‍යයි", "ta": "A/L உயிரியல் 'C' அவசியம்" },
+      { "en": "Male Applicants Only", "si": "පිරිමි අයදුම්කරුවන්ට පමණි", "ta": "ஆண் விண்ணப்பதாரர்களுக்கு மட்டும்" },
+      { "en": "Min Height Required (PHI)", "si": "අවම උස අවශ්‍යයි (PHI)", "ta": "குறைந்தபட்ச உயரம் அவசியம் (PHI)" }
+    ],
+    "ageLimit": 28,
+    "description": {
+      "en": "Field public health training for Biological Science students with a Biology 'C' pass. Traditionally restricted to male applicants (check annual Gazette).",
+      "si": "A/L ජීව විද්‍යාවට 'C' සාමාර්ථයක් ඇති පිරිමි අයදුම්කරුවන් සඳහා මහජන සෞඛ්‍ය පුහුණුව (වාර්ෂික ගැසට් බලන්න).",
+      "ta": "A/L உயிரியலில் 'C' சித்தி பெற்ற ஆண் விண்ணப்பதாரர்களுக்கான பொது சுகாதாரப் பயிற்சி."
     },
     "officialUrl": "https://www.health.gov.lk",
     "intakeWindow": "Gazette notification"
@@ -97,7 +233,13 @@
     },
     "eligibleStreams": ["PHYSICAL_SCIENCE", "BIOLOGICAL_SCIENCE", "COMMERCE", "ARTS", "ENGINEERING_TECH", "BIOSYSTEMS_TECH"],
     "minALPasses": 3,
+    "minCgtMarks": 30,
     "subjectRules": [{ "olRequirements": { "english": "C" } }],
+    "extraConditions": [
+      { "en": "CGT ≥ 30 Marks", "si": "පොදු පරීක්ෂණය ≥ 30", "ta": "பொதுப் பரீட்சை ≥ 30" },
+      { "en": "Age 18–22 · Unmarried", "si": "වයස 18–22 · අවිවාහක", "ta": "வயது 18–22 · திருமணமாகாதவர்" },
+      { "en": "Med/Eng Need Higher A/L Grades", "si": "වෛද්‍ය/ඉංජිනේරු සඳහා ඉහළ සාමාර්ථ", "ta": "மருத்/பொறிக்கு உயர்ந்த சித்தி" }
+    ],
     "ageLimit": 22,
     "description": {
       "en": "UGC-recognized state degrees across multiple streams for Sri Lankan citizens aged 18–22 with ≥30 marks in the Common General Test.",
@@ -133,6 +275,9 @@
     },
     "eligibleStreams": ["BIOLOGICAL_SCIENCE"],
     "minALPasses": 3,
+    "extraConditions": [
+      { "en": "2 Guarantors (Surety Bond)", "si": "ඇපකරුවන් 2 (ඇප ගිවිසුම)", "ta": "2 பிணையாளிகள் (பிணை ஒப்பந்தம்)" }
+    ],
     "ageLimit": 25,
     "description": {
       "en": "4-year BSc Honours Nursing degree at KDU Werahera / Ratmalana without tuition fees for eligible Biological Science students.",
@@ -197,7 +342,12 @@
     },
     "eligibleStreams": ["PHYSICAL_SCIENCE", "BIOLOGICAL_SCIENCE", "COMMERCE", "ARTS", "ENGINEERING_TECH", "BIOSYSTEMS_TECH", "COMMON"],
     "minALPasses": 3,
+    "minCgtMarks": 30,
     "subjectRules": [{ "olRequirements": { "english": "S" } }],
+    "extraConditions": [
+      { "en": "CGT ≥ 30 Marks", "si": "පොදු පරීක්ෂණය ≥ 30", "ta": "பொதுப் பரீட்சை ≥ 30" },
+      { "en": "O/L English 'S' · 2 Guarantors", "si": "O/L ඉංග්‍රීසි 'S' · ඇපකරුවන් 2", "ta": "O/L ஆங்கிலம் 'S' · 2 பிணையாளிகள்" }
+    ],
     "ageLimit": 25,
     "description": {
       "en": "Open to students with 3 'S' passes in one sitting and ≥30 marks in Common General Test across 16+ approved private universities.",
@@ -294,6 +444,10 @@
     },
     "eligibleStreams": ["PHYSICAL_SCIENCE", "BIOLOGICAL_SCIENCE", "COMMERCE", "ARTS", "ENGINEERING_TECH", "BIOSYSTEMS_TECH"],
     "minALPasses": 3,
+    "extraConditions": [
+      { "en": "Age ≤ 25 · Unmarried", "si": "වයස ≤ 25 · අවිවාහක", "ta": "வயது ≤ 25 · திருமணமாகாதவர்" },
+      { "en": "Subject Credits Vary by Course (Gazette)", "si": "විෂය සාමාර්ථ පාඨමාලාව අනුව වෙනස් වේ", "ta": "பாடச் சித்திகள் பிரிவுக்கு ஏற்ப மாறும்" }
+    ],
     "ageLimit": 25,
     "description": {
       "en": "19 National Colleges islandwide offering Science, Maths, IT, English, Primary, Commerce, and Arts teaching diplomas.",
@@ -328,6 +482,9 @@
     "subjectRules": [
       { "requiredAll": ["Combined Mathematics", "Physics", "Chemistry"] },
       { "requiredAll": ["Combined Mathematics", "Physics", "ICT"] }
+    ],
+    "extraConditions": [
+      { "en": "Aptitude / Selection Test", "si": "තෝරාගැනීමේ පරීක්ෂණය", "ta": "தெரிவுப் பரீட்சை அவசியம்" }
     ],
     "description": {
       "en": "Prestigious 3-year free state engineering diploma (Civil, Mechanical, Electrical, Chemical, IT, Marine, Textile) with strong industry demand.",
@@ -388,7 +545,13 @@
     },
     "eligibleStreams": ["PHYSICAL_SCIENCE", "BIOLOGICAL_SCIENCE", "COMMERCE", "ARTS", "ENGINEERING_TECH", "BIOSYSTEMS_TECH", "COMMON"],
     "minALPasses": 3,
+    "minGradePattern": "2C_1S",
     "subjectRules": [{ "olRequirements": { "english": "C" } }],
+    "extraConditions": [
+      { "en": "Requires A/L 2 'C' + 1 'S'", "si": "A/L 'C' 2ක් + 'S' 1ක් අවශ්‍යයි", "ta": "A/L 2 'C' + 1 'S' அவசியம்" },
+      { "en": "O/L English 'C'", "si": "O/L ඉංග්‍රීසි 'C' අවශ්‍යයි", "ta": "O/L ஆங்கிலம் 'C' அவசியம்" },
+      { "en": "Direct Entrance Exam", "si": "ප්‍රවේශ විභාගය අනිවාර්යයි", "ta": "நுழைவுப் பரீட்சை அவசியம்" }
+    ],
     "description": {
       "en": "Open to any stream via the Law College Entrance Examination (requires 2 'C' and 1 'S' at A/L + O/L English 'C'). Low state tuition.",
       "si": "ඕනෑම විෂය ධාරාවකින් A/L 'C' 2ක් සහ 'S' 1ක් සහිතව ප්‍රවේශ විභාගය හරහා නීතිඥයෙකු වීමේ මග.",

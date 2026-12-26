@@ -374,18 +374,103 @@ export function findPathways(input: StudentInput): MatchResults {
     });
   }
 
+const SECTION_B_GRADE_RANK: Record<string, number> = {
+  A: 4,
+  B: 3,
+  C: 2,
+  S: 1,
+  W: 0,
+  F: 0,
+};
+
+function matchesSectionBEligibility(program: SectionBPathway, input: StudentInput): boolean {
+  // 1. Stream check
+  if (
+    Array.isArray(program.eligibleStreams) &&
+    program.eligibleStreams.length > 0 &&
+    !program.eligibleStreams.includes(input.stream)
+  ) {
+    return false;
+  }
+
+  // 2. Minimum A/L passes check (S or above)
+  const subjectRanks = input.subjects.map((s) => ({
+    name: s.subject.trim().toLowerCase(),
+    rank: SECTION_B_GRADE_RANK[String(s.grade).toUpperCase()] ?? 0,
+  }));
+  const passCount = subjectRanks.filter((s) => s.rank >= SECTION_B_GRADE_RANK.S).length;
+  if (passCount < (program.minALPasses ?? 3)) {
+    return false;
+  }
+
+  // 3. Grade-pattern check (e.g. Sri Lanka Law College requires 2 'C' + 1 'S')
+  if (program.minGradePattern === '2C_1S') {
+    const cOrAbove = subjectRanks.filter((s) => s.rank >= SECTION_B_GRADE_RANK.C).length;
+    if (cOrAbove < 2 || passCount < 3) return false;
+  } else if (program.minGradePattern === '3C') {
+    const cOrAbove = subjectRanks.filter((s) => s.rank >= SECTION_B_GRADE_RANK.C).length;
+    if (cOrAbove < 3) return false;
+  }
+
+  // 4. Common General Test (CGT) check — only filter if student entered a score
+  const cgt = input.commonGeneralTest;
+  if (
+    typeof program.minCgtMarks === 'number' &&
+    typeof cgt === 'number' &&
+    !Number.isNaN(cgt) &&
+    cgt < program.minCgtMarks
+  ) {
+    return false;
+  }
+
+  // 5. Subject-specific rules (requiredAll, minGrades like Biology 'C' / Chemistry 'C', and O/L grades)
+  if (Array.isArray(program.subjectRules) && program.subjectRules.length > 0) {
+    const satisfiesAnyRule = program.subjectRules.some((rule: any) => {
+      if (Array.isArray(rule.requiredAll)) {
+        const hasAll = rule.requiredAll.every((reqSubj: string) =>
+          subjectRanks.some(
+            (s) => s.name === reqSubj.trim().toLowerCase() && s.rank >= SECTION_B_GRADE_RANK.S
+          )
+        );
+        if (!hasAll) return false;
+      }
+
+      if (rule.minGrades && typeof rule.minGrades === 'object') {
+        const meetsGrades = Object.entries(rule.minGrades).every(([reqSubj, reqGrade]) => {
+          const minRank = SECTION_B_GRADE_RANK[String(reqGrade).toUpperCase()] ?? 1;
+          return subjectRanks.some(
+            (s) => s.name === reqSubj.trim().toLowerCase() && s.rank >= minRank
+          );
+        });
+        if (!meetsGrades) return false;
+      }
+
+      // Check O/L requirements only if the student turned ON O/L grades
+      const ol = input.olGrades as Record<string, string | undefined> | undefined;
+      if (rule.olRequirements && ol) {
+        const meetsOl = Object.entries(rule.olRequirements).every(([key, reqGrade]) => {
+          const studentOlGrade = ol[key];
+          if (!studentOlGrade) return true;
+          const studentRank = SECTION_B_GRADE_RANK[String(studentOlGrade).toUpperCase()] ?? 0;
+          const minRank = SECTION_B_GRADE_RANK[String(reqGrade).toUpperCase()] ?? 1;
+          return studentRank >= minRank;
+        });
+        if (!meetsOl) return false;
+      }
+
+      return true;
+    });
+
+    if (!satisfiesAnyRule) return false;
+  }
+
+  return true;
+}
+
   // Filter Section B pathways
-  const sectionBMatches = (sectionBRaw as SectionBPathway[]).filter((p) => {
-    if (passedCount < p.minALPasses) return false;
-    const streamOk =
-      p.eligibleStreams.includes(input.stream) ||
-      p.eligibleStreams.includes('COMMON');
-    if (!streamOk) return false;
-    if (p.subjectRules && !matchesAnyRule(p.subjectRules, passedMap, input.olGrades)) {
-      return false;
-    }
-    return true;
-  });
+  const sectionBMatches = (sectionBRaw as SectionBPathway[]).filter((prog) =>
+    matchesSectionBEligibility(prog, input)
+  );
 
   const safeCount = standardMatches.filter((m) => m.status === 'SAFE').length;
   const stretchCount = standardMatches.filter((m) => m.status === 'STRETCH').length;

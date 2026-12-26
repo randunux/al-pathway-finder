@@ -480,6 +480,20 @@ export default function CourseResults({
           {getLocalized(p.description, lang)}
         </p>
 
+        {/* Extra Conditions Pills */}
+        {Array.isArray(p.extraConditions) && p.extraConditions.length > 0 && (
+          <div className="mt-3 flex flex-wrap gap-1.5">
+            {p.extraConditions.map((cond, i) => (
+              <span
+                key={i}
+                className="rounded-full border border-[#E5DDFD] bg-[#F6F3FF] px-2.5 py-0.5 text-[11px] font-semibold text-[#4E44B8]"
+              >
+                {lang === 'si' ? cond.si : lang === 'ta' ? cond.ta : cond.en}
+              </span>
+            ))}
+          </div>
+        )}
+
         {/* Realistic Cost & Stipend Breakdown */}
         {p.costBreakdown && (
           <div className="mt-3 space-y-1 rounded-2xl bg-white/70 p-3 text-[11px] text-[#3D3756]">

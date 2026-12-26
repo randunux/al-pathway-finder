@@ -50,7 +50,10 @@ export interface SectionBPathway {
   bondDetails?: LocalizedText;
   eligibleStreams: ALStream[];
   minALPasses: number;
+  minGradePattern?: '2C_1S' | '3C';
+  minCgtMarks?: number;
   subjectRules?: any[];
+  extraConditions?: { en: string; si: string; ta: string }[];
   ageLimit?: number;
   description: LocalizedText;
   officialUrl: string;
