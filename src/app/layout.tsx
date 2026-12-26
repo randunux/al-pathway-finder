@@ -21,7 +21,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://zzz.randunu.com'),
+  metadataBase: new URL('https://zcore.randunu.com'),
   title: 'A/L Pathway Finder — Sri Lanka UGC University & Career Guide',
   description:
     'Match your A/L Z-Score to 255 UGC state university degrees (2022–2025 cutoffs), compare courses side-by-side, and build your Uni-Code preference list. Available in English, සිංහල & தமிழ்.',
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     type: 'website',
-    url: 'https://zzz.randunu.com',
+    url: 'https://zcore.randunu.com',
     siteName: 'A/L Pathway Finder',
     title: 'A/L Pathway Finder — Match Your Z-Score to 255 UGC Degrees',
     description:
