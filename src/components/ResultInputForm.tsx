@@ -46,6 +46,7 @@ export default function ResultInputForm({
   const [zScore, setZScore] = useState<string>('');
   const [commonGeneralTest, setCommonGeneralTest] = useState<string>('');
   const [hasExtracurricular, setHasExtracurricular] = useState(false);
+  const [showSportsInfo, setShowSportsInfo] = useState(false);
 
   const [subjects, setSubjects] = useState<StudentSubject[]>([
     { subject: DEFAULT_SUBJECTS.PHYSICAL_SCIENCE[0], grade: 'C' },
@@ -376,23 +377,40 @@ export default function ResultInputForm({
             <div className="flex items-start gap-2">
               <Award className="mt-0.5 h-4 w-4 shrink-0 text-[#6258DC]" />
               <div>
-                <div className="text-xs font-semibold text-[#3C3656]">
-                  National / International Sports or Extra-Curriculars
+                <div className="flex items-center gap-1.5 text-xs font-semibold text-[#3C3656]">
+                  <span>
+                    {lang === 'si'
+                      ? 'ජාතික / ජාත්‍යන්තර ක්‍රීඩා හෝ බාහිර ක්‍රියාකාරකම්'
+                      : lang === 'ta'
+                      ? 'தேசிய / சர்வதேச விளையாட்டு சாதனைகள்'
+                      : 'National / International Sports Achievements'}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setShowSportsInfo((prev) => !prev)}
+                    aria-label="What is this?"
+                    className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#ECEAFE] text-[#584ED4] transition hover:bg-[#DDD8FC]"
+                  >
+                    <Info className="h-3 w-3" />
+                  </button>
                 </div>
                 <div className="text-[11px] text-[#6E6886]">
-                  Unlocks UGC Section 6.2 special intake (-0.2000 Z-score window)
+                  {lang === 'si'
+                    ? 'විශේෂ ක්‍රීඩා කෝටාව (නොදන්නේ නම් OFF කර තබන්න)'
+                    : lang === 'ta'
+                    ? 'விளையாட்டு சிறப்பு ஒதுக்கீடு (தெரியாவிட்டால் OFF வைக்கவும்)'
+                    : 'Special sports quota (leave OFF if unsure)'}
                 </div>
               </div>
             </div>
+
             <button
               type="button"
               role="switch"
               aria-checked={hasExtracurricular}
               onClick={() => setHasExtracurricular((prev) => !prev)}
               className={`relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-full p-1 transition-colors ${
-                hasExtracurricular
-                  ? 'bg-gradient-to-r from-[#8C84F5] to-[#6258DC]'
-                  : 'bg-[#D6D0EA]'
+                hasExtracurricular ? 'bg-[#6258DC]' : 'bg-[#D6D0EA]'
               }`}
             >
               <span
@@ -402,6 +420,16 @@ export default function ResultInputForm({
               />
             </button>
           </div>
+
+          {showSportsInfo && (
+            <div className="mt-2.5 rounded-xl border border-[#DFD9F6] bg-white/95 p-3 text-[11px] leading-relaxed text-[#3C3656] shadow-xs">
+              {lang === 'si'
+                ? 'සිසුවාට ජාතික හෝ ජාත්‍යන්තර මට්ටමේ ක්‍රීඩා / බාහිර ක්‍රියාකාරකම් සහතික ඇත්නම්, UGC විශේෂ ප්‍රවේශය (Section 6.2) යටතේ කඩඉම් Z-Score එකට වඩා 0.2000ක් අඩු වුවද සමහර උපාධි සඳහා අයදුම් කළ හැකිය. විශ්වාස නැත්නම් මෙය OFF කර තබන්න.'
+                : lang === 'ta'
+                ? 'மாணவருக்கு தேசிய அல்லது சர்வதேச விளையாட்டுச் சான்றிதழ்கள் இருந்தால், UGC சிறப்பு சேர்க்கை (Section 6.2) கீழ் வெட்டுப்புள்ளியை விட 0.2000 குறைவாக இருந்தாலும் சில பட்டங்களுக்கு விண்ணப்பிக்கலாம். உறுதியாகத் தெரியாவிட்டால் OFF-இல் வைக்கவும்.'
+                : 'If the student has national or international sports or extra-curricular colors, UGC allows a special intake concession (Handbook Section 6.2) for certain degrees even if their Z-Score is up to 0.2000 below the cutoff. Leave this OFF if unsure.'}
+            </div>
+          )}
         </div>
       </div>
 

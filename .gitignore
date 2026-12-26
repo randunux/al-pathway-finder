@@ -44,3 +44,6 @@ next-env.d.ts
 .venv/
 raw-pdfs/
 out/
+
+# Private client-only PDF exports
+client-assets/
