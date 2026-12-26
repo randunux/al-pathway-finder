@@ -133,3 +133,23 @@ body::before {
 .loading-shimmer {
   animation: shimmerSlide 1.1s ease-in-out infinite;
 }
+
+/* Prevent iOS Safari / Facebook in-app browser auto-zoom on form inputs */
+@media (max-width: 768px) {
+  input[type='text'],
+  input[type='number'],
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+/* Smooth momentum scrolling & safe-area clearance for mobile bottom dock */
+html {
+  -webkit-tap-highlight-color: transparent;
+  scroll-behavior: smooth;
+}
+
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}

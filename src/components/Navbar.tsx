@@ -15,8 +15,8 @@ export default function Navbar() {
   const { lang, setLang, t } = useLanguage();
 
   return (
-    <header className="sticky top-0 z-40 bg-gradient-to-b from-[#eef0fb] via-[#eef0fb]/95 to-transparent px-3 pb-2 pt-3 sm:px-4 print:hidden">
-      <div className="glass-floating mx-auto flex max-w-6xl items-center justify-between rounded-full px-3.5 py-2.5 sm:px-5">
+    <header className="sticky top-0 z-40 bg-gradient-to-b from-[#eef0fb] via-[#eef0fb]/95 to-transparent px-4 pb-2 pt-3 sm:px-6 lg:px-8 print:hidden">
+      <div className="glass-floating mx-auto flex w-full max-w-[1600px] items-center justify-between rounded-full px-3.5 py-2.5 sm:px-5">
         <div className="flex items-center gap-3">
           <div className="btn-primary-pill flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl">
             <GraduationCap className="h-5 w-5" />

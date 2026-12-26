@@ -1,10 +1,25 @@
 'use client';
 
 import React, { useRef, useState } from 'react';
-import { Search, ClipboardList, BookOpen, Sparkles } from 'lucide-react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  BookOpen,
+  Briefcase,
+  Building2,
+  ClipboardList,
+  Compass,
+  ListChecks,
+  Scale,
+  Search,
+  Sparkles,
+} from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import ResultInputForm from '@/components/ResultInputForm';
 import CourseResults from '@/components/CourseResults';
+import DegreeGuide from '@/components/DegreeGuide';
+import UniversityDirectory from '@/components/UniversityDirectory';
+import DegreeComparator from '@/components/DegreeComparator';
 import UniCodeBuilder from '@/components/UniCodeBuilder';
 import ResourceHub from '@/components/ResourceHub';
 import {
@@ -14,8 +29,26 @@ import {
   StudentInput,
 } from '@/engine/matcher';
 import { useLanguage } from '@/i18n/LanguageContext';
+import { SI_UI } from '@/i18n/sinhala';
 
-type ActiveTab = 'finder' | 'builder' | 'resources';
+type ActiveTab = 'finder' | 'degrees' | 'universities' | 'compare' | 'builder' | 'resources';
+
+interface NavSnapshot {
+  tab: ActiveTab;
+  focusedBriefId: string | null;
+  focusedUniversity: string | null;
+  scrollY: number;
+  label: { en: string; si: string; ta: string };
+}
+
+const TAB_BACK_LABELS: Record<ActiveTab, { en: string; si: string; ta: string }> = {
+  finder: { en: 'Finder Results', si: 'ප්‍රතිඵල පිටුවට', ta: 'தேடல் முடிவுகளுக்கு' },
+  degrees: { en: 'Degree Guide', si: 'උපාධි මාර්ගෝපදේශයට', ta: 'பட்டப்படிப்பு வழிகாட்டிக்கு' },
+  universities: { en: 'Universities', si: 'විශ්වවිද්‍යාල වෙත', ta: 'பல்கலைக்கழகங்களுக்கு' },
+  compare: { en: 'Comparator', si: 'සැසඳුම් පිටුවට', ta: 'ஒப்பீட்டுப் பக்கத்திற்கு' },
+  builder: { en: 'Uni-Code Table', si: 'Uni-Code ලැයිස්තුවට', ta: 'Uni-Code பட்டியலுக்கு' },
+  resources: { en: 'Downloads & Guides', si: 'මාර්ගෝපදේශ වෙත', ta: 'வழிகாட்டிகளுக்கு' },
+};
 
 const LOADING_STEPS = [
   'Verifying your 3 A/L subject prerequisites...',
@@ -24,13 +57,124 @@ const LOADING_STEPS = [
 ];
 
 export default function HomePage() {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
+  const isSi = lang === 'si';
   const resultsRef = useRef<HTMLDivElement>(null);
 
   const [activeTab, setActiveTab] = useState<ActiveTab>('finder');
+  const [focusedBriefId, setFocusedBriefId] = useState<string | null>(null);
+  const [focusedUniversity, setFocusedUniversity] = useState<string | null>(null);
+  const [navHistory, setNavHistory] = useState<NavSnapshot[]>([]);
+  const [compareCodes, setCompareCodes] = useState<string[]>([]);
   const [results, setResults] = useState<MatchResults | null>(null);
   const [lastInput, setLastInput] = useState<StudentInput | null>(null);
   const [selectedCourses, setSelectedCourses] = useState<MatchedUGCCourse[]>([]);
+
+  const isExploreTab = activeTab === 'degrees' || activeTab === 'universities';
+
+  const getCurrentNavLabel = (): { en: string; si: string; ta: string } => {
+    if (activeTab === 'degrees' && focusedBriefId) {
+      return {
+        en: `Course ${focusedBriefId}`,
+        si: `පාඨමාලා ${focusedBriefId}`,
+        ta: `பாடநெறி ${focusedBriefId}`,
+      };
+    }
+    if (activeTab === 'universities' && focusedUniversity) {
+      return {
+        en: focusedUniversity,
+        si: focusedUniversity,
+        ta: focusedUniversity,
+      };
+    }
+    return TAB_BACK_LABELS[activeTab];
+  };
+
+  const pushCurrentToHistory = () => {
+    const snapshot: NavSnapshot = {
+      tab: activeTab,
+      focusedBriefId,
+      focusedUniversity,
+      scrollY: typeof window !== 'undefined' ? window.scrollY : 0,
+      label: getCurrentNavLabel(),
+    };
+    setNavHistory((prev) => [...prev.slice(-9), snapshot]);
+  };
+
+  const canGoBack =
+    navHistory.length > 0 ||
+    Boolean(focusedBriefId) ||
+    Boolean(focusedUniversity) ||
+    activeTab !== 'finder';
+
+  // Push current view to history before switching tabs so Back works everywhere
+  const handleSelectTopTab = (tab: ActiveTab) => {
+    if (tab === activeTab && !focusedBriefId && !focusedUniversity) return;
+    pushCurrentToHistory();
+    if (tab !== 'degrees') setFocusedBriefId(null);
+    if (tab !== 'universities') setFocusedUniversity(null);
+    setActiveTab(tab);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleOpenCareerBrief = (briefId: string) => {
+    pushCurrentToHistory();
+    setFocusedBriefId(briefId);
+    setActiveTab('degrees');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleOpenUniversity = (universityName: string) => {
+    pushCurrentToHistory();
+    setFocusedUniversity(universityName);
+    setActiveTab('universities');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleGoBack = () => {
+    if (navHistory.length > 0) {
+      const previous = navHistory[navHistory.length - 1];
+      setNavHistory((prev) => prev.slice(0, -1));
+      setActiveTab(previous.tab);
+      setFocusedBriefId(previous.focusedBriefId);
+      setFocusedUniversity(previous.focusedUniversity);
+      requestAnimationFrame(() => {
+        window.scrollTo({ top: previous.scrollY, behavior: 'instant' as ScrollBehavior });
+      });
+      return;
+    }
+
+    if (focusedBriefId) {
+      setFocusedBriefId(null);
+      return;
+    }
+    if (focusedUniversity) {
+      setFocusedUniversity(null);
+      return;
+    }
+    if (activeTab !== 'finder') {
+      setActiveTab('finder');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  const handleToggleCompare = (uniCode: string) => {
+    setCompareCodes((prev) => {
+      if (prev.includes(uniCode)) return prev.filter((c) => c !== uniCode);
+      if (prev.length >= 3) return prev;
+      return [...prev, uniCode];
+    });
+  };
+
+  const handleAddCompare = (uniCode: string) => {
+    setCompareCodes((prev) =>
+      prev.includes(uniCode) || prev.length >= 3 ? prev : [...prev, uniCode]
+    );
+  };
+
+  const handleRemoveCompare = (uniCode: string) => {
+    setCompareCodes((prev) => prev.filter((c) => c !== uniCode));
+  };
 
   // Animated Search Loading Bar States
   const [isSearching, setIsSearching] = useState(false);
@@ -97,33 +241,11 @@ export default function HomePage() {
     setSelectedCourses((prev) => prev.filter((c) => c.uniCode !== uniCode));
   };
 
-  const navItems: { id: ActiveTab; label: string; shortLabel: string; icon: React.ReactNode; badge?: number }[] = [
-    {
-      id: 'finder',
-      label: `${t.tabUgc} & ${t.tabSectionB}`,
-      shortLabel: 'Finder',
-      icon: <Search className="h-4 w-4" />,
-    },
-    {
-      id: 'builder',
-      label: t.tabBuilder,
-      shortLabel: 'Uni-Codes',
-      icon: <ClipboardList className="h-4 w-4" />,
-      badge: selectedCourses.length,
-    },
-    {
-      id: 'resources',
-      label: t.tabResources,
-      shortLabel: 'Guides',
-      icon: <BookOpen className="h-4 w-4" />,
-    },
-  ];
-
   return (
-    <div className="min-h-screen pb-28 md:pb-12">
+    <div className="min-h-screen">
       <Navbar />
 
-      <main className="mx-auto max-w-6xl px-3.5 pt-5 sm:px-6 sm:pt-7">
+      <main className="mx-auto w-full max-w-[1600px] px-4 pb-28 pt-4 sm:px-6 lg:px-8 xl:pb-12">
         {/* Compact Hero */}
         <div className="mb-5 text-center sm:mb-6 sm:text-left print:hidden">
           <p className="text-sm font-medium text-[#5A5570] sm:text-base">
@@ -131,40 +253,154 @@ export default function HomePage() {
           </p>
         </div>
 
-        {/* Desktop Pill Tabs */}
-        <div className="mb-6 hidden md:flex print:hidden">
-          <div className="glass-panel inline-flex items-center gap-1.5 rounded-full p-1.5">
-            {navItems.map((item) => {
-              const active = activeTab === item.id;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => setActiveTab(item.id)}
-                  className={`inline-flex min-h-[40px] items-center gap-2 rounded-full px-5 py-2 text-sm font-semibold transition ${
-                    active
-                      ? 'btn-primary-pill'
-                      : 'text-[#5A5570] hover:bg-white/70 hover:text-[#1E1B2E]'
-                  }`}
-                >
-                  {item.icon}
-                  <span>{item.label}</span>
-                  {item.badge !== undefined && item.badge > 0 && (
-                    <span
-                      className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${
-                        active
-                          ? 'bg-white/25 text-white'
-                          : 'bg-[#F7C6D0] text-[#7D243C]'
-                      }`}
-                    >
-                      {item.badge}
-                    </span>
-                  )}
-                </button>
-              );
-            })}
-          </div>
+        {/* Desktop Equal-Width Tab Bar (auto-switches to Phone UI below 1280px) */}
+        <div className="mb-5 hidden grid-cols-6 gap-1.5 rounded-full border border-white/80 bg-white/75 p-1.5 shadow-sm backdrop-blur-md xl:grid print:hidden">
+          <button
+            type="button"
+            onClick={() => handleSelectTopTab('finder')}
+            className={`inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-full px-3 py-2.5 text-xs font-semibold transition ${
+              activeTab === 'finder'
+                ? 'btn-primary-pill'
+                : 'text-[#534D6B] hover:bg-white/80'
+            }`}
+          >
+            <Search className="h-4 w-4 shrink-0" />
+            <span className="truncate">
+              {lang === 'si' ? 'විශ්වවිද්‍යාල සොයන්න' : lang === 'ta' ? 'தேடல்' : 'State Universities'}
+            </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => handleSelectTopTab('degrees')}
+            className={`inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-full px-3 py-2.5 text-xs font-semibold transition ${
+              activeTab === 'degrees'
+                ? 'btn-primary-pill'
+                : 'text-[#534D6B] hover:bg-white/80'
+            }`}
+          >
+            <Briefcase className="h-4 w-4 shrink-0" />
+            <span className="truncate">
+              {lang === 'si' ? SI_UI.tabDegrees : lang === 'ta' ? 'பட்டப்படிப்புகள்' : 'Degree Guide'}
+            </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => handleSelectTopTab('universities')}
+            className={`inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-full px-3 py-2.5 text-xs font-semibold transition ${
+              activeTab === 'universities'
+                ? 'btn-primary-pill'
+                : 'text-[#534D6B] hover:bg-white/80'
+            }`}
+          >
+            <Building2 className="h-4 w-4 shrink-0" />
+            <span className="truncate">
+              {lang === 'si' ? 'විශ්වවිද්‍යාල' : lang === 'ta' ? 'பல்கலைக்கழகங்கள்' : 'Universities'}
+            </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => handleSelectTopTab('compare')}
+            className={`inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-full px-3 py-2.5 text-xs font-semibold transition ${
+              activeTab === 'compare'
+                ? 'btn-primary-pill'
+                : 'text-[#534D6B] hover:bg-white/80'
+            }`}
+          >
+            <Scale className="h-4 w-4 shrink-0" />
+            <span className="truncate">
+              {lang === 'si' ? SI_UI.tabCompare : lang === 'ta' ? 'ஒப்பீடு' : 'Compare'}
+            </span>
+            {compareCodes.length > 0 && (
+              <span className="shrink-0 rounded-full bg-white/25 px-1.5 py-0.5 text-[10px] font-bold">
+                {compareCodes.length}/3
+              </span>
+            )}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => handleSelectTopTab('builder')}
+            className={`inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-full px-3 py-2.5 text-xs font-semibold transition ${
+              activeTab === 'builder'
+                ? 'btn-primary-pill'
+                : 'text-[#534D6B] hover:bg-white/80'
+            }`}
+          >
+            <ListChecks className="h-4 w-4 shrink-0" />
+            <span className="truncate">
+              {lang === 'si' ? SI_UI.tabBuilder : lang === 'ta' ? 'Uni-Code பட்டியல்' : 'Uni-Code Table'}
+            </span>
+            {selectedCourses.length > 0 && (
+              <span className="shrink-0 rounded-full bg-white/25 px-1.5 py-0.5 text-[10px] font-bold">
+                {selectedCourses.length}
+              </span>
+            )}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => handleSelectTopTab('resources')}
+            className={`inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-full px-3 py-2.5 text-xs font-semibold transition ${
+              activeTab === 'resources'
+                ? 'btn-primary-pill'
+                : 'text-[#534D6B] hover:bg-white/80'
+            }`}
+          >
+            <BookOpen className="h-4 w-4 shrink-0" />
+            <span className="truncate">
+              {lang === 'si' ? SI_UI.tabResources : lang === 'ta' ? 'வழிகாட்டிகள்' : 'Guides'}
+            </span>
+          </button>
         </div>
+
+        {/* Mobile Explore Switcher (Option A: Degrees | Universities) */}
+        {isExploreTab && (
+          <div className="mb-4 flex rounded-full bg-white/80 p-1 shadow-sm xl:hidden print:hidden">
+            <button
+              type="button"
+              onClick={() => {
+                setFocusedBriefId(null);
+                setActiveTab('degrees');
+              }}
+              className={`flex flex-1 items-center justify-center gap-1.5 rounded-full py-2 text-xs font-bold transition ${
+                activeTab === 'degrees' ? 'btn-primary-pill' : 'text-[#534D6B]'
+              }`}
+            >
+              <Briefcase className="h-3.5 w-3.5" />
+              {lang === 'si' ? 'උපාධි' : lang === 'ta' ? 'பட்டங்கள்' : 'Degrees'}
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setFocusedUniversity(null);
+                setActiveTab('universities');
+              }}
+              className={`flex flex-1 items-center justify-center gap-1.5 rounded-full py-2 text-xs font-bold transition ${
+                activeTab === 'universities' ? 'btn-primary-pill' : 'text-[#534D6B]'
+              }`}
+            >
+              <Building2 className="h-3.5 w-3.5" />
+              {lang === 'si' ? 'විශ්වවිද්‍යාල' : lang === 'ta' ? 'பல்கலைக்கழகங்கள்' : 'Universities'}
+            </button>
+          </div>
+        )}
+
+        {/* Universal Back Button */}
+        {canGoBack && (
+          <div className="mb-4 print:hidden">
+            <button
+              type="button"
+              onClick={handleGoBack}
+              className="btn-secondary-pill inline-flex min-h-[38px] items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-bold text-[#1A172B] shadow-sm transition hover:bg-white"
+            >
+              <ArrowLeft className="h-4 w-4 text-[#584ED4]" />
+              <span>{lang === 'si' ? 'ආපසු' : lang === 'ta' ? 'பின்செல்' : 'Back'}</span>
+            </button>
+          </div>
+        )}
 
         {/* Tab 1: Input Form + Staged Loading Bar + Results */}
         {activeTab === 'finder' && (
@@ -248,10 +484,53 @@ export default function HomePage() {
                   results={results}
                   selectedCourses={selectedCourses}
                   onToggleCourse={handleToggleCourse}
+                  onOpenCareerBrief={handleOpenCareerBrief}
+                  onOpenUniversity={handleOpenUniversity}
+                  compareCodes={compareCodes}
+                  onToggleCompare={handleToggleCompare}
                 />
               )}
             </div>
           </div>
+        )}
+
+        {/* Tab 2: Degree & Career Guide */}
+        {activeTab === 'degrees' && (
+          <DegreeGuide
+            focusedBriefId={focusedBriefId}
+            onClearFocus={() => setFocusedBriefId(null)}
+            onSelectCourse={handleOpenCareerBrief}
+            onOpenUniversity={handleOpenUniversity}
+          />
+        )}
+
+        {/* Tab 3: Universities Directory */}
+        {activeTab === 'universities' && (
+          <UniversityDirectory
+            focusedUniversity={focusedUniversity}
+            onClearFocus={() => setFocusedUniversity(null)}
+            onSelectUniversity={handleOpenUniversity}
+            onOpenCareerBrief={handleOpenCareerBrief}
+            compareCodes={compareCodes}
+            onToggleCompare={handleToggleCompare}
+            selectedUniCodes={selectedCourses.map((c) => c.uniCode)}
+            onToggleCourse={handleToggleCourse}
+          />
+        )}
+
+        {/* Tab 4: Degree vs. Degree Comparator */}
+        {activeTab === 'compare' && (
+          <DegreeComparator
+            compareCodes={compareCodes}
+            onAddCompare={handleAddCompare}
+            onRemoveCompare={handleRemoveCompare}
+            onClearCompare={() => setCompareCodes([])}
+            studentInput={lastInput}
+            selectedUniCodes={selectedCourses.map((c) => c.uniCode)}
+            onToggleCourse={handleToggleCourse}
+            onOpenCareerBrief={handleOpenCareerBrief}
+            onOpenUniversity={handleOpenUniversity}
+          />
         )}
 
         {/* Tab 2: Uni-Code Preference Table Builder */}
@@ -271,32 +550,96 @@ export default function HomePage() {
         {activeTab === 'resources' && <ResourceHub />}
       </main>
 
-      {/* Mobile Fixed Frosted Bottom Navigation Dock */}
-      <nav className="fixed inset-x-0 bottom-3 z-40 px-4 md:hidden print:hidden">
-        <div className="glass-floating mx-auto grid max-w-md grid-cols-3 gap-1 rounded-full p-1.5">
-          {navItems.map((item) => {
-            const active = activeTab === item.id;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => setActiveTab(item.id)}
-                className={`relative flex min-h-[46px] flex-col items-center justify-center gap-0.5 rounded-full text-[11px] font-semibold transition ${
-                  active ? 'btn-primary-pill' : 'text-[#5A5570]'
-                }`}
-              >
-                <div className="relative">
-                  {item.icon}
-                  {item.badge !== undefined && item.badge > 0 && (
-                    <span className="absolute -right-3 -top-1.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#F2799B] px-1 text-[10px] font-bold text-white shadow">
-                      {item.badge}
-                    </span>
-                  )}
-                </div>
-                <span>{item.shortLabel}</span>
-              </button>
-            );
-          })}
+      {/* Floating Compare Pill */}
+      {compareCodes.length > 0 && activeTab !== 'compare' && (
+        <div className="fixed bottom-20 left-1/2 z-40 -translate-x-1/2 xl:bottom-6 print:hidden">
+          <button
+            type="button"
+            onClick={() => handleSelectTopTab('compare')}
+            className="btn-primary-pill inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-bold shadow-xl"
+          >
+            <Scale className="h-4 w-4" />
+            <span>
+              {isSi ? SI_UI.compareFloating(compareCodes.length) : `Compare (${compareCodes.length}/3)`}
+            </span>
+            <ArrowRight className="h-3.5 w-3.5" />
+          </button>
+        </div>
+      )}
+
+      {/* Mobile Fixed Frosted Bottom Navigation Dock (Option A — 5 Clean Buttons) */}
+      <nav className="safe-bottom fixed inset-x-0 bottom-3 z-40 px-4 xl:hidden print:hidden">
+        <div className="glass-floating mx-auto grid max-w-md grid-cols-5 gap-1 rounded-full p-1.5">
+          <button
+            type="button"
+            onClick={() => handleSelectTopTab('finder')}
+            className={`relative flex min-h-[46px] flex-col items-center justify-center gap-0.5 rounded-full text-[10px] font-semibold transition ${
+              activeTab === 'finder' ? 'btn-primary-pill' : 'text-[#5A5570]'
+            }`}
+          >
+            <Search className="h-4 w-4" />
+            <span>{isSi ? SI_UI.tabFinderShort : 'Finder'}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() =>
+              handleSelectTopTab(activeTab === 'universities' ? 'universities' : 'degrees')
+            }
+            className={`relative flex min-h-[46px] flex-col items-center justify-center gap-0.5 rounded-full text-[10px] font-semibold transition ${
+              isExploreTab ? 'btn-primary-pill' : 'text-[#5A5570]'
+            }`}
+          >
+            <Compass className="h-4 w-4" />
+            <span>{lang === 'si' ? 'ගවේෂණය' : lang === 'ta' ? 'ஆய்வு' : 'Explore'}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => handleSelectTopTab('compare')}
+            className={`relative flex min-h-[46px] flex-col items-center justify-center gap-0.5 rounded-full text-[10px] font-semibold transition ${
+              activeTab === 'compare' ? 'btn-primary-pill' : 'text-[#5A5570]'
+            }`}
+          >
+            <div className="relative">
+              <Scale className="h-4 w-4" />
+              {compareCodes.length > 0 && (
+                <span className="absolute -right-3 -top-1.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#F2799B] px-1 text-[10px] font-bold text-white shadow">
+                  {compareCodes.length}
+                </span>
+              )}
+            </div>
+            <span>{isSi ? SI_UI.tabCompare : 'Compare'}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => handleSelectTopTab('builder')}
+            className={`relative flex min-h-[46px] flex-col items-center justify-center gap-0.5 rounded-full text-[10px] font-semibold transition ${
+              activeTab === 'builder' ? 'btn-primary-pill' : 'text-[#5A5570]'
+            }`}
+          >
+            <div className="relative">
+              <ClipboardList className="h-4 w-4" />
+              {selectedCourses.length > 0 && (
+                <span className="absolute -right-3 -top-1.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#F2799B] px-1 text-[10px] font-bold text-white shadow">
+                  {selectedCourses.length}
+                </span>
+              )}
+            </div>
+            <span>{isSi ? SI_UI.tabBuilderShort : 'Uni-Codes'}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => handleSelectTopTab('resources')}
+            className={`relative flex min-h-[46px] flex-col items-center justify-center gap-0.5 rounded-full text-[10px] font-semibold transition ${
+              activeTab === 'resources' ? 'btn-primary-pill' : 'text-[#5A5570]'
+            }`}
+          >
+            <BookOpen className="h-4 w-4" />
+            <span>{isSi ? SI_UI.tabResourcesShort : 'Guides'}</span>
+          </button>
         </div>
       </nav>
     </div>

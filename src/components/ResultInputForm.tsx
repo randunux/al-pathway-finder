@@ -12,6 +12,8 @@ import {
 } from '@/data/subjects';
 import { StudentInput, StudentSubject } from '@/engine/matcher';
 import { useLanguage } from '@/i18n/LanguageContext';
+import { SI_STREAMS, trDistrict, trSubject } from '@/i18n/sinhala';
+import { TA_STREAMS } from '@/i18n/tamil';
 import SoftSelect from './SoftSelect';
 
 interface Props {
@@ -36,7 +38,7 @@ export default function ResultInputForm({
   onReset,
   isSearching = false,
 }: Props) {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
 
   const [stream, setStream] = useState<ALStream>('PHYSICAL_SCIENCE');
   const [autoSwitchedToCommon, setAutoSwitchedToCommon] = useState(false);
@@ -118,19 +120,37 @@ export default function ResultInputForm({
   const primarySet = new Set(primarySubjects);
   const otherSubjects = ALL_AL_SUBJECTS.filter((s) => !primarySet.has(s));
 
-  const streamOptions = STREAMS.map((s) => ({ value: s, label: t.streams[s] }));
-  const districtOptions = DISTRICTS.map((d) => ({ value: d, label: d }));
+  const streamOptions = STREAMS.map((s) => ({
+    value: s,
+    label:
+      lang === 'si'
+        ? SI_STREAMS[s] || t.streams[s]
+        : lang === 'ta'
+        ? TA_STREAMS[s] || t.streams[s]
+        : t.streams[s],
+  }));
+  const districtOptions = DISTRICTS.map((d) => ({ value: d, label: trDistrict(d, lang) }));
   const gradeOptions = GRADES.map((g) => ({ value: g, label: g }));
   const subjectGroups = [
     {
-      label: t.streams[stream],
-      options: primarySubjects.map((s) => ({ value: s, label: s })),
+      label:
+        lang === 'si'
+          ? SI_STREAMS[stream] || t.streams[stream]
+          : lang === 'ta'
+          ? TA_STREAMS[stream] || t.streams[stream]
+          : t.streams[stream],
+      options: primarySubjects.map((s) => ({ value: s, label: trSubject(s, lang) })),
     },
     ...(otherSubjects.length > 0
       ? [
           {
-            label: 'All Other Official A/L Subjects',
-            options: otherSubjects.map((s) => ({ value: s, label: s })),
+            label:
+              lang === 'si'
+                ? 'අනෙකුත් සියලුම උසස් පෙළ විෂයයන්'
+                : lang === 'ta'
+                ? 'மற்ற அனைத்து உ/த பாடங்கள்'
+                : 'All Other Official A/L Subjects',
+            options: otherSubjects.map((s) => ({ value: s, label: trSubject(s, lang) })),
           },
         ]
       : []),
@@ -281,40 +301,71 @@ export default function ResultInputForm({
           </div>
 
           {includeOL && (
-            <div className="mt-3 flex flex-wrap gap-2.5 border-t border-white/70 pt-3">
-              <div className="flex items-center gap-1.5 text-xs">
-                <span className="font-medium text-[#534D6B]">{t.olEnglish}:</span>
-                <SoftSelect
-                  value={olEnglish}
-                  onChange={(val) => setOlEnglish(val as ALGrade)}
-                  options={gradeOptions}
-                  compact
-                  className="w-[68px]"
-                  ariaLabel={t.olEnglish}
-                />
-              </div>
-              <div className="flex items-center gap-1.5 text-xs">
-                <span className="font-medium text-[#534D6B]">{t.olMaths}:</span>
-                <SoftSelect
-                  value={olMaths}
-                  onChange={(val) => setOlMaths(val as ALGrade)}
-                  options={gradeOptions}
-                  compact
-                  className="w-[68px]"
-                  ariaLabel={t.olMaths}
-                />
-              </div>
-              <div className="flex items-center gap-1.5 text-xs">
-                <span className="font-medium text-[#534D6B]">Sci:</span>
-                <SoftSelect
-                  value={olScience}
-                  onChange={(val) => setOlScience(val as ALGrade)}
-                  options={gradeOptions}
-                  compact
-                  className="w-[68px]"
-                  ariaLabel="O/L Science"
-                />
-              </div>
+            /* Clean 1-Tap O/L Grade Pills */
+            <div className="mt-3 space-y-2.5 border-t border-white/70 pt-3">
+              {[
+                {
+                  key: 'english',
+                  label:
+                    lang === 'si'
+                      ? 'O/L ඉංග්‍රීසි'
+                      : lang === 'ta'
+                      ? 'O/L ஆங்கிலம்'
+                      : 'O/L English',
+                  value: olEnglish,
+                  setter: setOlEnglish,
+                },
+                {
+                  key: 'maths',
+                  label:
+                    lang === 'si'
+                      ? 'O/L ගණිතය'
+                      : lang === 'ta'
+                      ? 'O/L கணிதம்'
+                      : 'O/L Mathematics',
+                  value: olMaths,
+                  setter: setOlMaths,
+                },
+                {
+                  key: 'science',
+                  label:
+                    lang === 'si'
+                      ? 'O/L විද්‍යාව'
+                      : lang === 'ta'
+                      ? 'O/L விஞ்ஞானம்'
+                      : 'O/L Science',
+                  value: olScience,
+                  setter: setOlScience,
+                },
+              ].map((row) => (
+                <div
+                  key={row.key}
+                  className="flex flex-col gap-1.5 rounded-2xl bg-white/75 px-3.5 py-2.5 sm:flex-row sm:items-center sm:justify-between"
+                >
+                  <span className="text-xs font-semibold text-[#3C3656]">
+                    {row.label}
+                  </span>
+                  <div className="grid grid-cols-5 gap-1.5 sm:flex">
+                    {(['A', 'B', 'C', 'S', 'W'] as const).map((grade) => {
+                      const active = row.value === (grade as any);
+                      return (
+                        <button
+                          key={grade}
+                          type="button"
+                          onClick={() => row.setter(grade as any)}
+                          className={`min-h-[34px] min-w-[38px] rounded-xl text-xs font-bold transition ${
+                            active
+                              ? 'bg-[#6258DC] text-white shadow-sm'
+                              : 'bg-[#F3F0FD] text-[#534D6B] hover:bg-[#E7E2FB]'
+                          }`}
+                        >
+                          {grade}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              ))}
             </div>
           )}
         </div>

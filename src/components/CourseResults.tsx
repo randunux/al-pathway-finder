@@ -19,7 +19,10 @@ import {
   Copy,
   Award,
   Wallet,
+  Briefcase,
+  Scale,
 } from 'lucide-react';
+import { getCareerBrief } from '@/data/careerBriefs';
 import {
   buildWhatsAppSummary,
   MatchedUGCCourse,
@@ -29,12 +32,23 @@ import {
 import { FundingType, SectionBPathway } from '@/types';
 import { useLanguage } from '@/i18n/LanguageContext';
 import { getLocalized } from '@/i18n/translations';
+import {
+  SI_UI,
+  trCategory,
+  trCourseName,
+  trMediums,
+  trUniversity,
+} from '@/i18n/sinhala';
 
 interface Props {
   studentInput: StudentInput;
   results: MatchResults;
   selectedCourses: MatchedUGCCourse[];
   onToggleCourse: (course: MatchedUGCCourse) => void;
+  onOpenCareerBrief?: (briefId: string) => void;
+  onOpenUniversity?: (universityName: string) => void;
+  compareCodes?: string[];
+  onToggleCompare?: (uniCode: string) => void;
 }
 
 const FUNDING_STYLES: Record<FundingType, string> = {
@@ -82,8 +96,13 @@ export default function CourseResults({
   results,
   selectedCourses,
   onToggleCourse,
+  onOpenCareerBrief,
+  onOpenUniversity,
+  compareCodes = [],
+  onToggleCompare,
 }: Props) {
   const { lang, t } = useLanguage();
+  const isSi = lang === 'si';
   const [forceShowExtras, setForceShowExtras] = useState(false);
   const [expandedCodes, setExpandedCodes] = useState<Record<string, boolean>>({});
   const [copiedWa, setCopiedWa] = useState(false);
@@ -113,6 +132,8 @@ export default function CourseResults({
 
   const renderCourseCard = (course: MatchedUGCCourse) => {
     const isAdded = selectedUniCodes.includes(course.uniCode);
+    const isCompared = compareCodes.includes(course.uniCode);
+    const compareDisabled = !isCompared && compareCodes.length >= 3;
     const isExpanded = Boolean(expandedCodes[course.uniCode]);
     const showOlBadge =
       Boolean(course.olRequirements) &&
@@ -158,11 +179,27 @@ export default function CourseResults({
           </div>
 
           <h4 className="text-[15px] font-bold leading-snug text-[#1A172B]">
-            {getLocalized(course.name, lang)}
+            {isSi ? trCourseName(course.name.en, lang) : getLocalized(course.name, lang)}
           </h4>
-          <p className="mt-1 text-xs font-medium text-[#6E6886]">
-            {getLocalized(course.university, lang)}
-          </p>
+          {onOpenUniversity ? (
+            <button
+              type="button"
+              onClick={() => onOpenUniversity(course.university.en)}
+              className="mt-1 inline-flex items-center gap-1 text-left text-xs font-medium text-[#584ED4] hover:underline"
+            >
+              <span>
+                {isSi
+                  ? trUniversity(course.university.en, lang)
+                  : getLocalized(course.university, lang)}
+              </span>
+            </button>
+          ) : (
+            <p className="mt-1 text-xs font-medium text-[#6E6886]">
+              {isSi
+                ? trUniversity(course.university.en, lang)
+                : getLocalized(course.university, lang)}
+            </p>
+          )}
 
           {/* Consistency, Trend & Special Intake Chips */}
           <div className="mt-3 flex flex-wrap items-center gap-1.5">
@@ -170,7 +207,9 @@ export default function CourseResults({
               <span
                 className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-bold ${consistencyColor}`}
               >
-                Cleared {course.yearsCleared}/{course.totalValidYears} yrs
+                {isSi
+                  ? SI_UI.clearedYears(course.yearsCleared, course.totalValidYears)
+                  : `Cleared ${course.yearsCleared}/${course.totalValidYears} yrs`}
               </span>
             )}
             {course.trend && (
@@ -178,19 +217,19 @@ export default function CourseResults({
                 {course.trend === 'RISING' && (
                   <>
                     <TrendingUp className="h-3 w-3 text-[#C82850]" />
-                    Rising
+                    {isSi ? SI_UI.trendRising : 'Rising'}
                   </>
                 )}
                 {course.trend === 'FALLING' && (
                   <>
                     <TrendingDown className="h-3 w-3 text-[#179B63]" />
-                    Falling
+                    {isSi ? SI_UI.trendFalling : 'Falling'}
                   </>
                 )}
                 {course.trend === 'STABLE' && (
                   <>
                     <Minus className="h-3 w-3 text-[#6258DC]" />
-                    Stable
+                    {isSi ? SI_UI.trendStable : 'Stable'}
                   </>
                 )}
               </span>
@@ -198,7 +237,7 @@ export default function CourseResults({
             {course.specialIntakeEligible && (
               <span className="inline-flex items-center gap-1 rounded-full bg-[#FADCE8] px-2.5 py-0.5 text-[10px] font-bold text-[#8E1C49]">
                 <Award className="h-3 w-3" />
-                Sec 6.2 Sports/EC
+                {isSi ? SI_UI.specialIntake : 'Sec 6.2 Sports/EC'}
               </span>
             )}
           </div>
@@ -210,7 +249,8 @@ export default function CourseResults({
                 <div className="flex items-center gap-1.5 rounded-xl bg-[#F4F1FC]/90 px-2.5 py-1.5 text-[11px] font-medium text-[#463D78]">
                   <FileCheck2 className="h-3.5 w-3.5 shrink-0 text-[#6258DC]" />
                   <span>
-                    <strong>O/L Copy Req:</strong> {formatOlReq(course.olRequirements)}
+                    <strong>{isSi ? SI_UI.olCopyReq : 'O/L Copy Req:'}</strong>{' '}
+                    {formatOlReq(course.olRequirements)}
                   </span>
                 </div>
               )}
@@ -218,7 +258,13 @@ export default function CourseResults({
                 <div className="flex items-center gap-1.5 rounded-xl bg-[#FFF1DC] px-2.5 py-1.5 text-[11px] font-medium text-[#8E530B]">
                   <AlertTriangle className="h-3.5 w-3.5 shrink-0 text-[#D98218]" />
                   <span>
-                    Medium: <strong>{course.mediums.join(' / ')}</strong> only
+                    {isSi ? (
+                      SI_UI.mediumOnly(trMediums(course.mediums, lang))
+                    ) : (
+                      <>
+                        Medium: <strong>{course.mediums.join(' / ')}</strong> only
+                      </>
+                    )}
                   </span>
                 </div>
               )}
@@ -252,7 +298,7 @@ export default function CourseResults({
             onClick={() => toggleDetails(course.uniCode)}
             className="mt-2.5 flex w-full items-center justify-between rounded-xl px-2 py-1.5 text-[11px] font-semibold text-[#584ED4] transition hover:bg-white/60"
           >
-            <span>Inside the Degree</span>
+            <span>{isSi ? SI_UI.insideDegree : 'Inside the Degree'}</span>
             <ChevronDown
               className={`h-3.5 w-3.5 transition-transform ${
                 isExpanded ? 'rotate-180' : ''
@@ -264,19 +310,27 @@ export default function CourseResults({
             <div className="mt-1 space-y-2 rounded-2xl bg-white/75 p-3 text-[11px] text-[#46405E]">
               <div className="grid grid-cols-3 gap-2 text-center">
                 <div className="rounded-xl bg-[#F4F1FC] p-1.5">
-                  <div className="text-[9px] uppercase text-[#7A7492]">Duration</div>
-                  <div className="font-bold text-[#1A172B]">{course.durationYears} yrs</div>
+                  <div className="text-[9px] uppercase text-[#7A7492]">
+                    {isSi ? SI_UI.duration : 'Duration'}
+                  </div>
+                  <div className="font-bold text-[#1A172B]">
+                    {isSi ? SI_UI.yearsUnit(course.durationYears) : `${course.durationYears} yrs`}
+                  </div>
                 </div>
                 <div className="rounded-xl bg-[#F4F1FC] p-1.5">
-                  <div className="text-[9px] uppercase text-[#7A7492]">Seats</div>
+                  <div className="text-[9px] uppercase text-[#7A7492]">
+                    {isSi ? SI_UI.seats : 'Seats'}
+                  </div>
                   <div className="font-bold text-[#1A172B]">
                     {course.proposedIntake ?? '—'}
                   </div>
                 </div>
                 <div className="rounded-xl bg-[#F4F1FC] p-1.5">
-                  <div className="text-[9px] uppercase text-[#7A7492]">Medium</div>
+                  <div className="text-[9px] uppercase text-[#7A7492]">
+                    {isSi ? SI_UI.medium : 'Medium'}
+                  </div>
                   <div className="truncate font-bold text-[#1A172B]">
-                    {course.mediums.join('/')}
+                    {trMediums(course.mediums, lang)}
                   </div>
                 </div>
               </div>
@@ -287,7 +341,9 @@ export default function CourseResults({
 
               {course.specializations.length > 0 && (
                 <div>
-                  <div className="mb-1 font-bold text-[#1A172B]">Degree / Specializations:</div>
+                  <div className="mb-1 font-bold text-[#1A172B]">
+                    {isSi ? SI_UI.specializationsHeading : 'Degree / Specializations:'}
+                  </div>
                   <ul className="list-disc space-y-0.5 pl-4 text-[11px] leading-snug">
                     {course.specializations.map((sp) => (
                       <li key={sp}>{sp}</li>
@@ -296,9 +352,29 @@ export default function CourseResults({
                 </div>
               )}
 
+              {onOpenCareerBrief && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    const brief = getCareerBrief(
+                      course.courseCode,
+                      course.name.en,
+                      course.category
+                    );
+                    onOpenCareerBrief(brief.id);
+                  }}
+                  className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#ECEAFE] px-3 py-2 text-[11px] font-bold text-[#534AC9] transition hover:bg-[#DFDCFD]"
+                >
+                  <Briefcase className="h-3.5 w-3.5" />
+                  {isSi ? SI_UI.readCareerBrief : 'Read Career Brief & Job Roles →'}
+                </button>
+              )}
+
               {course.handbookPage && (
                 <div className="text-[10px] text-[#7A7492]">
-                  UGC Handbook 2025/2026 · Page {course.handbookPage}
+                  {isSi
+                    ? SI_UI.handbookPage(course.handbookPage)
+                    : `UGC Handbook 2025/2026 · Page ${course.handbookPage}`}
                 </div>
               )}
             </div>
@@ -321,18 +397,53 @@ export default function CourseResults({
             )}
           </div>
 
-          <button
-            type="button"
-            onClick={() => onToggleCourse(course)}
-            className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-semibold transition ${
-              isAdded
-                ? 'bg-[#179B63] text-white shadow-sm'
-                : 'bg-[#ECEAFE] text-[#534AC9] hover:bg-[#DFDCFD]'
-            }`}
-          >
-            {isAdded ? <Check className="h-3.5 w-3.5" /> : <Plus className="h-3.5 w-3.5" />}
-            {isAdded ? t.addedToTable : t.addToTable}
-          </button>
+          <div className="flex items-center gap-1.5">
+            {onToggleCompare && (
+              <button
+                type="button"
+                disabled={compareDisabled}
+                onClick={() => onToggleCompare(course.uniCode)}
+                title={
+                  compareDisabled
+                    ? isSi
+                      ? SI_UI.maxCompareTip
+                      : 'Max 3 courses in Compare'
+                    : isSi
+                    ? SI_UI.compareBtn
+                    : 'Compare this course'
+                }
+                className={`inline-flex min-h-[38px] items-center gap-1 rounded-full px-3 py-1.5 text-xs font-semibold transition disabled:opacity-40 ${
+                  isCompared
+                    ? 'bg-[#6258DC] text-white shadow-sm'
+                    : 'bg-white/85 text-[#534D6B] hover:bg-white'
+                }`}
+              >
+                <Scale className="h-3.5 w-3.5" />
+                <span className="hidden sm:inline">
+                  {isSi
+                    ? isCompared
+                      ? SI_UI.comparingBtn
+                      : SI_UI.compareBtn
+                    : isCompared
+                    ? 'Comparing'
+                    : 'Compare'}
+                </span>
+              </button>
+            )}
+
+            <button
+              type="button"
+              onClick={() => onToggleCourse(course)}
+              className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-semibold transition ${
+                isAdded
+                  ? 'bg-[#179B63] text-white shadow-sm'
+                  : 'bg-[#ECEAFE] text-[#534AC9] hover:bg-[#DFDCFD]'
+              }`}
+            >
+              {isAdded ? <Check className="h-3.5 w-3.5" /> : <Plus className="h-3.5 w-3.5" />}
+              {isAdded ? t.addedToTable : t.addToTable}
+            </button>
+          </div>
         </div>
       </div>
     );
@@ -468,12 +579,12 @@ export default function CourseResults({
             {copiedWa ? (
               <>
                 <Check className="h-3.5 w-3.5 text-[#179B63]" />
-                Copied!
+                {isSi ? SI_UI.copied : 'Copied!'}
               </>
             ) : (
               <>
                 <Copy className="h-3.5 w-3.5" />
-                Copy Summary
+                {isSi ? SI_UI.copySummary : 'Copy Summary'}
               </>
             )}
           </button>
@@ -528,10 +639,10 @@ export default function CourseResults({
 
           <div className="flex items-center gap-2">
             <span className="rounded-full bg-[#E1F7EC] px-3 py-1 text-xs font-semibold text-[#176B46]">
-              {results.safeCount} Safe
+              {isSi ? SI_UI.safeCount(results.safeCount) : `${results.safeCount} Safe`}
             </span>
             <span className="rounded-full bg-[#FFF1DC] px-3 py-1 text-xs font-semibold text-[#8E530B]">
-              {results.stretchCount} Stretch
+              {isSi ? SI_UI.stretchCount(results.stretchCount) : `${results.stretchCount} Stretch`}
             </span>
           </div>
         </div>
@@ -545,13 +656,13 @@ export default function CourseResults({
             <div key={cat} className="space-y-3.5">
               <div className="flex items-center gap-2">
                 <h4 className="text-xs font-bold uppercase tracking-wider text-[#6E6886]">
-                  {cat}
+                  {trCategory(cat, lang)}
                 </h4>
                 <span className="rounded-full bg-white/80 px-2.5 py-0.5 text-[11px] font-bold text-[#584ED4]">
                   {results.ugcByCategory[cat].length}
                 </span>
               </div>
-              <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3 lg:grid-cols-3">
                 {results.ugcByCategory[cat].map(renderCourseCard)}
               </div>
             </div>
@@ -568,7 +679,7 @@ export default function CourseResults({
               {results.aptitudeCourses.length}
             </span>
           </div>
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3 lg:grid-cols-3">
             {results.aptitudeCourses.map(renderCourseCard)}
           </div>
         </section>
@@ -585,7 +696,7 @@ export default function CourseResults({
               {t.tabSectionB} ({results.sectionBMatches.length})
             </h3>
           </div>
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3 lg:grid-cols-3">
             {results.sectionBMatches.map(renderSectionBCard)}
           </div>
         </section>
