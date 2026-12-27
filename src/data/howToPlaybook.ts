@@ -70,17 +70,17 @@ export const VISUAL_PATH_STEPS: VisualPathStep[] = [
     },
     actions: {
       en: [
-        'Tap EN, සිං, or தமி at the top right to switch the entire app into your preferred language.',
+        'Switch between English, සිංහල, and தமிழ் anytime at the top-right—or tap "Blog" right next to it to read handbook-backed A/L & UGC guides.',
         'Choose your A/L Stream, your exam District, and type your exact Z-Score (e.g., 1.6500).',
         'Pick your exact 3 A/L subjects and grades (A / B / C / S). If you did mixed subjects (like Maths + Physics + ICT), the app auto-switches to "Common" and matches exact subject rules.',
       ],
       si: [
-        'ඉහළ දකුණු කෙළවරේ EN, සිං හෝ தமி ඔබා මුළු යෙදුමම ඔබට හුරු භාෂාවට හරවා ගන්න.',
+        'ඉහළ දකුණු කෙළවරේ ඇති බොත්තම් මගින් English, සිංහල හෝ தமிழ் මාරු කරන්න—එසේම එයට යාබද "බ්ලොග්" බොත්තමෙන් UGC නීති සහ මාර්ගෝපදේශ කියවන්න.',
         'ඔබේ A/L විෂය ධාරාව, විභාග දිස්ත්‍රික්කය සහ නිවැරදි Z-Score අගය (උදා: 1.6500) ඇතුළත් කරන්න.',
         'ඔබේ A/L විෂයන් 3 සහ සාමාර්ථ (A / B / C / S) තෝරන්න. මිශ්‍ර විෂයන් (උදා: Maths + Physics + ICT) තේරූ විට යෙදුම ඉබේම "Common" වෙත මාරු වී නිවැරදිව ගලපයි.',
       ],
       ta: [
-        'மேல் வலதுபுறத்தில் EN, සිං அல்லது தமி பொத்தானைத் தட்டி முழு செயலியையும் உங்கள் மொழிக்கு மாற்றவும்.',
+        'மேல் வலதுபுறத்தில் English, සිංහල அல்லது தமிழ் மொழியை மாற்றலாம்—அதன் அருகிலுள்ள "வலைப்பதிவு" பொத்தானை அழுத்தி UGC வழிகாட்டிகளைப் படிக்கலாம்.',
         'உங்கள் A/L பிரிவு, தேர்வு மாவட்டம் மற்றும் சரியான Z-Score ஐ (எ.கா: 1.6500) உள்ளிடவும்.',
         'உங்கள் 3 A/L பாடங்களையும் பெறுபேறுகளையும் (A / B / C / S) தேர்ந்தெடுக்கவும். கலப்புப் பாடங்களாயின் செயலி தானாகவே "Common" பிரிவுக்கு மாறிப் பொருத்தும்.',
       ],

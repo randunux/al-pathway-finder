@@ -91,7 +91,7 @@ export default function HowToPage() {
 
       {/* Sticky 9-Step Connected Journey Map Bar (Zero Dropdowns — Clear Path at a Glance) */}
       <div className="sticky top-[70px] z-30 border-b border-white/80 bg-[#EEF0FB]/95 py-2.5 backdrop-blur-md print:hidden">
-        <div className="mx-auto flex w-full max-w-[1400px] items-center gap-1.5 overflow-x-auto px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto flex w-full max-w-[1600px] items-center gap-1.5 overflow-x-auto px-4 sm:px-6 lg:px-8">
           {VISUAL_PATH_STEPS.map((s, idx) => {
             const isActive = activeId === s.id;
             return (
@@ -123,7 +123,7 @@ export default function HowToPage() {
         </div>
       </div>
 
-      <main className="mx-auto w-full max-w-[1280px] px-4 pb-20 pt-5 sm:px-6 lg:px-8">
+      <main className="mx-auto w-full max-w-[1600px] px-4 pb-20 pt-5 sm:px-6 lg:px-8">
         {/* Top Back Link + Clear Journey Intro */}
         <div className="mb-4">
           <Link

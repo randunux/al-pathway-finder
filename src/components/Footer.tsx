@@ -86,6 +86,16 @@ export default function Footer({ withMobileDockOffset = false }: Props) {
                   {isSi ? 'ශ්‍රී ලංකා රාජ්‍ය විශ්වවිද්‍යාල' : isTa ? 'அரச பல்கலைக்கழகங்கள்' : 'Sri Lankan State Universities'}
                 </Link>
               </li>
+              <li>
+                <Link href="/blog" className="transition hover:text-[#584ED4]">
+                  {isSi ? 'A/L සහ UGC බ්ලොග් ලිපි' : isTa ? 'A/L & UGC வழிகாட்டி வலைப்பதிவு' : 'A/L & UGC Guides Blog'}
+                </Link>
+              </li>
+              <li>
+                <Link href="/ugc-handbook" className="transition hover:text-[#584ED4]">
+                  {isSi ? 'UGC අත්පොත 2025/2026' : isTa ? 'UGC கையேடு 2025/2026' : 'UGC Handbook (2025/2026)'}
+                </Link>
+              </li>
             </ul>
           </div>
 

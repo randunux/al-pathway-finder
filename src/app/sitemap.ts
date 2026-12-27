@@ -3,6 +3,7 @@ import {
   getAllStaticDegrees,
   getAllStaticUniversities,
 } from '@/lib/seoDirectory';
+import { BLOG_POSTS } from '@/data/blogPosts';
 
 export const dynamic = 'force-static';
 
@@ -30,6 +31,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/how-to`, lastModified, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${BASE_URL}/degrees`, lastModified, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${BASE_URL}/universities`, lastModified, changeFrequency: 'monthly', priority: 0.9 },
+    { url: `${BASE_URL}/ugc-handbook`, lastModified, changeFrequency: 'monthly', priority: 0.85 },
+    { url: `${BASE_URL}/blog`, lastModified, changeFrequency: 'weekly', priority: 0.85 },
+    ...BLOG_POSTS.map((post) => ({
+      url: `${BASE_URL}/blog/${post.slug}`,
+      lastModified: new Date(post.publishedAt),
+      changeFrequency: 'monthly' as const,
+      priority: 0.8,
+    })),
     ...degreeUrls,
     ...universityUrls,
     { url: `${BASE_URL}/downloads/2025_handbook.pdf`, lastModified, changeFrequency: 'yearly', priority: 0.6 },

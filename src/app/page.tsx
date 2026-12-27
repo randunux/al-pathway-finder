@@ -17,6 +17,7 @@ import {
 import Navbar from '@/components/Navbar';
 import HowToBanner from '@/components/HowToBanner';
 import Footer from '@/components/Footer';
+import HomeSeoFaq from '@/components/HomeSeoFaq';
 import ResultInputForm from '@/components/ResultInputForm';
 import CourseResults from '@/components/CourseResults';
 import DegreeGuide from '@/components/DegreeGuide';
@@ -552,6 +553,8 @@ export default function HomePage() {
         {/* Tab 3: Downloads & Guides */}
         {activeTab === 'resources' && <ResourceHub />}
       </main>
+
+      <HomeSeoFaq />
 
       <Footer withMobileDockOffset />
 

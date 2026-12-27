@@ -17,7 +17,7 @@ const STEPS_META = [
     file: 'path-01-input.png',
     title: 'Pick Language, Stream, District, Z-Score & 3 Subjects',
     points: [
-      'Tap EN / සිං / தமி at the top right to switch the whole app into your language.',
+      'Switch between English, සිංහල, and தமிழ் at the top-right—or tap "Blog" right next to it for handbook-backed A/L & UGC guides.',
       'Select your A/L Stream, exam District, and type your exact Z-Score (e.g., 1.6500).',
       'Pick your exact 3 A/L subjects & grades—mixed subjects auto-switch to "Common".',
     ],
@@ -251,9 +251,10 @@ async function captureMobileScreenshots() {
 
   await page.goto(BASE_URL, { waitUntil: 'networkidle' });
 
-  // Permanently hide Next.js DevTools "N" badge
+  // Permanently hide Next.js DevTools "N" badge & disable smooth scroll during capture
   await page.addStyleTag({
     content: `
+      html, body { scroll-behavior: auto !important; }
       nextjs-portal,
       [data-nextjs-toast],
       [data-nextjs-dialog-overlay],
@@ -265,6 +266,13 @@ async function captureMobileScreenshots() {
     `,
   });
   await page.waitForTimeout(350);
+
+  const safeClick = async (locator) => {
+    await locator.evaluate((el) =>
+      el.scrollIntoView({ block: 'center', behavior: 'instant' })
+    );
+    await locator.click({ force: true });
+  };
 
   // Fill realistic Z-Score 1.6500
   await page.locator('input[inputmode="decimal"]').first().fill('1.6500');
@@ -294,9 +302,9 @@ async function captureMobileScreenshots() {
   // =========================================================================
   // STEP 02: Turn ON O/L Pills & Capture O/L + Sports Rule + Search Button
   // =========================================================================
-  const switches = page.locator('form button[role="switch"]');
-  if ((await switches.count()) >= 1) {
-    await switches.nth(0).click(); // Expand O/L 1-tap A B C S W pills!
+  const olSwitch = page.locator('form button[role="switch"]').first();
+  if ((await olSwitch.count()) >= 1) {
+    await safeClick(olSwitch);
     await page.waitForTimeout(200);
   }
 
@@ -306,7 +314,7 @@ async function captureMobileScreenshots() {
       const switchesList = document.querySelectorAll('form button[role="switch"]');
       const olCard = switchesList[0]?.closest('.rounded-2xl');
       if (olCard) {
-        const y = window.scrollY + olCard.getBoundingClientRect().top - 14;
+        const y = window.scrollY + olCard.getBoundingClientRect().top - 28;
         window.scrollTo({ top: Math.max(0, y), behavior: 'instant' });
       }
     },
@@ -332,13 +340,13 @@ async function captureMobileScreenshots() {
       ? grade2ByAria
       : page.locator('form button:text-is("C")').nth(1);
   if ((await grade2Btn.count()) > 0) {
-    await grade2Btn.click();
+    await safeClick(grade2Btn);
     await page.waitForTimeout(150);
-    await page.locator('button:text-is("S")').last().click();
+    await page.locator('button:text-is("S")').last().click({ force: true });
     await page.waitForTimeout(150);
   }
 
-  await page.locator('form button[type="submit"]:visible').click();
+  await safeClick(page.locator('form button[type="submit"]:visible'));
   await page.waitForSelector('main .glass-card', { state: 'visible', timeout: 10000 });
   await page.waitForTimeout(350);
 
