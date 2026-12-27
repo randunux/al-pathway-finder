@@ -78,15 +78,15 @@ const howToJsonLd = {
         {
           '@type': 'HowToStep',
           position: 3,
-          name: 'Read Safe vs. Stretch Cutoffs Across 4 Years',
-          text: 'Inspect 2022–2025 official district Z-Score cutoffs, Z-Score gaps, and 4-year consistency badges.',
+          name: 'Read Safe vs. Stretch Cutoffs & Missed by 1 Grade Hints',
+          text: 'Inspect 2022–2025 official district Z-Score cutoffs, 4-year consistency badges, and the collapsible Missed by 1 Grade Re-Scrutiny hint bar with DoE fee estimates.',
           image: 'https://zcore.randunu.com/howto/path-03-results.png',
         },
         {
           '@type': 'HowToStep',
           position: 4,
-          name: 'Check Inside the Degree & Aptitude Test Hurdles',
-          text: 'Expand Inside the Degree to verify duration, proposed intake seats, teaching medium, and separate university aptitude tests.',
+          name: 'Check Inside the Degree for 40/55/5 Quotas & Aptitude Hurdles',
+          text: 'Expand Inside the Degree to verify duration, proposed intake seats, the 40% Merit / 55% District / 5% EDD Quota Breakdown for your district, teaching medium, and separate university aptitude tests.',
           image: 'https://zcore.randunu.com/howto/path-04-inside.png',
         },
         {
@@ -120,8 +120,8 @@ const howToJsonLd = {
         {
           '@type': 'HowToStep',
           position: 9,
-          name: 'Review Backup Diplomas, 0% Loans & 2nd-Shy Rules',
-          text: 'Check NTS Nursing, SLIATE, UNIVOTEC, ITUM, NCoE, KDU, and IFSLS 0% loans along with UGC Section 1.7 2nd-shy rules.',
+          name: 'Match Vidyapeeta (49 Courses), Free DTET NVQ & Section B Rules',
+          text: 'Expand the Vidyapeeta (NCoE) 49-Course Matcher and nearest Free Government Technical Colleges (DTET / NVQ 4–6) by district, review grade-filtered NTS Nursing, split MOH diplomas, SLIATE, UNIVOTEC, ITUM, KDU, Law College & IFSLS 0% loans, and check UGC Section 1.7 2nd-shy rules.',
           image: 'https://zcore.randunu.com/howto/path-09-backups.png',
         },
       ],

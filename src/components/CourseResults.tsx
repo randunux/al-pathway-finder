@@ -32,6 +32,10 @@ import {
 import { FundingType, SectionBPathway } from '@/types';
 import { useLanguage } from '@/i18n/LanguageContext';
 import { getLocalized } from '@/i18n/translations';
+import MissedByOneGradeCard from './MissedByOneGradeCard';
+import QuotaBreakdownBox from './QuotaBreakdownBox';
+import NcoeMatcherCard from './NcoeMatcherCard';
+import DtetMatcherCard from './DtetMatcherCard';
 import {
   SI_UI,
   trCategory,
@@ -334,6 +338,13 @@ export default function CourseResults({
                   </div>
                 </div>
               </div>
+
+              <QuotaBreakdownBox
+                proposedIntake={course.proposedIntake}
+                courseCode={course.courseCode}
+                category={course.category}
+                district={studentInput.district}
+              />
 
               {course.minGradeSummary && (
                 <p className="font-semibold text-[#8E530B]">{course.minGradeSummary}</p>
@@ -641,6 +652,9 @@ export default function CourseResults({
         </div>
       )}
 
+      {/* Missed by 1 Grade — A/L Re-Scrutiny Hint Card */}
+      <MissedByOneGradeCard studentInput={studentInput} />
+
       {/* Section A: Categorized State University Courses */}
       <section className="space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -710,6 +724,9 @@ export default function CourseResults({
               {t.tabSectionB} ({results.sectionBMatches.length})
             </h3>
           </div>
+          <NcoeMatcherCard studentInput={studentInput} />
+          <DtetMatcherCard studentInput={studentInput} />
+
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3 lg:grid-cols-3">
             {results.sectionBMatches.map(renderSectionBCard)}
           </div>

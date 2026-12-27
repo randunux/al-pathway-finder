@@ -37,24 +37,25 @@ const STEPS_META = [
   {
     num: '03',
     file: 'path-03-results.png',
-    title: 'Read Matched Degrees & 4-Year District Cutoffs',
+    title: 'Read Safe vs. Stretch Cutoffs & "Missed by 1 Grade" Hints',
     points: [
-      'Check Safe (above 2025 cutoff) vs. Stretch (within 0.15—still worth applying!) & Cleared X/4 yrs.',
+      'Tap the amber "Missed by 1 Grade — Re-Scrutiny Hints" bar (if shown) to see courses a single grade upgrade unlocks.',
+      'Check the top-right status pill (Safe = cleared 2025 cutoff; Stretch = within 0.15—still worth applying!) and "Cleared X/4 yrs".',
       'Inspect all 4 years of your district’s official UGC cutoffs (2025, 2024, 2023, 2022).',
       'Tap the Scale icon to Compare (up to 3) or "+ Add to Uni-Code Table" to save.',
     ],
-    rule: 'Never trust 1 year alone—"Cleared 4/4 yrs" is a rock-solid safety backup.',
+    rule: 'Never skip Stretch courses or Re-Scrutiny checks—put Stretch on top and "Cleared 4/4 yrs" Safe courses at the bottom.',
   },
   {
     num: '04',
     file: 'path-04-inside.png',
-    title: 'Open "Inside the Degree" for Seats, Medium & Hurdles',
+    title: 'Open "Inside the Degree" for 40/55/5 Quotas, Medium & Hurdles',
     points: [
-      'Tap "Inside the Degree" on any card to expand duration, intake seats & medium.',
-      'Check special flags like O/L certificate copies, Nursing 4\'10" height, or Aptitude Tests.',
-      'Tap "Read Career Brief & Job Roles →" to jump straight to that degree’s full guide.',
+      'Tap "Inside the Degree" on any card to expand Duration, Proposed Intake, and Teaching Medium.',
+      'Check the 40% Merit / 55% District / 5% EDD Quota Breakdown bar to see estimated seats reserved for your district.',
+      'Verify Aptitude Test / O/L flags and tap "Read Career Brief & Job Roles →" for the full syllabus.',
     ],
-    rule: 'For 24 Aptitude Test courses, you must apply SEPARATELY to each university when gazettes open.',
+    rule: 'Most UGC intakes split 40% Merit / 55% District / 5% EDD (16 districts). For 24 Aptitude Test courses, apply separately to each university!',
   },
   {
     num: '05',
@@ -103,13 +104,13 @@ const STEPS_META = [
   {
     num: '09',
     file: 'path-09-backups.png',
-    title: 'Check Section B Free Diplomas, Loans & 2nd-Shy Rules',
+    title: 'Match Vidyapeeta (49 Courses), Free DTET NVQ & Section B Pathways',
     points: [
-      'Scroll below UGC matches to explore Free + Stipend (NTS Nursing), Free NVQ 6 (SLIATE/NDT) & 0% Govt Loans.',
-      'Compare tuition (Rs. 0), monthly allowances (~Rs. 30,000+), and service bonds.',
-      'Read the amber 2nd-Shy Warning before registering full-time if you plan to re-sit A/L.',
+      'Expand "Vidyapeeta (NCoE) 49-Course Matcher" to filter National Diploma in Teaching courses by A/L subjects & medium.',
+      'Expand "Free Government Technical Colleges (DTET / NVQ 4–6)" to see nearest colleges in your district and NVQ → UNIVOTEC B.Tech paths.',
+      'Review strict grade-filtered Section B cards (NTS Nursing, split MOH diplomas, SLIATE, UNIVOTEC, ITUM, KDU, Law College & IFSLS 0% Loans) and the 2nd-Shy Warning.',
     ],
-    rule: 'UGC Sec 1.7: Full-time registration at State Uni / NCoE / UNIVOTEC / SLIATE (>60d) blocks future 2nd/3rd shy UGC!',
+    rule: 'UGC Sec 1.7: Full-time registration at State Uni / NCoE / UNIVOTEC / ITUM / KDU blocks future 2nd/3rd shy UGC! (SLIATE: 60-day withdrawal window.)',
   },
 ];
 
@@ -323,31 +324,52 @@ async function captureMobileScreenshots() {
   });
 
   // =========================================================================
-  // STEP 03: Submit & Scroll Directly to First Matched Course Card
+  // STEP 03: Switch Grade 2 ("C" -> "S") so "Missed by 1 Grade" Appears, Then Submit
   // =========================================================================
+  const grade2ByAria = page.locator('button[aria-label="Grade 2"]').first();
+  const grade2Btn =
+    (await grade2ByAria.count()) > 0
+      ? grade2ByAria
+      : page.locator('form button:text-is("C")').nth(1);
+  if ((await grade2Btn.count()) > 0) {
+    await grade2Btn.click();
+    await page.waitForTimeout(150);
+    await page.locator('button:text-is("S")').last().click();
+    await page.waitForTimeout(150);
+  }
+
   await page.locator('form button[type="submit"]:visible').click();
   await page.waitForSelector('main .glass-card', { state: 'visible', timeout: 10000 });
   await page.waitForTimeout(350);
 
   await capturePageStep(page, 'path-03-results.png', {
-    frameHeight: 500,
+    frameHeight: 660,
     anchorFn: () => {
-      const card = document.querySelector('main .glass-card');
-      if (card) {
-        const y = window.scrollY + card.getBoundingClientRect().top - 22;
+      const hintBar = Array.from(document.querySelectorAll('main section')).find((s) =>
+        s.textContent?.includes('Missed by 1 Grade')
+      );
+      const anchor = hintBar || document.querySelector('main .glass-card');
+      if (anchor) {
+        const y = window.scrollY + anchor.getBoundingClientRect().top - 16;
         window.scrollTo({ top: Math.max(0, y), behavior: 'instant' });
       }
     },
     pinsFn: makePinsEvaluator(`() => {
+      const hintBar = Array.from(document.querySelectorAll('main section')).find((s) =>
+        s.textContent?.includes('Missed by 1 Grade')
+      );
       const card = document.querySelector('main .glass-card');
-      const statusBadge = card?.querySelector('div > div > span:last-child');
+      const statusBadge = Array.from(card?.querySelectorAll('span') || []).find((s) =>
+        /Safe|Stretch|Aptitude/i.test(s.textContent || '')
+      );
       const cutoffs = card?.querySelector('.grid-cols-4');
       const actions = card?.lastElementChild?.lastElementChild;
       return [
-        { num: 1, el: statusBadge },
-        { num: 2, el: cutoffs },
-        { num: 3, el: actions },
-      ];
+        { num: 1, el: hintBar },
+        { num: 2, el: statusBadge },
+        { num: 3, el: cutoffs },
+        { num: 4, el: actions },
+      ].filter((item) => item.el);
     }`),
   });
 
@@ -361,13 +383,13 @@ async function captureMobileScreenshots() {
   }
 
   await capturePageStep(page, 'path-04-inside.png', {
-    frameHeight: 520,
+    frameHeight: 640,
     anchorFn: () => {
       const btn = Array.from(document.querySelectorAll('main .glass-card button')).find((b) =>
         b.textContent?.includes('Inside the Degree')
       );
       if (btn) {
-        const y = window.scrollY + btn.getBoundingClientRect().top - 48;
+        const y = window.scrollY + btn.getBoundingClientRect().top - 24;
         window.scrollTo({ top: Math.max(0, y), behavior: 'instant' });
       }
     },
@@ -376,13 +398,15 @@ async function captureMobileScreenshots() {
         b.textContent?.includes('Inside the Degree')
       );
       const detailsBox = btn?.nextElementSibling;
-      const statsGrid = detailsBox?.querySelector('.grid-cols-3');
+      const quotaBox = Array.from(detailsBox?.querySelectorAll('div') || []).find((d) =>
+        d.textContent?.includes('Seat Split') || d.textContent?.includes('All-Island Merit')
+      );
       const careerBtn = Array.from(detailsBox?.querySelectorAll('button') || []).find((b) =>
         b.textContent?.includes('Career Brief')
       );
       return [
         { num: 1, el: btn },
-        { num: 2, el: statsGrid },
+        { num: 2, el: quotaBox || detailsBox?.querySelector('.grid-cols-3') },
         { num: 3, el: careerBtn },
       ];
     }`),
@@ -411,28 +435,27 @@ async function captureMobileScreenshots() {
   }
 
   await capturePageStep(page, 'path-09-backups.png', {
-    frameHeight: 600,
+    frameHeight: 640,
     anchorFn: () => {
-      const secBCard = Array.from(document.querySelectorAll('main .glass-card')).find((c) =>
-        c.textContent?.includes('Cost & Stipend Reality')
+      const ncoe = Array.from(document.querySelectorAll('main section')).find((s) =>
+        s.textContent?.includes('Vidyapeeta (NCoE)')
       );
-      if (secBCard) {
-        const y = window.scrollY + secBCard.getBoundingClientRect().top - 18;
+      if (ncoe) {
+        const y = window.scrollY + ncoe.getBoundingClientRect().top - 16;
         window.scrollTo({ top: Math.max(0, y), behavior: 'instant' });
       }
     },
     pinsFn: makePinsEvaluator(`() => {
+      const sections = Array.from(document.querySelectorAll('main section'));
+      const ncoe = sections.find((s) => s.textContent?.includes('Vidyapeeta (NCoE)'));
+      const dtet = sections.find((s) => s.textContent?.includes('Technical Colleges (DTET'));
       const secBCard = Array.from(document.querySelectorAll('main .glass-card')).find((c) =>
         c.textContent?.includes('Cost & Stipend Reality')
       );
-      const fundingPill = secBCard?.querySelector('span');
-      const boxes = secBCard?.querySelectorAll('.rounded-2xl');
-      const costBox = boxes?.[0];
-      const warnBox = boxes?.[boxes.length - 1];
       return [
-        { num: 1, el: fundingPill },
-        { num: 2, el: costBox },
-        { num: 3, el: warnBox },
+        { num: 1, el: ncoe },
+        { num: 2, el: dtet },
+        { num: 3, el: secBCard },
       ];
     }`),
   });

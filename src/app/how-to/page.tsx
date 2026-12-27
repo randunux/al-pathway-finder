@@ -16,6 +16,7 @@ import {
   ZoomIn,
 } from 'lucide-react';
 import Navbar from '@/components/Navbar';
+import Footer from '@/components/Footer';
 import { useLanguage } from '@/i18n/LanguageContext';
 import {
   ORDERING_COMPARISON,
@@ -214,7 +215,7 @@ export default function HowToPage() {
                           type="button"
                           onClick={() =>
                             setZoomImg({
-                              src: `${step.image}?v=4`,
+                              src: `${step.image}?v=5`,
                               title: `Step ${step.num} — ${pick(step.title)}`,
                             })
                           }
@@ -233,7 +234,7 @@ export default function HowToPage() {
                           </div>
 
                           <img
-                            src={`${step.image}?v=4`}
+                            src={`${step.image}?v=5`}
                             alt={pick(step.title)}
                             loading={index < 2 ? 'eager' : 'lazy'}
                             className="block h-auto w-full"
@@ -448,6 +449,7 @@ export default function HowToPage() {
           </div>
         </div>
       )}
+      <Footer />
     </div>
   );
 }

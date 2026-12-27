@@ -28,6 +28,7 @@ const OFFICIAL_PORTALS = [
   { name: 'Ministry of Health (NTS Nursing & Paramedical)', url: 'https://www.health.gov.lk', tag: 'Free + Stipend' },
   { name: 'SLIATE (HNDIT, HNDA, HNDE)', url: 'https://www.sliate.ac.lk', tag: 'Free NVQ 6' },
   { name: 'UNIVOTEC & University Colleges', url: 'https://univotec.ac.lk', tag: 'Free B.Tech' },
+  { name: 'DTET — Colleges of Technology & Technical Colleges', url: 'https://www.dtet.gov.lk', tag: 'Free NVQ 4–6' },
   { name: 'National Colleges of Education (NCoE)', url: 'https://ncoe.moe.gov.lk', tag: 'Teaching Diploma' },
   { name: 'ITUM — National Diploma in Technology (NDT)', url: 'https://itum.mrt.ac.lk', tag: 'Engineering Diploma' },
   { name: 'Ocean University of Sri Lanka', url: 'https://www.ocu.ac.lk', tag: 'Maritime & Fisheries' },

@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useRef, useState } from 'react';
-import Link from 'next/link';
 import {
   ArrowLeft,
   ArrowRight,
@@ -17,6 +16,7 @@ import {
 } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import HowToBanner from '@/components/HowToBanner';
+import Footer from '@/components/Footer';
 import ResultInputForm from '@/components/ResultInputForm';
 import CourseResults from '@/components/CourseResults';
 import DegreeGuide from '@/components/DegreeGuide';
@@ -248,7 +248,7 @@ export default function HomePage() {
       <Navbar />
       <HowToBanner />
 
-      <main className="mx-auto w-full max-w-[1600px] px-4 pb-28 pt-4 sm:px-6 lg:px-8 xl:pb-12">
+      <main className="mx-auto w-full max-w-[1600px] px-4 pb-4 pt-4 sm:px-6 lg:px-8">
         {/* Compact Hero (Single Authoritative H1 for SEO) */}
         <div className="mb-5 text-center sm:mb-6 sm:text-left print:hidden">
           <h1 className="text-sm font-semibold text-[#5A5570] sm:text-base">
@@ -551,35 +551,9 @@ export default function HomePage() {
 
         {/* Tab 3: Downloads & Guides */}
         {activeTab === 'resources' && <ResourceHub />}
-
-        {/* Semantic SEO Footer & Crawlable Site Summary */}
-        <footer className="mt-12 border-t border-white/80 pt-6 text-xs text-[#6E6886] print:hidden">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-            <div className="max-w-3xl leading-relaxed">
-              <strong className="text-[#342E52]">A/L Pathway Finder Sri Lanka</strong> — Free GCE A/L Z-Score university &amp; career guide based on official 2022–2025 University Grants Commission (UGC) district cutoffs across all 25 districts, 255 Uni-Codes, 20 state universities (Colombo, Peradeniya, Moratuwa, Sri Jayewardenepura, Kelaniya, Ruhuna, Jaffna, Sabaragamuwa, Wayamba, Rajarata, Uva Wellassa, Eastern, South Eastern, Vavuniya, UCSC &amp; institutes), plus NTS Nursing, SLIATE, UNIVOTEC, ITUM, NCoE, KDU, and IFSLS interest-free degree loans.
-            </div>
-
-            <div className="flex shrink-0 flex-wrap items-center gap-3 font-semibold text-[#584ED4]">
-              <Link href="/how-to" className="hover:underline">
-                {lang === 'si'
-                  ? 'භාවිතා කරන ආකාරය සහ UGC නීති'
-                  : lang === 'ta'
-                  ? 'பயன்படுத்தும் முறை & UGC விதிகள்'
-                  : 'How to Use & UGC Rules'}
-              </Link>
-              <span className="text-[#C6C0DE]">·</span>
-              <a
-                href="https://www.ugc.ac.lk"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:underline"
-              >
-                UGC Official Portal
-              </a>
-            </div>
-          </div>
-        </footer>
       </main>
+
+      <Footer withMobileDockOffset />
 
       {/* Floating Compare Pill */}
       {compareCodes.length > 0 && activeTab !== 'compare' && (
