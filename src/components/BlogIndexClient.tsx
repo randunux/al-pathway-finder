@@ -3,7 +3,12 @@
 import React, { useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight, Search } from 'lucide-react';
-import { BLOG_POSTS, BlogCategory, BlogPost } from '@/data/blogPosts';
+import {
+  BlogCategory,
+  BlogPost,
+  getPostsByNewest,
+  getTopReadPosts,
+} from '@/data/blogPosts';
 import { useLanguage } from '@/i18n/LanguageContext';
 import BlogTopBar from '@/components/BlogTopBar';
 import Footer from '@/components/Footer';
@@ -75,18 +80,22 @@ export default function BlogIndexClient() {
   const [currentPage, setCurrentPage] = useState(1);
   const archiveRef = useRef<HTMLElement>(null);
 
-  const featuredPost: BlogPost | undefined = BLOG_POSTS[0];
-  const sidePosts: BlogPost[] = BLOG_POSTS.slice(1, 5);
+  const newestPosts = useMemo(() => getPostsByNewest(), []);
+  const featuredPost: BlogPost | undefined = newestPosts[0];
+  const sidePosts: BlogPost[] = useMemo(
+    () => getTopReadPosts(featuredPost?.slug, 4),
+    [featuredPost?.slug]
+  );
 
   const filteredArchive = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return BLOG_POSTS.filter((post) => {
+    return newestPosts.filter((post) => {
       if (category !== 'ALL' && post.category !== category) return false;
       if (!q) return true;
       const haystack = `${post.title.en} ${post.title.si} ${post.title.ta} ${post.excerpt.en} ${post.keywords.join(' ')}`.toLowerCase();
       return haystack.includes(q);
     });
-  }, [category, query]);
+  }, [newestPosts, category, query]);
 
   const totalPages = Math.max(1, Math.ceil(filteredArchive.length / POSTS_PER_PAGE));
   const safePage = Math.min(currentPage, totalPages);
@@ -137,54 +146,64 @@ export default function BlogIndexClient() {
             </h1>
 
             <div className="mt-7 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
-              {/* Left: Large Featured Post */}
-              <Link
-                href={`/blog/${featuredPost.slug}`}
-                className="group block lg:col-span-7"
-              >
-                <div className="aspect-[16/10] w-full overflow-hidden rounded-2xl bg-[#ECEAFE]">
-                  <CoverImage
-                    src={featuredPost.image}
-                    alt={featuredPost.title[lang]}
-                  />
-                </div>
-                <h2 className="mt-4 text-xl font-extrabold leading-snug text-[#1A172B] transition group-hover:text-[#584ED4] sm:text-2xl">
-                  {featuredPost.title[lang]}
-                </h2>
-                <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-[#534D6B]">
-                  {getLeadSnippet(featuredPost)}
+              {/* Left: Newest Featured Post */}
+              <div className="lg:col-span-7">
+                <p className="mb-3 text-[11px] font-bold uppercase tracking-widest text-[#584ED4]">
+                  {isSi ? 'නවතම ලිපිය' : isTa ? 'புதிய கட்டுரை' : 'Latest Guide'}
                 </p>
-                <p className="mt-2.5 text-[11px] font-bold tracking-wider text-[#857FA0]">
-                  {formatMeta(featuredPost)}
-                </p>
-              </Link>
+                <Link
+                  href={`/blog/${featuredPost.slug}`}
+                  className="group block"
+                >
+                  <div className="aspect-[16/10] w-full overflow-hidden rounded-2xl bg-[#ECEAFE]">
+                    <CoverImage
+                      src={featuredPost.image}
+                      alt={featuredPost.title[lang]}
+                    />
+                  </div>
+                  <h2 className="mt-4 text-xl font-extrabold leading-snug text-[#1A172B] transition group-hover:text-[#584ED4] sm:text-2xl">
+                    {featuredPost.title[lang]}
+                  </h2>
+                  <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-[#534D6B]">
+                    {getLeadSnippet(featuredPost)}
+                  </p>
+                  <p className="mt-2.5 text-[11px] font-bold tracking-wider text-[#857FA0]">
+                    {formatMeta(featuredPost)}
+                  </p>
+                </Link>
+              </div>
 
-              {/* Right: 4 Stacked Thumbnail Rows with Clean 2-Line Opening Teaser */}
-              <div className="flex flex-col justify-between divide-y divide-[#E6E0F5]/70 lg:col-span-5">
-                {sidePosts.map((post, idx) => (
-                  <Link
-                    key={post.slug}
-                    href={`/blog/${post.slug}`}
-                    className={`group flex items-start gap-4 ${
-                      idx === 0 ? 'pb-5' : idx === sidePosts.length - 1 ? 'pt-5' : 'py-5'
-                    }`}
-                  >
-                    <div className="aspect-[16/10] w-32 shrink-0 overflow-hidden rounded-xl bg-[#ECEAFE] sm:w-44">
-                      <CoverImage src={post.image} alt={post.title[lang]} />
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <h3 className="line-clamp-2 text-sm font-extrabold leading-snug text-[#1A172B] transition group-hover:text-[#584ED4] sm:text-[15px]">
-                        {post.title[lang]}
-                      </h3>
-                      <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[#534D6B]">
-                        {getLeadSnippet(post)}
-                      </p>
-                      <p className="mt-2 text-[10px] font-bold tracking-wider text-[#857FA0]">
-                        {formatMeta(post)}
-                      </p>
-                    </div>
-                  </Link>
-                ))}
+              {/* Right: Top Reads (4 Stacked Thumbnail Rows) */}
+              <div className="flex flex-col lg:col-span-5">
+                <p className="mb-3 text-[11px] font-bold uppercase tracking-widest text-[#584ED4]">
+                  {isSi ? 'වැඩියෙන්ම කියවූ ලිපි' : isTa ? 'அதிகம் படிக்கப்பட்டவை' : 'Top Reads'}
+                </p>
+                <div className="flex flex-1 flex-col justify-between divide-y divide-[#E6E0F5]/70">
+                  {sidePosts.map((post, idx) => (
+                    <Link
+                      key={post.slug}
+                      href={`/blog/${post.slug}`}
+                      className={`group flex items-start gap-4 ${
+                        idx === 0 ? 'pb-5' : idx === sidePosts.length - 1 ? 'pt-5' : 'py-5'
+                      }`}
+                    >
+                      <div className="aspect-[16/10] w-32 shrink-0 overflow-hidden rounded-xl bg-[#ECEAFE] sm:w-44">
+                        <CoverImage src={post.image} alt={post.title[lang]} />
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <h3 className="line-clamp-2 text-sm font-extrabold leading-snug text-[#1A172B] transition group-hover:text-[#584ED4] sm:text-[15px]">
+                          {post.title[lang]}
+                        </h3>
+                        <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[#534D6B]">
+                          {getLeadSnippet(post)}
+                        </p>
+                        <p className="mt-2 text-[10px] font-bold tracking-wider text-[#857FA0]">
+                          {formatMeta(post)}
+                        </p>
+                      </div>
+                    </Link>
+                  ))}
+                </div>
               </div>
             </div>
           </section>

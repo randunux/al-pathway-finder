@@ -2054,6 +2054,56 @@ export const BLOG_POSTS: BlogPost[] = [
   },
 ];
 
+// Curated order of highest-demand evergreen guides shown in the "Top Reads" sidebar.
+// Automatically skips whichever post is currently featured as the newest Hero article.
+export const TOP_READ_SLUGS: string[] = [
+  'ugc-2nd-shy-trap-section-1-7',
+  'how-to-order-ugc-uni-codes-boat-rule',
+  'ugc-40-55-5-quota-explained',
+  'best-free-pathways-for-3-s-passes',
+  'al-re-scrutiny-worth-it-2026',
+];
+
+/** Returns posts sorted newest-first (by publishedAt desc, then latest added in BLOG_POSTS). */
+export function getPostsByNewest(): BlogPost[] {
+  return BLOG_POSTS.map((post, index) => ({ post, index }))
+    .sort((a, b) => {
+      const dateDiff = b.post.publishedAt.localeCompare(a.post.publishedAt);
+      if (dateDiff !== 0) return dateDiff;
+      return b.index - a.index;
+    })
+    .map((entry) => entry.post);
+}
+
+/** Returns up to `count` Top Read posts, excluding the featured hero slug. */
+export function getTopReadPosts(excludeSlug?: string, count = 4): BlogPost[] {
+  const bySlug = new Map(BLOG_POSTS.map((p) => [p.slug, p]));
+  const picked: BlogPost[] = [];
+  const seen = new Set<string>(excludeSlug ? [excludeSlug] : []);
+
+  for (const slug of TOP_READ_SLUGS) {
+    if (picked.length >= count) break;
+    const post = bySlug.get(slug);
+    if (post && !seen.has(post.slug)) {
+      seen.add(post.slug);
+      picked.push(post);
+    }
+  }
+
+  // Fallback fill from newest posts if fewer than `count`
+  if (picked.length < count) {
+    for (const post of getPostsByNewest()) {
+      if (picked.length >= count) break;
+      if (!seen.has(post.slug)) {
+        seen.add(post.slug);
+        picked.push(post);
+      }
+    }
+  }
+
+  return picked;
+}
+
 export function getBlogPostBySlug(slug: string): BlogPost | undefined {
   return BLOG_POSTS.find((post) => post.slug === slug);
 }
