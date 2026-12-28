@@ -82,23 +82,55 @@ export default function FinderWorkspaceClient() {
   const [lastInput, setLastInput] = useState<StudentInput | null>(null);
   const [selectedCourses, setSelectedCourses] = useState<MatchedUGCCourse[]>([]);
 
-  // Honor ?tab=... or #... on initial load (static-export safe)
-  useEffect(() => {
+  // Sync active tab with URL (?tab=...) so refreshes & browser Back/Forward stay on the same tab
+  const syncTabUrl = (tab: ActiveTab, push = true) => {
+    if (typeof window === 'undefined') return;
     try {
-      const params = new URLSearchParams(window.location.search);
-      const fromQuery = params.get('tab')?.toLowerCase() ?? '';
-      const fromHash = window.location.hash.replace(/^#/, '').toLowerCase();
-      const candidate = VALID_TABS.has(fromQuery)
-        ? fromQuery
-        : VALID_TABS.has(fromHash)
-        ? fromHash
-        : '';
-      if (candidate) {
-        setActiveTab(candidate as ActiveTab);
+      const nextUrl = tab === 'finder' ? '/finder' : `/finder?tab=${tab}`;
+      const current = `${window.location.pathname}${window.location.search}`;
+      if (current === nextUrl) return;
+      if (push) {
+        window.history.pushState({ tab }, '', nextUrl);
+      } else {
+        window.history.replaceState({ tab }, '', nextUrl);
       }
     } catch {
-      // ignore URL parsing issues
+      // ignore history errors
     }
+  };
+
+  // Honor ?tab=... or #... on initial load & browser Back/Forward (static-export safe)
+  useEffect(() => {
+    const readTabFromUrl = (): ActiveTab => {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const fromQuery = params.get('tab')?.toLowerCase() ?? '';
+        const fromHash = window.location.hash.replace(/^#/, '').toLowerCase();
+        const candidate = VALID_TABS.has(fromQuery)
+          ? fromQuery
+          : VALID_TABS.has(fromHash)
+          ? fromHash
+          : '';
+        return (candidate as ActiveTab) || 'finder';
+      } catch {
+        return 'finder';
+      }
+    };
+
+    const initial = readTabFromUrl();
+    if (initial !== 'finder') {
+      setActiveTab(initial);
+    }
+
+    const onPopState = () => {
+      const nextTab = readTabFromUrl();
+      setActiveTab(nextTab);
+      if (nextTab !== 'degrees') setFocusedBriefId(null);
+      if (nextTab !== 'universities') setFocusedUniversity(null);
+    };
+
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
   const isExploreTab = activeTab === 'degrees' || activeTab === 'universities';
@@ -144,6 +176,7 @@ export default function FinderWorkspaceClient() {
     if (tab !== 'degrees') setFocusedBriefId(null);
     if (tab !== 'universities') setFocusedUniversity(null);
     setActiveTab(tab);
+    syncTabUrl(tab, true);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -151,6 +184,7 @@ export default function FinderWorkspaceClient() {
     pushCurrentToHistory();
     setFocusedBriefId(briefId);
     setActiveTab('degrees');
+    syncTabUrl('degrees', true);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -158,6 +192,7 @@ export default function FinderWorkspaceClient() {
     pushCurrentToHistory();
     setFocusedUniversity(universityName);
     setActiveTab('universities');
+    syncTabUrl('universities', true);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -166,6 +201,7 @@ export default function FinderWorkspaceClient() {
       const previous = navHistory[navHistory.length - 1];
       setNavHistory((prev) => prev.slice(0, -1));
       setActiveTab(previous.tab);
+      syncTabUrl(previous.tab, false);
       setFocusedBriefId(previous.focusedBriefId);
       setFocusedUniversity(previous.focusedUniversity);
       requestAnimationFrame(() => {
@@ -184,6 +220,7 @@ export default function FinderWorkspaceClient() {
     }
     if (activeTab !== 'finder') {
       setActiveTab('finder');
+      syncTabUrl('finder', false);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
@@ -393,6 +430,7 @@ export default function FinderWorkspaceClient() {
               onClick={() => {
                 setFocusedBriefId(null);
                 setActiveTab('degrees');
+                syncTabUrl('degrees', true);
               }}
               className={`flex flex-1 items-center justify-center gap-1.5 rounded-full py-2 text-xs font-bold transition ${
                 activeTab === 'degrees' ? 'btn-primary-pill' : 'text-[#534D6B]'
@@ -406,6 +444,7 @@ export default function FinderWorkspaceClient() {
               onClick={() => {
                 setFocusedUniversity(null);
                 setActiveTab('universities');
+                syncTabUrl('universities', true);
               }}
               className={`flex flex-1 items-center justify-center gap-1.5 rounded-full py-2 text-xs font-bold transition ${
                 activeTab === 'universities' ? 'btn-primary-pill' : 'text-[#534D6B]'
@@ -571,7 +610,10 @@ export default function FinderWorkspaceClient() {
             onMove={handleMoveCourse}
             onRemove={handleRemoveCourse}
             onClear={() => setSelectedCourses([])}
-            onGoToFinder={() => setActiveTab('finder')}
+            onGoToFinder={() => {
+              setActiveTab('finder');
+              syncTabUrl('finder', true);
+            }}
           />
         )}
 

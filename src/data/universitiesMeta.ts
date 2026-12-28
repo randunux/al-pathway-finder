@@ -348,3 +348,71 @@ export function getUniversityMeta(nameOrSlug: string): UniversityMeta {
     mapUrl,
   };
 }
+
+export function getUniversityHighlight(universityName: string): string {
+  const u = universityName.toUpperCase();
+  if (u.includes('UCSC') || u.includes('SCHOOL OF COMPUTING')) {
+    return 'Sri Lanka’s pioneer computing institute — flagship Computer Science & Information Systems degrees with top tech-industry placement.';
+  }
+  if (u.includes('MORATUWA')) {
+    return 'Premier engineering, IT, architecture, quantity surveying, facilities management & design university with strong corporate ties.';
+  }
+  if (u.includes('PERADENIYA')) {
+    return 'Sri Lanka’s largest residential campus — the only state university offering Dental Surgery and Veterinary Science alongside Medicine, Engineering & Arts.';
+  }
+  if (u.includes('COLOMBO') && !u.includes('SRIPALEE') && !u.includes('INDIGENOUS')) {
+    return 'Historic metropolitan university in Colombo — renowned for Medicine, Law, Science, Management, and Arts.';
+  }
+  if (u.includes('JAYEWARDENEPURA')) {
+    return 'Home to Sri Lanka’s largest Management & Commerce faculty, alongside strong Medical, Engineering, Technology & Applied Sciences faculties.';
+  }
+  if (u.includes('KELANIYA')) {
+    return 'Well-rounded Western Province university known for Software Engineering, MIT, Medicine, Speech Therapy, Commerce & Humanities.';
+  }
+  if (u.includes('RUHUNA')) {
+    return 'Leading Southern university spanning Matara and Galle (Karapitiya & Hapugala) — strong in Engineering, Medicine, Agriculture, Fisheries & Science.';
+  }
+  if (u.includes('JAFFNA')) {
+    return 'Northern Province flagship university offering Medicine, Engineering (Kilinochchi), Computer Science, Law, Agriculture & Performing Arts.';
+  }
+  if (u.includes('SABARAGAMUWA')) {
+    return 'Scenic Belihuloya campus — sole state university for Surveying Sciences, plus strong Software Engineering, Food Science, Tourism & Medicine.';
+  }
+  if (u.includes('WAYAMBA')) {
+    return 'North Western university across Kuliyapitiya and Makandura — known for Food Science & Nutrition, Agriculture, Applied Sciences, Technology & Medicine.';
+  }
+  if (u.includes('RAJARATA')) {
+    return 'Mihintale-based North Central university offering Medicine, Agriculture, Technology, Applied Sciences, and Tourism & Hospitality.';
+  }
+  if (u.includes('UVA WELLASSA')) {
+    return 'Industry-focused Badulla university specializing in value-addition degrees — IIT, Export Agriculture, Animal Science, Entrepreneurship & Tourism.';
+  }
+  if (u.includes('VIPULANANDA')) {
+    return 'Batticaloa aesthetic institute under Eastern University specializing in Carnatic Music, Bharathanatyam, Drama & Visual Arts.';
+  }
+  if (u.includes('TRINCOMALEE')) {
+    return 'Coastal Eastern University campus known for Communication Studies, Computer Science, Languages & Siddha Medicine.';
+  }
+  if (u.includes('EASTERN') && !u.includes('SOUTH') && !u.includes('TRINCOMALEE')) {
+    return 'Eastern Province university in Batticaloa offering Healthcare, Agriculture, Science, Commerce, Arts & Technology.';
+  }
+  if (u.includes('SOUTH EASTERN')) {
+    return 'Oluvil campus in Ampara offering Engineering, Applied Sciences, Management, Technology & Islamic/Arabic studies.';
+  }
+  if (u.includes('VAVUNIYA')) {
+    return 'Focused Northern state university offering IT, Applied Sciences, Business Studies & Technology programs.';
+  }
+  if (u.includes('GAMPAHA') || u.includes('WICKRAMARACHCHI')) {
+    return 'Dedicated university in Yakkala specializing in Indigenous Medicine (Ayurveda), Health Sciences, and Indigenous Technology.';
+  }
+  if (u.includes('INDIGENOUS MEDICINE')) {
+    return 'Colombo-based national institute specializing in Ayurveda and Unani Medicine & Surgery.';
+  }
+  if (u.includes('VISUAL') && u.includes('PERFORMING')) {
+    return 'Colombo’s dedicated state university for Music, Dance, Drama, and Visual Arts.';
+  }
+  if (u.includes('SRIPALEE')) {
+    return 'Horana campus of the University of Colombo dedicated exclusively to Mass Media and Performing Arts.';
+  }
+  return 'UGC-recognized Sri Lankan state higher education institution offering free undergraduate degree programs.';
+}

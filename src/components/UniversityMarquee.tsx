@@ -54,14 +54,14 @@ function CrestPill({ uni, lang }: { uni: MarqueeUni; lang: 'en' | 'si' | 'ta' })
       title={uni.name}
       className="inline-flex shrink-0 items-center gap-2 rounded-full border border-white/70 bg-white/60 px-3 py-1.5 backdrop-blur-sm transition hover:border-[#584ED4]/35 hover:bg-white/90"
     >
-      <span className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white/90 p-1 shadow-sm">
+      <span className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white/95 p-0.5 shadow-sm">
         {!failed && uni.logo ? (
           <img
-            src={uni.logo}
+            src={`${uni.logo}?v=2`}
             alt={uni.logoAlt[lang]}
             loading="lazy"
             onError={() => setFailed(true)}
-            className="h-full w-full object-contain"
+            className="h-full w-full scale-[1.06] object-contain"
           />
         ) : (
           <span className="text-[10px] font-extrabold text-[#584ED4]">{uni.shortName}</span>

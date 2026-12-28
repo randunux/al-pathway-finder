@@ -573,11 +573,11 @@ export default function DegreeDetailClient({ deg }: Props) {
           </div>
         )}
 
-        <div className="-mx-4 mt-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
+        <div className="-mx-4 mt-4 max-h-[72vh] overflow-auto rounded-xl border border-[#EAE4F8] bg-white sm:mx-0">
           <table className="w-full border-collapse text-left text-xs">
             <thead>
-              <tr className="border-b border-[#E5DDFD] bg-white">
-                <th className="sticky left-0 z-10 bg-white p-2.5 font-bold text-[#1A172B] shadow-[2px_0_4px_-2px_rgba(26,23,43,0.08)]">
+              <tr className="bg-white">
+                <th className="sticky left-0 top-0 z-30 border-b border-[#E5DDFD] bg-white p-2.5 font-bold text-[#1A172B] shadow-[2px_1px_4px_-1px_rgba(26,23,43,0.1)]">
                   {isSi ? 'දිස්ත්‍රික්කය' : isTa ? 'மாவட்டம்' : 'District'}
                 </th>
                 {deg.offerings.map((o) => {
@@ -586,7 +586,7 @@ export default function DegreeDetailClient({ deg }: Props) {
                     <th
                       key={o.uniCode}
                       title={`${fullName} (${o.uniCode})`}
-                      className="p-2.5 align-bottom"
+                      className="sticky top-0 z-20 whitespace-nowrap border-b border-[#E5DDFD] bg-white p-2.5 align-bottom shadow-[0_1px_3px_-1px_rgba(26,23,43,0.08)]"
                     >
                       <div className="font-extrabold text-[#1A172B]">{shortName}</div>
                       <div className="font-mono text-[10px] font-semibold text-[#6B6584]">

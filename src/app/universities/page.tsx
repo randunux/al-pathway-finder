@@ -9,7 +9,7 @@ import {
   UniCampusBackdrop,
   UniLogoAvatar,
 } from '@/components/UniversityVisuals';
-import { getUniversityMeta } from '@/data/universitiesMeta';
+import { getUniversityHighlight, getUniversityMeta } from '@/data/universitiesMeta';
 import { getBalancedCardSpan } from '@/lib/balancedGrid';
 import { getAllStaticUniversities } from '@/lib/seoDirectory';
 import { getPageFaqs } from '@/lib/dynamicFaqs';
@@ -59,6 +59,9 @@ export default function UniversitiesIndexPage() {
         <div className="grid grid-cols-1 items-stretch gap-4 md:grid-cols-2 lg:grid-cols-3">
           {universities.map((u) => {
             const meta = getUniversityMeta(u.slug);
+            const highlight = getUniversityHighlight(u.name);
+            const categories = Array.from(new Set(u.courses.map((c) => c.category)));
+
             return (
               <div
                 key={u.slug}
@@ -91,6 +94,27 @@ export default function UniversitiesIndexPage() {
                       {u.name}
                     </Link>
                   </h2>
+
+                  <p className="mt-1.5 max-w-[85%] text-xs leading-relaxed text-[#46405E]">
+                    {highlight}
+                  </p>
+
+                  {/* Category Preview Pills */}
+                  <div className="mt-3 flex flex-wrap gap-1">
+                    {categories.slice(0, 4).map((cat) => (
+                      <span
+                        key={cat}
+                        className="rounded-lg bg-white/90 px-2 py-0.5 text-[10px] font-semibold text-[#534D6B]"
+                      >
+                        {cat}
+                      </span>
+                    ))}
+                    {categories.length > 4 && (
+                      <span className="rounded-lg bg-white/80 px-2 py-0.5 text-[10px] font-semibold text-[#7A7492]">
+                        +{categories.length - 4}
+                      </span>
+                    )}
+                  </div>
                 </div>
                 <div className="relative z-10 mt-4 flex items-center justify-end gap-1 border-t border-[#EFEBF9] pt-3 text-xs font-bold text-[#584ED4]">
                   View Offered Degrees <ArrowRight className="h-3.5 w-3.5" />

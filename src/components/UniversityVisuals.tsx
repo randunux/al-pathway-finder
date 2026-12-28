@@ -34,8 +34,8 @@ export function UniLogoAvatar({
 
   const sizeClass =
     size === 'hero'
-      ? 'h-20 w-20 p-2.5 shadow-md sm:h-24 sm:w-24'
-      : 'h-12 w-12 p-1.5 shadow-sm';
+      ? 'h-20 w-20 p-1 shadow-md sm:h-24 sm:w-24'
+      : 'h-12 w-12 p-0.5 shadow-sm';
 
   const textClass =
     size === 'hero' ? 'text-sm sm:text-base' : 'text-[11px]';
@@ -46,11 +46,11 @@ export function UniLogoAvatar({
     >
       {!failed && meta.logo ? (
         <img
-          src={meta.logo}
+          src={`${meta.logo}?v=2`}
           alt={meta.logoAlt[lang]}
           loading="lazy"
           onError={() => setFailed(true)}
-          className="h-full w-full object-contain"
+          className="h-full w-full scale-[1.06] object-contain"
         />
       ) : (
         <span className={`font-extrabold tracking-tight text-[#584ED4] ${textClass}`}>
@@ -87,7 +87,7 @@ export function UniCampusBackdrop({
     <div className={wrapperClass} aria-hidden="true">
       <div className="h-full w-full" style={isHero ? FOUR_EDGE_FADE_MASK : CARD_FADE_MASK}>
         <img
-          src={meta.photo}
+          src={`${meta.photo}?v=2`}
           alt={meta.photoAlt[lang]}
           loading="lazy"
           onError={() => setFailed(true)}
