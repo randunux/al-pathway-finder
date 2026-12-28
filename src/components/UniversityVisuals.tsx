@@ -46,7 +46,7 @@ export function UniLogoAvatar({
     >
       {!failed && meta.logo ? (
         <img
-          src={`${meta.logo}?v=2`}
+          src={`${meta.logo}?v=3`}
           alt={meta.logoAlt[lang]}
           loading="lazy"
           onError={() => setFailed(true)}

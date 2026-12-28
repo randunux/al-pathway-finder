@@ -57,7 +57,7 @@ function CrestPill({ uni, lang }: { uni: MarqueeUni; lang: 'en' | 'si' | 'ta' })
       <span className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white/95 p-0.5 shadow-sm">
         {!failed && uni.logo ? (
           <img
-            src={`${uni.logo}?v=2`}
+            src={`${uni.logo}?v=3`}
             alt={uni.logoAlt[lang]}
             loading="lazy"
             onError={() => setFailed(true)}
