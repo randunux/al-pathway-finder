@@ -84,7 +84,7 @@ export default function BlogPostClient({ post }: Props) {
             {!imgFailed && post.image ? (
               <img
                 src={post.image}
-                alt={post.title[lang]}
+                alt={post.imageAlt?.[lang] ?? post.title[lang]}
                 onError={() => setImgFailed(true)}
                 className="h-full w-full object-cover"
               />
@@ -234,7 +234,7 @@ export default function BlogPostClient({ post }: Props) {
                     {r.image && (
                       <img
                         src={r.image}
-                        alt={r.title[lang]}
+                        alt={r.imageAlt?.[lang] ?? r.title[lang]}
                         loading="lazy"
                         className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.02]"
                       />

@@ -36,6 +36,7 @@ export interface BlogUsefulLink {
 export interface BlogPost {
   slug: string;
   image: string;
+  imageAlt?: LocalizedText;
   publishedAt: string;
   readTimeMin: number;
   category: BlogCategory;
@@ -55,6 +56,11 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: 'best-free-pathways-for-3-s-passes',
     image: '/blog/3-s-passes.jpg',
+    imageAlt: {
+      en: 'Editorial illustration of four ascending stepping-stone bridges leading to free Sri Lankan government pathways after A/L 3 S passes: teaching, nursing, engineering, and university degrees',
+      si: 'A/L S 3කින් පසු නොමිලේ රජයේ පාඨමාලා වන විද්‍යාපීඨ, හෙද, කාර්මික විද්‍යාල සහ උපාධි මාර්ග පෙන්වන චිත්‍ර සටහන',
+      ta: 'A/L 3 S சித்திக்குப் பின் இலவச அரச பாடநெறிகளான ஆசிரியர், தாதியர், தொழில்நுட்பக் கல்லூரி மற்றும் பட்டப் பாதைகளைக் காட்டும் விளக்கப்படம்',
+    },
     publishedAt: '2026-12-28',
     readTimeMin: 6,
     category: 'Alternatives',
@@ -281,6 +287,11 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: 'how-to-order-ugc-uni-codes-boat-rule',
     image: '/blog/uni-code-order.jpg',
+    imageAlt: {
+      en: 'Editorial illustration of ascending Uni-Code preference cards and an origami boat riding an upward wave toward a top dream university choice',
+      si: 'UGC Uni-Code මනාප පිළිවෙළ සහ බෝට්ටු (Boat) උසස්වීම් ක්‍රමය නිරූපණය කරන ඉහළට ගමන් කරන ඔරුවක චිත්‍ර සටහන',
+      ta: 'UGC Uni-Code விருப்ப ஒழுங்கு அட்டைகளும் Boat உயர்வு அலையும் மேலே செல்வதைக் காட்டும் விளக்கப்படம்',
+    },
     publishedAt: '2026-12-28',
     readTimeMin: 5,
     category: 'UGC Rules',
@@ -488,6 +499,11 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: 'al-re-scrutiny-worth-it-2026',
     image: '/blog/re-scrutiny.jpg',
+    imageAlt: {
+      en: 'Editorial illustration of a magnifying glass inspecting an A/L exam script with rising grade steps and a golden key unlocking university admission',
+      si: 'A/L නැවත සමීක්ෂණය (Re-Scrutiny) මගින් උත්තර පත්‍ර පරීක්ෂා කර සාමාර්ථ ඉහළ යාම නිරූපණය කරන චිත්‍ර සටහන',
+      ta: 'A/L மீள்பரிசீலனை (Re-Scrutiny) மூலம் விடைத்தாள் சரிபார்ப்பையும் தரநிலை உயர்வையும் காட்டும் விளக்கப்படம்',
+    },
     publishedAt: '2026-12-28',
     readTimeMin: 5,
     category: 'Re-Scrutiny',
@@ -699,6 +715,11 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: 'ugc-2nd-shy-trap-section-1-7',
     image: '/blog/2nd-shy.jpg',
+    imageAlt: {
+      en: 'Editorial illustration of a Sri Lankan A/L student at a crossroads avoiding a locked dead-end door and choosing an open path to a state university',
+      si: '2nd Shy සිසුවෙකු UGC 1.7 වගන්තියේ තහනම් මාර්ගය මඟහැර රජයේ විශ්වවිද්‍යාලයට යන නිවැරදි මග තෝරාගන්නා චිත්‍ර සටහන',
+      ta: '2nd Shy மாணவர் UGC பிரிவு 1.7 தடையைத் தவிர்த்து அரச பல்கலைக்கழகத்திற்கான திறந்த பாதையைத் தேர்ந்தெடுக்கும் விளக்கப்படம்',
+    },
     publishedAt: '2026-12-28',
     readTimeMin: 5,
     category: 'UGC Rules',
@@ -909,6 +930,11 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: 'ugc-40-55-5-quota-explained',
     image: '/blog/quota-40-55-5.jpg',
+    imageAlt: {
+      en: 'Editorial illustration of a Sri Lanka map with district nodes balanced beside a graduation cap and a three-part 40/55/5 UGC quota pie chart',
+      si: 'ශ්‍රී ලංකා සිතියම, දිස්ත්‍රික් ලක්ෂ්‍ය සහ UGC 40/55/5 කෝටා බෙදීම නිරූපණය කරන චිත්‍ර සටහන',
+      ta: 'இலங்கை வரைபடம், மாவட்டப் புள்ளிகள் மற்றும் UGC 40/55/5 ஒதுக்கீட்டுப் பிரிவைக் காட்டும் விளக்கப்படம்',
+    },
     publishedAt: '2026-12-28',
     readTimeMin: 5,
     category: 'Z-Score & Quotas',
@@ -1115,6 +1141,11 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: 'mixed-al-subjects-common-stream-guide',
     image: '/blog/mixed-subjects-ict.jpg',
+    imageAlt: {
+      en: 'Editorial illustration of three glowing prisms for Maths, Physics, and ICT merging into a bridge toward a modern computing university dome',
+      si: 'ගණිතය, භෞතික විද්‍යාව සහ ICT විෂයයන් එක්වී පරිගණක හා තාක්ෂණ උපාධි වෙත යන මග නිරූපණය කරන චිත්‍ර සටහන',
+      ta: 'கணிதம், பௌதிகவியல் மற்றும் ICT பாடங்கள் இணைந்து கணினி மற்றும் தொழில்நுட்பப் பட்டங்களுக்குச் செல்லும் பாலத்தைக் காட்டும் விளக்கப்படம்',
+    },
     publishedAt: '2026-12-28',
     readTimeMin: 5,
     category: 'Z-Score & Quotas',
@@ -1303,6 +1334,11 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: 'ol-english-maths-requirements-ugc-degrees',
     image: '/blog/ol-requirements.jpg',
+    imageAlt: {
+      en: 'Editorial illustration of an O/L certificate with three green checkmarks unlocking arches for Law, Nursing, and IT or Management degrees',
+      si: 'O/L ඉංග්‍රීසි, ගණිතය සහ විද්‍යාව සාමාර්ථ මගින් නීතිය, හෙද සහ IT/කළමනාකරණ උපාධි විවෘත වන ආකාරය පෙන්වන චිත්‍ර සටහන',
+      ta: 'O/L ஆங்கிலம், கணிதம் மற்றும் விஞ்ஞான சித்திகள் சட்டம், தாதியர் மற்றும் IT/முகாமைத்துவப் பட்டங்களைத் திறப்பதைக் காட்டும் விளக்கப்படம்',
+    },
     publishedAt: '2026-12-28',
     readTimeMin: 5,
     category: 'UGC Rules',
@@ -1491,6 +1527,11 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: 'common-general-test-30-percent-rule',
     image: '/blog/common-general-test.jpg',
+    imageAlt: {
+      en: 'Editorial illustration of a green progress gauge and three stepping-stone arches helping a student pass the 30 percent Common General Test barrier into university',
+      si: 'සාමාන්‍ය පොදු පරීක්ෂණයේ 30% සීමාව සහ අවස්ථා 3 නීතිය හරහා විශ්වවිද්‍යාලයට පිවිසෙන ආකාරය පෙන්වන චිත්‍ර සටහන',
+      ta: 'பொதுச் சாதாரணப் பரீட்சையின் 30% அளவுகோல் மற்றும் 3 முயற்சிகள் மூலம் பல்கலைக்கழகத்திற்குள் செல்லும் வழியைக் காட்டும் விளக்கப்படம்',
+    },
     publishedAt: '2026-12-28',
     readTimeMin: 5,
     category: 'UGC Rules',
@@ -1679,6 +1720,11 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: 'ugc-aptitude-tests-2026-guide',
     image: '/blog/aptitude-tests.jpg',
+    imageAlt: {
+      en: 'Editorial illustration of a compass rose surrounded by architecture, design, computing, film, and sports icons representing Sri Lanka UGC Aptitude Test degrees',
+      si: 'වාස්තු විද්‍යාව, නිර්මාණකරණය, IT, සිනමා සහ ක්‍රීඩා ඇතුළු UGC අභියෝග්‍යතා පරීක්ෂණ උපාධි නිරූපණය කරන චිත්‍ර සටහන',
+      ta: 'கட்டிடக்கலை, வடிவமைப்பு, கணினி, திரைப்படம் மற்றும் விளையாட்டு ஆகிய UGC உளச்சார்புப் பரீட்சைப் பட்டங்களைக் காட்டும் விளக்கப்படம்',
+    },
     publishedAt: '2026-12-28',
     readTimeMin: 5,
     category: 'UGC Rules',
@@ -1867,6 +1913,11 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: 'ugc-appeals-and-sports-quota-guide',
     image: '/blog/ugc-appeals-sports.jpg',
+    imageAlt: {
+      en: 'Editorial illustration pairing an official appeal envelope and shield with a golden sports laurel medal and graduation cap rising toward a campus archway',
+      si: 'නිල UGC අභියාචනා ක්‍රියාවලිය සහ ජාතික ක්‍රීඩා කෝටා පදක්කම හරහා විශ්වවිද්‍යාල ප්‍රවේශය නිරූපණය කරන චිත්‍ර සටහන',
+      ta: 'அதிகாரப்பூர்வ UGC மேன்முறையீடு மற்றும் விளையாட்டு ஒதுக்கீட்டுப் பதக்கத்தின் மூலம் பல்கலைக்கழக அனுமதியைக் காட்டும் விளக்கப்படம்',
+    },
     publishedAt: '2026-12-28',
     readTimeMin: 5,
     category: 'UGC Rules',

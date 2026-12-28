@@ -158,7 +158,7 @@ export default function BlogIndexClient() {
                   <div className="aspect-[16/10] w-full overflow-hidden rounded-2xl bg-[#ECEAFE]">
                     <CoverImage
                       src={featuredPost.image}
-                      alt={featuredPost.title[lang]}
+                      alt={featuredPost.imageAlt?.[lang] ?? featuredPost.title[lang]}
                     />
                   </div>
                   <h2 className="mt-4 text-xl font-extrabold leading-snug text-[#1A172B] transition group-hover:text-[#584ED4] sm:text-2xl">
@@ -188,7 +188,10 @@ export default function BlogIndexClient() {
                       }`}
                     >
                       <div className="aspect-[16/10] w-32 shrink-0 overflow-hidden rounded-xl bg-[#ECEAFE] sm:w-44">
-                        <CoverImage src={post.image} alt={post.title[lang]} />
+                        <CoverImage
+                          src={post.image}
+                          alt={post.imageAlt?.[lang] ?? post.title[lang]}
+                        />
                       </div>
                       <div className="min-w-0 flex-1">
                         <h3 className="line-clamp-2 text-sm font-extrabold leading-snug text-[#1A172B] transition group-hover:text-[#584ED4] sm:text-[15px]">
@@ -273,7 +276,10 @@ export default function BlogIndexClient() {
                 className="group block"
               >
                 <div className="aspect-[16/10] w-full overflow-hidden rounded-xl bg-[#ECEAFE]">
-                  <CoverImage src={post.image} alt={post.title[lang]} />
+                  <CoverImage
+                    src={post.image}
+                    alt={post.imageAlt?.[lang] ?? post.title[lang]}
+                  />
                 </div>
                 <h3 className="mt-3 text-base font-extrabold leading-snug text-[#1A172B] transition group-hover:text-[#584ED4]">
                   {post.title[lang]}

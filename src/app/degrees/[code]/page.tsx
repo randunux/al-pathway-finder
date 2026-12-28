@@ -35,18 +35,23 @@ export async function generateMetadata({
   const deg = getStaticDegreeByCode(code);
   if (!deg) return { title: 'Degree Not Found' };
 
-  const title = `${deg.name} (Code ${deg.courseCode}) — 2025 UGC Z-Score Cutoffs & Guide`;
-  const description = `Official 2025 district Z-Score cutoffs, ${deg.offerings.length} Sri Lankan state universities, year-by-year syllabus & career roles for ${deg.name} (UGC Code ${deg.courseCode}).`;
+  const title = `${deg.name} (${deg.courseCode}) Z-Score Cutoffs 2022–2025 (All 25 Districts) | A/L Pathway Finder`;
+  const quotaPhrase = deg.category.toLowerCase().includes('arts')
+    ? '100% All-Island Merit'
+    : '40/55/5 Merit & District quota';
+  const minReq = deg.offerings.find((o) => o.minGradeSummary)?.minGradeSummary;
+  const reqSnippet = minReq ? ` Min requirement: ${minReq}.` : '';
+  const description = `${deg.name} (${deg.courseCode}, ${deg.category}) — check 4-year UGC Z-Score cutoffs (2022–2025) across all 25 districts, ${quotaPhrase}, ${deg.offerings.length} state universities & syllabus.${reqSnippet}`;
 
   return {
     title,
-    description: description.slice(0, 158),
+    description: description.slice(0, 160),
     alternates: { canonical: `/degrees/${deg.courseCode}` },
     openGraph: {
       type: 'article',
       url: `https://zcore.randunu.com/degrees/${deg.courseCode}`,
       title,
-      description: description.slice(0, 158),
+      description: description.slice(0, 160),
       images: ['/og-image.png?v=2'],
     },
   };

@@ -52,7 +52,7 @@ export default function HowToPage() {
   const pick = (t: TriText) => (isSi ? t.si : isTa ? t.ta : t.en);
 
   const [activeId, setActiveId] = useState<string>(VISUAL_PATH_STEPS[0].id);
-  const [zoomImg, setZoomImg] = useState<{ src: string; title: string } | null>(null);
+  const [zoomImg, setZoomImg] = useState<{ src: string; title: string; alt: string } | null>(null);
 
   // Track which step is currently in view so the top Path Map highlights live
   useEffect(() => {
@@ -217,6 +217,7 @@ export default function HowToPage() {
                             setZoomImg({
                               src: `${step.image}?v=5`,
                               title: `Step ${step.num} — ${pick(step.title)}`,
+                              alt: pick(step.imageAlt),
                             })
                           }
                           className="group relative mx-auto block w-full max-w-[340px] overflow-hidden rounded-[26px] border-[5px] border-[#1A172B] bg-[#F5F3FF] text-left shadow-lg transition hover:shadow-xl"
@@ -235,7 +236,7 @@ export default function HowToPage() {
 
                           <img
                             src={`${step.image}?v=5`}
-                            alt={pick(step.title)}
+                            alt={pick(step.imageAlt)}
                             loading={index < 2 ? 'eager' : 'lazy'}
                             className="block h-auto w-full"
                           />
@@ -444,7 +445,7 @@ export default function HowToPage() {
               </button>
             </div>
             <div className="max-h-[82vh] overflow-y-auto rounded-2xl border border-[#DFD9F6]">
-              <img src={zoomImg.src} alt={zoomImg.title} className="block h-auto w-full" />
+              <img src={zoomImg.src} alt={zoomImg.alt} className="block h-auto w-full" />
             </div>
           </div>
         </div>

@@ -25,18 +25,18 @@ export async function generateMetadata({
   const uni = getStaticUniversityBySlug(slug);
   if (!uni) return { title: 'University Not Found' };
 
-  const title = `${uni.name} — UGC Degrees, Uni-Codes & 2025 Cutoffs`;
-  const description = `Explore all ${uni.courses.length} UGC degree programmes offered at ${uni.name} (${uni.location.city}, Sri Lanka) with Uni-Codes, duration & 2025 Z-Score cutoffs.`;
+  const title = `${uni.name} UGC Courses & Z-Score Cutoffs (2022–2025) | A/L Pathway Finder`;
+  const description = `Browse all ${uni.courses.length} UGC state university degrees at ${uni.name} (${uni.location.city}, Sri Lanka) with Uni-Codes, duration & 2022–2025 district Z-Score cutoffs.`;
 
   return {
-    title: title.slice(0, 62),
-    description: description.slice(0, 158),
+    title,
+    description: description.slice(0, 160),
     alternates: { canonical: `/universities/${uni.slug}` },
     openGraph: {
       type: 'article',
       url: `https://zcore.randunu.com/universities/${uni.slug}`,
       title,
-      description: description.slice(0, 158),
+      description: description.slice(0, 160),
       images: ['/og-image.png?v=2'],
     },
   };

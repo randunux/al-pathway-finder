@@ -10,6 +10,7 @@ export interface VisualPathStep {
   shortLabel: TriText;
   phaseBadge: TriText;
   image: string;
+  imageAlt: TriText;
   title: TriText;
   subtitle: TriText;
   actions: { en: string[]; si: string[]; ta: string[] };
@@ -58,6 +59,11 @@ export const VISUAL_PATH_STEPS: VisualPathStep[] = [
     shortLabel: { en: 'Enter Results', si: 'ප්‍රතිඵල', ta: 'முடிவுகள்' },
     phaseBadge: { en: 'Start Here', si: 'ආරම්භය', ta: 'தொடக்கம்' },
     image: '/howto/path-01-input.png',
+    imageAlt: {
+      en: 'Step 1: Enter GCE A/L stream, exam district, Z-Score, and 3 subject grades using the top language switcher and input form in A/L Pathway Finder',
+      si: 'පියවර 1: A/L Pathway Finder හි භාෂාව, A/L විෂය ධාරාව, දිස්ත්‍රික්කය, Z-Score සහ විෂය සාමාර්ථ 3 ඇතුළත් කරන තිර රූපය',
+      ta: 'படி 1: A/L Pathway Finder-இல் மொழி, A/L பிரிவு, மாவட்டம், Z-Score மற்றும் 3 பாடச் சித்திகளை உள்ளிடும் திரைக்காட்சி',
+    },
     title: {
       en: 'Pick Language, Stream, District, Z-Score & 3 Subjects',
       si: 'භාෂාව, විෂය ධාරාව, දිස්ත්‍රික්කය, Z-Score සහ විෂයන් 3 ඇතුළත් කරන්න',
@@ -104,6 +110,11 @@ export const VISUAL_PATH_STEPS: VisualPathStep[] = [
     shortLabel: { en: 'O/L & Search', si: 'O/L සහ සෙවීම', ta: 'O/L & தேடல்' },
     phaseBadge: { en: 'Eligibility Check', si: 'සුදුසුකම් පරීක්ෂාව', ta: 'தகுதிச் சரிபார்ப்பு' },
     image: '/howto/path-02-options.png',
+    imageAlt: {
+      en: 'Step 2: Select O/L English, Mathematics, and Science grades with 1-tap pills, check the Sports Quota toggle, and tap Find My Best Pathways',
+      si: 'පියවර 2: O/L ඉංග්‍රීසි, ගණිතය සහ විද්‍යාව සාමාර්ථ තෝරා ක්‍රීඩා කෝටාව පරීක්ෂා කර සෙවුම් බොත්තම ඔබන තිර රූපය',
+      ta: 'படி 2: O/L ஆங்கிலம், கணிதம், விஞ்ஞான சித்திகளைத் தேர்வு செய்து விளையாட்டு ஒதுக்கீட்டைச் சரிபார்த்து தேடும் திரைக்காட்சி',
+    },
     title: {
       en: 'Add O/L Grades, Check Sports Rule & Tap Search',
       si: 'O/L සාමාර්ථ එක් කර, ක්‍රීඩා කෝටාව පරීක්ෂා කර Search ඔබන්න',
@@ -150,6 +161,11 @@ export const VISUAL_PATH_STEPS: VisualPathStep[] = [
     shortLabel: { en: 'Read Cutoffs', si: 'කඩඉම් කියවීම', ta: 'வெட்டுப்புள்ளிகள்' },
     phaseBadge: { en: 'Matched Results', si: 'ගැලපෙන උපාධි', ta: 'பொருந்தும் பட்டங்கள்' },
     image: '/howto/path-03-results.png',
+    imageAlt: {
+      en: 'Step 3: Review the Missed by 1 Grade Re-Scrutiny hint bar, Safe vs Stretch status badges, 2022–2025 district cutoffs, and Compare or Add buttons',
+      si: 'පියවර 3: Missed by 1 Grade Re-Scrutiny තීරුව, Safe හා Stretch ලේබල්, 2022–2025 දිස්ත්‍රික් කඩඉම් සහ Compare/Add බොත්තම් පෙන්වන තිර රූපය',
+      ta: 'படி 3: Missed by 1 Grade Re-Scrutiny பட்டி, Safe/Stretch குறியீடுகள், 2022–2025 மாவட்ட வெட்டுப்புள்ளிகளைக் காட்டும் திரைக்காட்சி',
+    },
     title: {
       en: 'Read Safe vs. Stretch Cutoffs & "Missed by 1 Grade" Hints',
       si: 'Safe / Stretch කඩඉම් සහ "එක් සාමාර්ථයකින් මගහැරුණු" ඉඟි බලන්න',
@@ -199,6 +215,11 @@ export const VISUAL_PATH_STEPS: VisualPathStep[] = [
     shortLabel: { en: 'Inside & Quotas', si: 'ආසන සහ කෝටා', ta: 'ஆசனப் பகிர்வு' },
     phaseBadge: { en: 'Seats & Quotas', si: 'ආසන සහ කෝටා', ta: 'ஆசன & ஒதுக்கீடு' },
     image: '/howto/path-04-inside.png',
+    imageAlt: {
+      en: 'Step 4: Expanded Inside the Degree panel showing duration, proposed intake, 40% Merit / 55% District / 5% EDD Quota Breakdown, and Career Brief link',
+      si: 'පියවර 4: Inside the Degree විවෘත කළ විට පෙන්වන කාලය, ආසන ගණන, 40/55/5 කෝටා බෙදීම සහ Career Brief සබැඳිය දැක්වෙන තිර රූපය',
+      ta: 'படி 4: Inside the Degree பகுதியில் காலம், ஆசனங்கள், 40/55/5 ஒதுக்கீடு மற்றும் Career Brief இணைப்பைக் காட்டும் திரைக்காட்சி',
+    },
     title: {
       en: 'Open "Inside the Degree" for 40/55/5 Quotas, Medium & Hurdles',
       si: '"Inside the Degree" තුළින් 40/55/5 ආසන කෝටා, මාධ්‍යය සහ විශේෂ නීති බලන්න',
@@ -245,6 +266,11 @@ export const VISUAL_PATH_STEPS: VisualPathStep[] = [
     shortLabel: { en: 'Career Guide', si: 'විෂය මාලාව', ta: 'பாடத்திட்டம்' },
     phaseBadge: { en: 'Explore Tab', si: 'Explore පිටුව', ta: 'Explore பகுதி' },
     image: '/howto/path-05-degrees.png',
+    imageAlt: {
+      en: 'Step 5: Degree Guide detail view displaying Direct Entry vs Broad Entry badges, Overview, What You Will Learn syllabus, and Study Style tabs',
+      si: 'පියවර 5: උපාධි මාර්ගෝපදේශයේ Direct Entry/Broad Entry ලේබල්, විෂය මාලාව සහ Study Style ටැබ් පෙන්වන තිර රූපය',
+      ta: 'படி 5: பட்டப்படிப்பு வழிகாட்டியில் Direct/Broad Entry குறியீடு, பாடத்திட்டம் மற்றும் Study Style பகுதிகளைக் காட்டும் திரைக்காட்சி',
+    },
     title: {
       en: 'Check What You Will Actually Study & Direct vs. GPA Entry',
       si: 'උපාධියේ සැබෑ විෂය මාලාව සහ Direct Entry / GPA තේරීම පරීක්ෂා කරන්න',
@@ -291,6 +317,11 @@ export const VISUAL_PATH_STEPS: VisualPathStep[] = [
     shortLabel: { en: 'Universities', si: 'විශ්වවිද්‍යාල', ta: 'பல்கலை.' },
     phaseBadge: { en: 'Campus Directory', si: 'මණ්ඩප නාමාවලිය', ta: 'வளாக விவரம்' },
     image: '/howto/path-06-universities.png',
+    imageAlt: {
+      en: 'Step 6: Sri Lankan State Universities directory with search bar, province filter pills, faculty city locations, and offered degree counts',
+      si: 'පියවර 6: ශ්‍රී ලංකා රාජ්‍ය විශ්වවිද්‍යාල නාමාවලිය, පළාත් පෙරහන් බොත්තම් සහ පීඨ පිහිටි නගර පෙන්වන තිර රූපය',
+      ta: 'படி 6: இலங்கை அரச பல்கலைக்கழகப் பட்டியல், மாகாண வடிகட்டிகள் மற்றும் பீட நகரங்களைக் காட்டும் திரைக்காட்சி',
+    },
     title: {
       en: 'Browse Every State University & Verify Faculty Cities',
       si: 'සෑම රාජ්‍ය විශ්වවිද්‍යාලයක්ම සහ පීඨ පිහිටි සැබෑ නගර පරීක්ෂා කරන්න',
@@ -337,6 +368,11 @@ export const VISUAL_PATH_STEPS: VisualPathStep[] = [
     shortLabel: { en: 'Compare 3', si: 'සැසඳීම', ta: 'ஒப்பீடு' },
     phaseBadge: { en: 'Decision Tool', si: 'තීරණ මෙවලම', ta: 'முடிவுக் கருவி' },
     image: '/howto/path-07-compare.png',
+    imageAlt: {
+      en: 'Step 7: Side-by-side Degree Comparator contrasting compatible UGC courses with Auto-Winner badges, admission odds, and Add to Uni-Code Table buttons',
+      si: 'පියවර 7: උපාධි 3ක් දක්වා එකවර සසඳන Compare පිටුව, ජයග්‍රාහී ලේබල් සහ මනාප ලැයිස්තුවට එක් කිරීමේ බොත්තම් පෙන්වන තිර රූපය',
+      ta: 'படி 7: 3 பட்டங்கள் வரை ஒப்பிடும் Compare பக்கம், Auto-Winner விருதுகள் மற்றும் Uni-Code சேர்க்கும் பொத்தானைக் காட்டும் திரைக்காட்சி',
+    },
     title: {
       en: 'Compare Up to 3 Compatible Degrees Side-by-Side',
       si: 'ගැලපෙන උපාධි 3ක් දක්වා එකවර සසඳා හොඳම තේරීම ගන්න',
@@ -383,6 +419,11 @@ export const VISUAL_PATH_STEPS: VisualPathStep[] = [
     shortLabel: { en: 'Uni-Code Order', si: 'Uni-Code පෙළගැස්ම', ta: 'Uni-Code வரிசை' },
     phaseBadge: { en: 'Most Important Step', si: 'වැදගත්ම පියවර', ta: 'மிக முக்கிய படி' },
     image: '/howto/path-08-unicodes.png',
+    imageAlt: {
+      en: 'Step 8: Uni-Code Preference Table Builder with WhatsApp share, CSV and PDF export buttons, and up/down priority reorder controls from Dream to Safe',
+      si: 'පියවර 8: Uni-Code මනාප ලැයිස්තුව පෙළගස්වන, WhatsApp බෙදාගැනීමේ සහ CSV/PDF බාගත කිරීමේ තිර රූපය',
+      ta: 'படி 8: Uni-Code விருப்பப் பட்டியலை வரிசைப்படுத்தும் மற்றும் WhatsApp/CSV/PDF ஏற்றுமதி செய்யும் திரைக்காட்சி',
+    },
     title: {
       en: 'Order Your Final Uni-Code List (#1–#125) & Export cleanly',
       si: 'නිල Uni-Code මනාප ලැයිස්තුව (#1–#125) නිවැරදිව පෙළගස්වා බාගත කරන්න',
@@ -430,6 +471,11 @@ export const VISUAL_PATH_STEPS: VisualPathStep[] = [
     shortLabel: { en: 'NCoE, DTET & Backups', si: 'විද්‍යාපීඨ, NVQ & විකල්ප', ta: 'NCoE, DTET & மாற்று' },
     phaseBadge: { en: 'Free Diplomas & 2nd Shy', si: 'නොමිලේ ඩිප්ලෝමා & 2nd Shy', ta: 'இலவச டிப்ளோமா & 2nd Shy' },
     image: '/howto/path-09-backups.png',
+    imageAlt: {
+      en: 'Step 9: Section B alternative pathways showing the Vidyapeeta NCoE 49-Course Matcher, Free DTET NVQ Technical Colleges by district, and 2nd-Shy warning rules',
+      si: 'පියවර 9: විද්‍යාපීඨ (NCoE) 49 ගැලපුම්කරු, නොමිලේ DTET NVQ කාර්මික විද්‍යාල සහ Section B 2nd-Shy නීති පෙන්වන තිර රූපය',
+      ta: 'படி 9: NCoE 49 பாடநெறிப் பொருத்தி, இலவச DTET NVQ தொழில்நுட்பக் கல்லூரிகள் மற்றும் Section B 2nd-Shy விதிகளைக் காட்டும் திரைக்காட்சி',
+    },
     title: {
       en: 'Match Vidyapeeta (49 Courses), Free DTET NVQ & Section B Pathways',
       si: 'විද්‍යාපීඨ පාඨමාලා 49, නොමිලේ DTET NVQ සහ Section B විකල්ප මාර්ග බලන්න',
