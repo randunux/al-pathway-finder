@@ -18,10 +18,10 @@ export const metadata: Metadata = {
     locale: 'en_LK',
     images: [
       {
-        url: '/og-image.png?v=2',
+        url: '/og/how-to.png',
         width: 1200,
         height: 630,
-        alt: 'How to Use A/L Pathway Finder — 12-Step Sri Lanka UGC Guide',
+        alt: '12-Step Visual Guide — How to Build Your UGC Uni-Code List',
       },
     ],
   },
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     title: 'How to Use A/L Pathway Finder — 12-Step Sri Lanka UGC Guide',
     description:
       '12 simple visual steps to match your A/L Z-Score, explore degrees & maps, and print your UGC Uni-Code sheet.',
-    images: ['/og-image.png?v=2'],
+    images: ['/og/how-to.png'],
   },
 };
 

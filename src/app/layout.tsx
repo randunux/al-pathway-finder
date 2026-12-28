@@ -69,10 +69,10 @@ export const metadata: Metadata = {
     alternateLocale: ['si_LK', 'ta_LK'],
     images: [
       {
-        url: '/og-image.png?v=2',
+        url: '/og/home.png',
         width: 1200,
         height: 630,
-        alt: 'A/L Pathway Finder — Sri Lanka UGC University & Career Guide',
+        alt: 'A/L Pathway Finder — Sri Lanka Z-Score & UGC University Guide',
       },
     ],
   },
@@ -81,7 +81,7 @@ export const metadata: Metadata = {
     title: 'A/L Pathway Finder — Match Your Z-Score to 255 UGC Degrees',
     description:
       'Check 2022–2025 UGC Z-Score cutoffs, compare 255 degrees & build your Uni-Code list free in EN, සිංහල & தமிழ்.',
-    images: ['/og-image.png?v=2'],
+    images: ['/og/home.png'],
   },
 };
 

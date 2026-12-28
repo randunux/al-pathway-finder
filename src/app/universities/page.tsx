@@ -21,6 +21,29 @@ export const metadata: Metadata = {
   description:
     'Explore all UGC Sri Lankan state universities and institutes, campus cities, provinces, and every offered undergraduate degree & Uni-Code.',
   alternates: { canonical: '/universities' },
+  openGraph: {
+    type: 'website',
+    url: 'https://zcore.randunu.com/universities',
+    siteName: 'A/L Pathway Finder',
+    title: 'Sri Lankan State Universities — 17+ Campuses & All UGC Courses',
+    description:
+      'Explore all UGC Sri Lankan state universities and campuses with official portals, locations, and every offered degree & Uni-Code.',
+    images: [
+      {
+        url: '/og/universities.png',
+        width: 1200,
+        height: 630,
+        alt: 'Sri Lankan State Universities — 17+ Campuses & Courses',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Sri Lankan State Universities — 17+ Campuses & All UGC Courses',
+    description:
+      'Explore all UGC Sri Lankan state universities and campuses with official portals, locations, and every offered degree & Uni-Code.',
+    images: ['/og/universities.png'],
+  },
 };
 
 export default function UniversitiesIndexPage() {

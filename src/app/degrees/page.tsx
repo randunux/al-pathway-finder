@@ -17,6 +17,29 @@ export const metadata: Metadata = {
   description:
     'Browse every UGC Course of Study across 255 Uni-Codes: 2025 district Z-Score cutoffs, job roles, year-by-year syllabi & state universities.',
   alternates: { canonical: '/degrees' },
+  openGraph: {
+    type: 'website',
+    url: 'https://zcore.randunu.com/degrees',
+    siteName: 'A/L Pathway Finder',
+    title: '121 UGC State Degrees — Syllabi, Reality Checks & 25-District Maps',
+    description:
+      'Browse all 121 Sri Lanka UGC Courses of Study across 255 Uni-Codes with 2022–2025 district Z-Score cutoffs, syllabi & career reality checks.',
+    images: [
+      {
+        url: '/og/degrees.png',
+        width: 1200,
+        height: 630,
+        alt: '121 UGC State Degrees — Syllabi, Reality Checks & 25-District Maps',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: '121 UGC State Degrees — Syllabi, Reality Checks & 25-District Maps',
+    description:
+      'Browse all 121 Sri Lanka UGC Courses of Study across 255 Uni-Codes with 2022–2025 district Z-Score cutoffs, syllabi & career reality checks.',
+    images: ['/og/degrees.png'],
+  },
 };
 
 export default function DegreesIndexPage() {

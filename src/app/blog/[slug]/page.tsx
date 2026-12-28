@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!post) return {};
 
   const url = `https://zcore.randunu.com/blog/${post.slug}`;
-  const ogImage = post.image || '/og-image.png?v=2';
+  const ogImage = post.image || '/og/blog.png';
   const ogAlt = post.imageAlt?.en ?? post.title.en;
 
   return {
@@ -29,6 +29,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     keywords: post.keywords,
     alternates: { canonical: url },
     openGraph: {
+      siteName: 'A/L Pathway Finder',
       title: post.title.en,
       description: post.excerpt.en,
       url,

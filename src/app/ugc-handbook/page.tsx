@@ -14,6 +14,29 @@ export const metadata: Metadata = {
     'UGC Z-Score cutoffs PDF',
   ],
   alternates: { canonical: 'https://zcore.randunu.com/ugc-handbook' },
+  openGraph: {
+    type: 'website',
+    url: 'https://zcore.randunu.com/ugc-handbook',
+    siteName: 'A/L Pathway Finder',
+    title: '2025/2026 UGC Handbook, 40/55/5 Quotas & Readiness Checklist',
+    description:
+      'Download the official Sri Lanka UGC Admissions Handbook (2025/2026), check 40/55/5 district quotas & complete your application readiness checklist.',
+    images: [
+      {
+        url: '/og/handbook.png',
+        width: 1200,
+        height: 630,
+        alt: '2025/2026 UGC Handbook, 40/55/5 Quotas & Checklist',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: '2025/2026 UGC Handbook, 40/55/5 Quotas & Readiness Checklist',
+    description:
+      'Download the official Sri Lanka UGC Admissions Handbook (2025/2026), check 40/55/5 district quotas & complete your application readiness checklist.',
+    images: ['/og/handbook.png'],
+  },
 };
 
 export default function UgcHandbookPage() {

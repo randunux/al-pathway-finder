@@ -36,7 +36,7 @@ export async function generateMetadata({
     ? path.join(process.cwd(), 'public', meta.photo.replace(/^\//, ''))
     : '';
   const hasPhoto = Boolean(meta.photo && fs.existsSync(photoDiskPath));
-  const ogImage = hasPhoto ? meta.photo! : '/og-image.png?v=2';
+  const ogImage = hasPhoto ? meta.photo! : '/og/universities.png';
   const shortDesc = description.slice(0, 160);
 
   return {
@@ -45,6 +45,7 @@ export async function generateMetadata({
     alternates: { canonical: `/universities/${uni.slug}` },
     openGraph: {
       type: 'article',
+      siteName: 'A/L Pathway Finder',
       url: `https://zcore.randunu.com/universities/${uni.slug}`,
       title,
       description: shortDesc,

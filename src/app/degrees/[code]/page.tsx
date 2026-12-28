@@ -1,3 +1,5 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Navbar from '@/components/Navbar';
@@ -36,6 +38,12 @@ export async function generateMetadata({
   const description = `${deg.name} (${deg.courseCode}, ${deg.category}) — check 4-year UGC Z-Score cutoffs (2022–2025) across all 25 districts, ${quotaPhrase}, ${deg.offerings.length} state universities & syllabus.${reqSnippet}`;
 
   const visual = getDegreeVisual(deg.courseCode, deg.category);
+  const visualDiskPath = visual.image
+    ? path.join(process.cwd(), 'public', visual.image.replace(/^\//, ''))
+    : '';
+  const hasVisual = Boolean(visual.image && fs.existsSync(visualDiskPath));
+  const ogImage = hasVisual ? visual.image : '/og/degrees.png';
+  const ogHeight = hasVisual ? 675 : 630;
 
   return {
     title,
@@ -43,14 +51,15 @@ export async function generateMetadata({
     alternates: { canonical: `/degrees/${deg.courseCode}` },
     openGraph: {
       type: 'article',
+      siteName: 'A/L Pathway Finder',
       url: `https://zcore.randunu.com/degrees/${deg.courseCode}`,
       title,
       description: description.slice(0, 160),
       images: [
         {
-          url: visual.image,
+          url: ogImage,
           width: 1200,
-          height: 675,
+          height: ogHeight,
           alt: visual.alt.en,
         },
       ],
@@ -59,7 +68,7 @@ export async function generateMetadata({
       card: 'summary_large_image',
       title,
       description: description.slice(0, 160),
-      images: [visual.image],
+      images: [ogImage],
     },
   };
 }
