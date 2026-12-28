@@ -38,6 +38,7 @@ import QuotaBreakdownBox from './QuotaBreakdownBox';
 import NcoeMatcherCard from './NcoeMatcherCard';
 import DtetMatcherCard from './DtetMatcherCard';
 import ZScoreSparkline from './ZScoreSparkline';
+import { checkZScoreGradeConsistency } from '@/lib/zScoreSanityCheck';
 import { getCategoryAccentClass } from '@/lib/streamBadge';
 import { getDegreeVisual } from '@/data/degreeVisuals';
 import { DegreeArtBackdrop } from '@/components/DegreeVisuals';
@@ -113,13 +114,15 @@ export default function CourseResults({
 }: Props) {
   const { lang, t } = useLanguage();
   const isSi = lang === 'si';
-  const [forceShowExtras, setForceShowExtras] = useState(false);
   const [expandedCodes, setExpandedCodes] = useState<Record<string, boolean>>({});
   const [copiedWa, setCopiedWa] = useState(false);
 
   const selectedUniCodes = selectedCourses.map((c) => c.uniCode);
-  const showAlternatives = !results.isHighScoreMode || forceShowExtras;
   const categories = Object.keys(results.ugcByCategory);
+  const sanityWarning = checkZScoreGradeConsistency(
+    studentInput.zScore,
+    studentInput.subjects.map((s) => s.grade)
+  );
 
   const toggleDetails = (code: string) => {
     setExpandedCodes((prev) => ({ ...prev, [code]: !prev[code] }));
@@ -534,6 +537,20 @@ export default function CourseResults({
         </div>
       )}
 
+      {/* Compact Sanity Reminder Chip (if submitted Z-Score & Grades look inconsistent) */}
+      {sanityWarning && (
+        <div
+          role="status"
+          className="flex items-start gap-2.5 rounded-2xl border border-[#F5D08A] bg-[#FFFBF2] px-4 py-3 text-xs text-[#7E4A0B]"
+        >
+          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#D97706]" />
+          <div className="leading-relaxed">
+            <span className="font-bold">{sanityWarning.title[lang]}: </span>
+            <span>{sanityWarning.message[lang]}</span>
+          </div>
+        </div>
+      )}
+
       {/* Top Action Bar: Adaptive Notice + One-Click WhatsApp Export */}
       <div className="glass-panel flex flex-col justify-between gap-4 rounded-[24px] p-4 sm:flex-row sm:items-center sm:px-6">
         <div className="flex items-start gap-2.5 text-sm font-medium text-[#2A2444] sm:items-center">
@@ -573,32 +590,6 @@ export default function CourseResults({
           </a>
         </div>
       </div>
-
-      {/* High-Score Toggle for Alternative Pathways */}
-      {results.isHighScoreMode && (
-        <div className="flex items-center justify-between rounded-2xl bg-white/60 px-4 py-3 backdrop-blur-md">
-          <span className="text-xs font-semibold text-[#3C3656]">
-            {t.showAlternativesToggle}
-          </span>
-          <button
-            type="button"
-            role="switch"
-            aria-checked={forceShowExtras}
-            onClick={() => setForceShowExtras((prev) => !prev)}
-            className={`relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-full p-1 transition-colors ${
-              forceShowExtras
-                ? 'bg-gradient-to-r from-[#8C84F5] to-[#6258DC]'
-                : 'bg-[#D6D0EA]'
-            }`}
-          >
-            <span
-              className={`h-5 w-5 rounded-full bg-white shadow-md transition-transform ${
-                forceShowExtras ? 'translate-x-5' : 'translate-x-0'
-              }`}
-            />
-          </button>
-        </div>
-      )}
 
       {/* Missed by 1 Grade — A/L Re-Scrutiny Hint Card */}
       <MissedByOneGradeCard studentInput={studentInput} />
@@ -653,7 +644,7 @@ export default function CourseResults({
       </section>
 
       {/* Aptitude Test Courses */}
-      {showAlternatives && results.aptitudeCourses.length > 0 && (
+      {results.aptitudeCourses.length > 0 && (
         <section className="space-y-4">
           <div className="flex items-center gap-2.5">
             <h3 className="text-lg font-bold text-[#4C1D95]">{t.statusAptitude}</h3>
@@ -670,8 +661,7 @@ export default function CourseResults({
       )}
 
       {/* Section B: Alternative Pathways */}
-      {showAlternatives && (
-        <section className="space-y-4">
+      <section className="space-y-4">
           <div className="flex items-center gap-2.5">
             <div className="flex h-9 w-9 items-center justify-center rounded-2xl bg-[#DFF5F7] text-[#116470]">
               <Compass className="h-5 w-5" />
@@ -687,9 +677,8 @@ export default function CourseResults({
             {results.sectionBMatches.map((p) =>
               renderSectionBCard(p)
             )}
-          </div>
-        </section>
-      )}
+        </div>
+      </section>
     </div>
   );
 }

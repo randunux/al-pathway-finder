@@ -1,7 +1,7 @@
 'use client';
 
-import React, { useState } from 'react';
-import { ArrowRight, RotateCcw, Info, Loader2, Award } from 'lucide-react';
+import React, { useMemo, useState } from 'react';
+import { ArrowRight, RotateCcw, Info, Loader2, Award, AlertTriangle } from 'lucide-react';
 import { ALGrade, ALStream, District } from '@/types';
 import {
   ALL_AL_SUBJECTS,
@@ -16,6 +16,7 @@ import { SI_STREAMS, trDistrict, trSubject } from '@/i18n/sinhala';
 import { TA_STREAMS } from '@/i18n/tamil';
 import SoftSelect from './SoftSelect';
 import TermTooltip from './TermTooltip';
+import { checkZScoreGradeConsistency } from '@/lib/zScoreSanityCheck';
 
 interface Props {
   onSubmit: (input: StudentInput) => void;
@@ -59,6 +60,17 @@ export default function ResultInputForm({
   const [olEnglish, setOlEnglish] = useState<ALGrade>('C');
   const [olMaths, setOlMaths] = useState<ALGrade>('C');
   const [olScience, setOlScience] = useState<ALGrade>('C');
+
+  const sanityWarning = useMemo(() => {
+    const trimmed = zScore.trim();
+    if (!trimmed) return null;
+    const parsed = Number(trimmed);
+    if (!Number.isFinite(parsed)) return null;
+    return checkZScoreGradeConsistency(
+      parsed,
+      subjects.map((s) => s.grade)
+    );
+  }, [zScore, subjects]);
 
   const handleStreamChange = (newStream: ALStream) => {
     setStream(newStream);
@@ -434,6 +446,20 @@ export default function ResultInputForm({
           )}
         </div>
       </div>
+
+      {/* Live Non-Blocking Z-Score vs. Grades Sanity Warning */}
+      {sanityWarning && (
+        <div
+          role="status"
+          className="mt-5 flex items-start gap-3 rounded-2xl border border-[#F5D08A] bg-[#FFFBF2] p-3.5 text-[#7E4A0B]"
+        >
+          <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-[#D97706]" />
+          <div className="text-xs leading-relaxed sm:text-[13px]">
+            <div className="font-bold">{sanityWarning.title[lang]}</div>
+            <p className="mt-0.5 opacity-95">{sanityWarning.message[lang]}</p>
+          </div>
+        </div>
+      )}
 
       {/* Primary & Secondary Pill Actions */}
       <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
