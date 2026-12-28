@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import Link from 'next/link';
 import {
   Check,
   Plus,
@@ -36,6 +37,11 @@ import MissedByOneGradeCard from './MissedByOneGradeCard';
 import QuotaBreakdownBox from './QuotaBreakdownBox';
 import NcoeMatcherCard from './NcoeMatcherCard';
 import DtetMatcherCard from './DtetMatcherCard';
+import ZScoreSparkline from './ZScoreSparkline';
+import { getCategoryAccentClass } from '@/lib/streamBadge';
+import { getDegreeVisual } from '@/data/degreeVisuals';
+import { DegreeArtBackdrop } from '@/components/DegreeVisuals';
+import { getUniShortName } from '@/lib/universityShortNames';
 import {
   SI_UI,
   trCategory,
@@ -134,7 +140,7 @@ export default function CourseResults({
     buildWhatsAppSummary(studentInput, results, selectedCourses)
   )}`;
 
-  const renderCourseCard = (course: MatchedUGCCourse) => {
+  const renderCourseCard = (course: MatchedUGCCourse, spanClass = '') => {
     const isAdded = selectedUniCodes.includes(course.uniCode);
     const isCompared = compareCodes.includes(course.uniCode);
     const compareDisabled = !isCompared && compareCodes.length >= 3;
@@ -169,9 +175,15 @@ export default function CourseResults({
     return (
       <div
         key={course.uniCode}
-        className="glass-card flex flex-col justify-between rounded-[22px] p-4 transition duration-200 hover:-translate-y-0.5 hover:shadow-lg sm:p-5"
+        className={`glass-card group relative flex h-full flex-col justify-between overflow-hidden rounded-[22px] p-4 transition duration-200 hover:-translate-y-0.5 hover:shadow-lg sm:p-5 ${spanClass}`}
       >
-        <div>
+        <DegreeArtBackdrop
+          visual={getDegreeVisual(course.courseCode, course.category)}
+          lang={lang}
+          variant="card"
+        />
+
+        <div className="relative z-10">
           {/* Top Row: Uni-Code + Status */}
           <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
             <span className="rounded-full bg-[#1A172B] px-3 py-1 font-mono text-xs font-bold text-white">
@@ -182,26 +194,39 @@ export default function CourseResults({
             </span>
           </div>
 
-          <h4 className="text-[15px] font-bold leading-snug text-[#1A172B]">
-            {isSi ? trCourseName(course.name.en, lang) : getLocalized(course.name, lang)}
+          <h4 className="max-w-[82%] text-[15px] font-bold leading-snug text-[#1A172B]">
+            <Link
+              href={`/degrees/${String(course.courseCode).padStart(3, '0')}`}
+              className="transition hover:text-[#584ED4] hover:underline"
+            >
+              {isSi ? trCourseName(course.name.en, lang) : getLocalized(course.name, lang)}
+            </Link>
           </h4>
           {onOpenUniversity ? (
             <button
               type="button"
               onClick={() => onOpenUniversity(course.university.en)}
+              title={`${course.university.en} (${course.uniCode})`}
               className="mt-1 inline-flex items-center gap-1 text-left text-xs font-medium text-[#584ED4] hover:underline"
             >
-              <span>
+              <span className="font-bold sm:hidden">{getUniShortName(course.university.en)}</span>
+              <span className="hidden sm:inline">
                 {isSi
                   ? trUniversity(course.university.en, lang)
                   : getLocalized(course.university, lang)}
               </span>
             </button>
           ) : (
-            <p className="mt-1 text-xs font-medium text-[#6E6886]">
-              {isSi
-                ? trUniversity(course.university.en, lang)
-                : getLocalized(course.university, lang)}
+            <p
+              title={`${course.university.en} (${course.uniCode})`}
+              className="mt-1 text-xs font-medium text-[#6E6886]"
+            >
+              <span className="font-bold sm:hidden">{getUniShortName(course.university.en)}</span>
+              <span className="hidden sm:inline">
+                {isSi
+                  ? trUniversity(course.university.en, lang)
+                  : getLocalized(course.university, lang)}
+              </span>
             </p>
           )}
 
@@ -296,100 +321,23 @@ export default function CourseResults({
             })}
           </div>
 
-          {/* Expandable "Inside the Degree" Details */}
-          <button
-            type="button"
-            onClick={() => toggleDetails(course.uniCode)}
-            className="mt-2.5 flex w-full items-center justify-between rounded-xl px-2 py-1.5 text-[11px] font-semibold text-[#584ED4] transition hover:bg-white/60"
+          {/* Direct Link to Full /degrees/[code] Page */}
+          <Link
+            href={`/degrees/${String(course.courseCode).padStart(3, '0')}`}
+            className="mt-3 flex w-full items-center justify-between rounded-xl bg-[#F4F1FC]/90 px-3 py-2 text-[11px] font-bold text-[#534AC9] transition hover:bg-[#ECEAFE]"
           >
-            <span>{isSi ? SI_UI.insideDegree : 'Inside the Degree'}</span>
-            <ChevronDown
-              className={`h-3.5 w-3.5 transition-transform ${
-                isExpanded ? 'rotate-180' : ''
-              }`}
-            />
-          </button>
-
-          {isExpanded && (
-            <div className="mt-1 space-y-2 rounded-2xl bg-white/75 p-3 text-[11px] text-[#46405E]">
-              <div className="grid grid-cols-3 gap-2 text-center">
-                <div className="rounded-xl bg-[#F4F1FC] p-1.5">
-                  <div className="text-[9px] uppercase text-[#7A7492]">
-                    {isSi ? SI_UI.duration : 'Duration'}
-                  </div>
-                  <div className="font-bold text-[#1A172B]">
-                    {isSi ? SI_UI.yearsUnit(course.durationYears) : `${course.durationYears} yrs`}
-                  </div>
-                </div>
-                <div className="rounded-xl bg-[#F4F1FC] p-1.5">
-                  <div className="text-[9px] uppercase text-[#7A7492]">
-                    {isSi ? SI_UI.seats : 'Seats'}
-                  </div>
-                  <div className="font-bold text-[#1A172B]">
-                    {course.proposedIntake ?? '—'}
-                  </div>
-                </div>
-                <div className="rounded-xl bg-[#F4F1FC] p-1.5">
-                  <div className="text-[9px] uppercase text-[#7A7492]">
-                    {isSi ? SI_UI.medium : 'Medium'}
-                  </div>
-                  <div className="truncate font-bold text-[#1A172B]">
-                    {trMediums(course.mediums, lang)}
-                  </div>
-                </div>
-              </div>
-
-              <QuotaBreakdownBox
-                proposedIntake={course.proposedIntake}
-                courseCode={course.courseCode}
-                category={course.category}
-                district={studentInput.district}
-              />
-
-              {course.minGradeSummary && (
-                <p className="font-semibold text-[#8E530B]">{course.minGradeSummary}</p>
-              )}
-
-              {course.specializations.length > 0 && (
-                <div>
-                  <div className="mb-1 font-bold text-[#1A172B]">
-                    {isSi ? SI_UI.specializationsHeading : 'Degree / Specializations:'}
-                  </div>
-                  <ul className="list-disc space-y-0.5 pl-4 text-[11px] leading-snug">
-                    {course.specializations.map((sp) => (
-                      <li key={sp}>{sp}</li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-
-              {onOpenCareerBrief && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    const brief = getCareerBrief(
-                      course.courseCode,
-                      course.name.en,
-                      course.category
-                    );
-                    onOpenCareerBrief(brief.id);
-                  }}
-                  className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#ECEAFE] px-3 py-2 text-[11px] font-bold text-[#534AC9] transition hover:bg-[#DFDCFD]"
-                >
-                  <Briefcase className="h-3.5 w-3.5" />
-                  {isSi ? SI_UI.readCareerBrief : 'Read Career Brief & Job Roles →'}
-                </button>
-              )}
-
-              {course.handbookPage && (
-                <div className="text-[10px] text-[#7A7492]">
-                  {isSi
-                    ? SI_UI.handbookPage(course.handbookPage)
-                    : `UGC Handbook 2025/2026 · Page ${course.handbookPage}`}
-                </div>
-              )}
-            </div>
-          )}
+            <span className="inline-flex items-center gap-1.5">
+              <Briefcase className="h-3.5 w-3.5" />
+              <span>
+                {isSi
+                  ? 'උපාධි විස්තර, දිස්ත්‍රික් 25 සිතියම සහ කඩඉම්'
+                  : lang === 'ta'
+                  ? 'முழு பட்ட விவரம் & 25 மாவட்ட வரைபடம்'
+                  : 'Degree Guide, 25-District Map & Cutoffs'}
+              </span>
+            </span>
+            <ExternalLink className="h-3.5 w-3.5 shrink-0" />
+          </Link>
         </div>
 
         {/* Footer: Z-Diff + Add to Table */}
@@ -460,10 +408,10 @@ export default function CourseResults({
     );
   };
 
-  const renderSectionBCard = (p: SectionBPathway) => (
+  const renderSectionBCard = (p: SectionBPathway, spanClass = '') => (
     <div
       key={p.id}
-      className="glass-card flex flex-col justify-between rounded-[22px] p-4 sm:p-5"
+      className={`glass-card flex h-full flex-col justify-between rounded-[22px] p-4 sm:p-5 ${spanClass}`}
     >
       <div>
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
@@ -683,15 +631,21 @@ export default function CourseResults({
           categories.map((cat) => (
             <div key={cat} className="space-y-3.5">
               <div className="flex items-center gap-2">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-[#6E6886]">
+                <h4
+                  className={`inline-flex items-center rounded-full border px-3 py-1 text-[11px] font-bold uppercase tracking-wider ${getCategoryAccentClass(
+                    cat
+                  )}`}
+                >
                   {trCategory(cat, lang)}
                 </h4>
                 <span className="rounded-full bg-white/80 px-2.5 py-0.5 text-[11px] font-bold text-[#584ED4]">
                   {results.ugcByCategory[cat].length}
                 </span>
               </div>
-              <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3 lg:grid-cols-3">
-                {results.ugcByCategory[cat].map(renderCourseCard)}
+              <div className="grid grid-cols-1 items-stretch gap-4 md:grid-cols-2 lg:grid-cols-3">
+                {results.ugcByCategory[cat].map((course) =>
+                  renderCourseCard(course)
+                )}
               </div>
             </div>
           ))
@@ -707,8 +661,10 @@ export default function CourseResults({
               {results.aptitudeCourses.length}
             </span>
           </div>
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3 lg:grid-cols-3">
-            {results.aptitudeCourses.map(renderCourseCard)}
+          <div className="grid grid-cols-1 items-stretch gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {results.aptitudeCourses.map((course) =>
+              renderCourseCard(course)
+            )}
           </div>
         </section>
       )}
@@ -727,8 +683,10 @@ export default function CourseResults({
           <NcoeMatcherCard studentInput={studentInput} />
           <DtetMatcherCard studentInput={studentInput} />
 
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3 lg:grid-cols-3">
-            {results.sectionBMatches.map(renderSectionBCard)}
+          <div className="grid grid-cols-1 items-stretch gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {results.sectionBMatches.map((p) =>
+              renderSectionBCard(p)
+            )}
           </div>
         </section>
       )}

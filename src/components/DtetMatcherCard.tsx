@@ -12,6 +12,7 @@ import { StudentInput } from '@/engine/matcher';
 import { DtetField, matchDtetCourses } from '@/data/dtetCourses';
 import { useLanguage } from '@/i18n/LanguageContext';
 import { trDistrict } from '@/i18n/sinhala';
+import { getBalancedGridCols } from '@/lib/balancedGrid';
 
 interface Props {
   studentInput: StudentInput;
@@ -194,11 +195,18 @@ export default function DtetMatcherCard({ studentInput }: Props) {
           </div>
 
           {/* Courses Grid */}
-          <div className="mt-4 grid grid-cols-1 gap-2.5 md:grid-cols-2">
-            {filtered.map((course) => (
+          <div className={`mt-4 grid gap-2.5 ${getBalancedGridCols(filtered.length, 2)}`}>
+            {filtered.map((course, idx) => {
+              const isOddLast =
+                filtered.length > 1 &&
+                filtered.length % 2 === 1 &&
+                idx === filtered.length - 1;
+              return (
               <div
                 key={course.id}
-                className="rounded-2xl border border-[#D4EEF2] bg-white/95 p-3.5 shadow-2xs"
+                className={`rounded-2xl border border-[#D4EEF2] bg-white/95 p-3.5 shadow-2xs ${
+                  isOddLast ? 'sm:col-span-2' : ''
+                }`}
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="rounded-md bg-[#116470] px-2 py-0.5 font-mono text-[10px] font-bold text-white">
@@ -215,7 +223,8 @@ export default function DtetMatcherCard({ studentInput }: Props) {
                   <strong>Careers:</strong> {course.careerPath}
                 </div>
               </div>
-            ))}
+              );
+            })}
           </div>
 
           {/* Official DTET Footer */}

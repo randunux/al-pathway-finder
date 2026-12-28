@@ -15,6 +15,7 @@ import { useLanguage } from '@/i18n/LanguageContext';
 import { SI_STREAMS, trDistrict, trSubject } from '@/i18n/sinhala';
 import { TA_STREAMS } from '@/i18n/tamil';
 import SoftSelect from './SoftSelect';
+import TermTooltip from './TermTooltip';
 
 interface Props {
   onSubmit: (input: StudentInput) => void;
@@ -260,8 +261,9 @@ export default function ResultInputForm({
       {/* Row 3: Common General Test (Optional) */}
       <div className="mt-5 border-t border-white/70 pt-5">
         <div className="max-w-sm">
-          <label className="mb-1.5 block text-xs font-semibold text-[#534D6B]">
-            Common General Test (Optional)
+          <label className="mb-1.5 flex items-center gap-1 text-xs font-semibold text-[#534D6B]">
+            <span>Common General Test (CGT · Optional)</span>
+            <TermTooltip term="cgt" />
           </label>
           <input
             type="number"

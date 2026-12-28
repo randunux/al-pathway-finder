@@ -2,6 +2,8 @@
 
 import React from 'react';
 import { FileText, ExternalLink, Download, Globe } from 'lucide-react';
+import UgcChecklistCard from '@/components/UgcChecklistCard';
+import { getBalancedCardSpan } from '@/lib/balancedGrid';
 
 const DOWNLOADABLE_FILES = [
   {
@@ -38,23 +40,29 @@ const OFFICIAL_PORTALS = [
 
 export default function ResourceHub() {
   return (
-    <div className="space-y-6 sm:space-y-8">
+    <div className="space-y-10">
+      {/* 0. Interactive UGC Application Readiness Checklist */}
+      <UgcChecklistCard />
+
       {/* 1. Direct PDF Downloads */}
-      <section className="glass-panel rounded-[26px] p-5 sm:p-7">
-        <div className="mb-5 flex items-center gap-2.5">
+      <section className="space-y-5">
+        <header className="flex items-center gap-2.5 border-b border-[#E6E0F5] pb-4 pt-2">
           <div className="flex h-9 w-9 items-center justify-center rounded-2xl bg-[#ECEAFE] text-[#5F57D6]">
             <FileText className="h-5 w-5" />
           </div>
-          <h2 className="text-lg font-bold text-[#1E1B2E]">
-            Student Handbooks & Z-Score PDFs
+          <h2 className="text-lg font-extrabold tracking-tight text-[#1E1B2E] sm:text-xl">
+            Student Handbooks &amp; Z-Score PDFs
           </h2>
-        </div>
+        </header>
 
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-          {DOWNLOADABLE_FILES.map((item) => (
+        <div className="grid grid-cols-12 items-stretch gap-4">
+          {DOWNLOADABLE_FILES.map((item, idx) => (
             <div
               key={item.file}
-              className="glass-card flex flex-col justify-between rounded-[22px] p-5"
+              className={getBalancedCardSpan(idx, DOWNLOADABLE_FILES.length)}
+            >
+            <div
+              className="glass-card flex h-full flex-col justify-between rounded-2xl p-5"
             >
               <div>
                 <h3 className="text-sm font-bold text-[#1E1B2E]">{item.title}</h3>
@@ -71,29 +79,33 @@ export default function ResourceHub() {
                 Download PDF
               </a>
             </div>
+            </div>
           ))}
         </div>
       </section>
 
       {/* 2. Official Application Portals */}
-      <section className="glass-panel rounded-[26px] p-5 sm:p-7">
-        <div className="mb-5 flex items-center gap-2.5">
+      <section className="space-y-5">
+        <header className="flex items-center gap-2.5 border-b border-[#E6E0F5] pb-4 pt-2">
           <div className="flex h-9 w-9 items-center justify-center rounded-2xl bg-[#DFF5F7] text-[#116470]">
             <Globe className="h-5 w-5" />
           </div>
-          <h2 className="text-lg font-bold text-[#1E1B2E]">
-            Official Application Portals (UGC & Section B)
+          <h2 className="text-lg font-extrabold tracking-tight text-[#1E1B2E] sm:text-xl">
+            Official Application Portals (UGC &amp; Section B)
           </h2>
-        </div>
+        </header>
 
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {OFFICIAL_PORTALS.map((portal) => (
-            <a
+        <div className="grid grid-cols-12 items-stretch gap-3">
+          {OFFICIAL_PORTALS.map((portal, idx) => (
+            <div
               key={portal.url}
+              className={getBalancedCardSpan(idx, OFFICIAL_PORTALS.length)}
+            >
+            <a
               href={portal.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="glass-card flex min-h-[68px] items-center justify-between gap-3 rounded-2xl p-4 transition hover:-translate-y-0.5 hover:shadow-md"
+              className="glass-card flex h-full min-h-[68px] items-center justify-between gap-3 rounded-2xl p-4 transition hover:-translate-y-0.5 hover:shadow-md"
             >
               <div>
                 <div className="text-sm font-bold text-[#1E1B2E]">{portal.name}</div>
@@ -105,6 +117,7 @@ export default function ResourceHub() {
                 <ExternalLink className="h-3.5 w-3.5" />
               </div>
             </a>
+            </div>
           ))}
         </div>
       </section>

@@ -23,6 +23,8 @@ export interface StaticUniOffering {
   physicalRequirement: string | null;
   minGradeSummary: string | null;
   cutoffs2025: Record<string, number | 'NQC' | null>;
+  colomboHistory: Record<string, number | 'NQC' | null>;
+  historyByDistrict: Record<string, Record<string, number | 'NQC' | null>>;
 }
 
 export interface StaticDegreeEntry {
@@ -74,6 +76,34 @@ function get2025Cutoffs(uniCode: string): Record<string, number | 'NQC' | null> 
   return out;
 }
 
+function getDistrictHistory(
+  uniCode: string,
+  district = 'COLOMBO'
+): Record<string, number | 'NQC' | null> {
+  const rec = zScoreByUniCode.get(uniCode);
+  const out: Record<string, number | 'NQC' | null> = {};
+  for (const yr of ['2022', '2023', '2024', '2025']) {
+    out[yr] = rec?.cutoffs?.[yr]?.[district] ?? null;
+  }
+  return out;
+}
+
+function getAllDistrictHistories(
+  uniCode: string
+): Record<string, Record<string, number | 'NQC' | null>> {
+  const rec = zScoreByUniCode.get(uniCode);
+  const out: Record<string, Record<string, number | 'NQC' | null>> = {};
+  for (const d of DISTRICTS) {
+    out[d] = {
+      '2022': rec?.cutoffs?.['2022']?.[d] ?? null,
+      '2023': rec?.cutoffs?.['2023']?.[d] ?? null,
+      '2024': rec?.cutoffs?.['2024']?.[d] ?? null,
+      '2025': rec?.cutoffs?.['2025']?.[d] ?? null,
+    };
+  }
+  return out;
+}
+
 export function getAllStaticDegrees(): StaticDegreeEntry[] {
   const map = new Map<string, StaticDegreeEntry>();
 
@@ -109,6 +139,8 @@ export function getAllStaticDegrees(): StaticDegreeEntry[] {
       physicalRequirement: c.physicalRequirement ?? null,
       minGradeSummary: c.minGradeSummary ?? null,
       cutoffs2025: get2025Cutoffs(c.uniCode),
+      colomboHistory: getDistrictHistory(c.uniCode, 'COLOMBO'),
+      historyByDistrict: getAllDistrictHistories(c.uniCode),
     });
   }
 

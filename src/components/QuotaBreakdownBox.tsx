@@ -6,12 +6,15 @@ import { District } from '@/types';
 import { calculateQuotaBreakdown } from '@/engine/quotaBreakdown';
 import { useLanguage } from '@/i18n/LanguageContext';
 import { trDistrict } from '@/i18n/sinhala';
+import TermTooltip from '@/components/TermTooltip';
 
 interface Props {
   proposedIntake: number | null | undefined;
   courseCode: string;
   category: string;
   district?: District;
+  /** Compact mode for narrow inline drawers like CourseResults */
+  compact?: boolean;
 }
 
 export default function QuotaBreakdownBox({
@@ -19,6 +22,7 @@ export default function QuotaBreakdownBox({
   courseCode,
   category,
   district,
+  compact = false,
 }: Props) {
   const { lang } = useLanguage();
   const isSi = lang === 'si';
@@ -34,21 +38,30 @@ export default function QuotaBreakdownBox({
   // 100% All-Island Merit (Standard Arts courses)
   if (quota.isAllIslandMeritOnly) {
     return (
-      <div className="rounded-xl border border-[#E5DDFD] bg-[#F8F6FF] p-3 text-[11px]">
-        <div className="flex items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-1.5 font-bold text-[#534AC9]">
-            <Award className="h-3.5 w-3.5" />
-            {isSi
-              ? '100% සමස්ත දිවයිනේ කුසලතා (All-Island Merit)'
-              : isTa
-              ? '100% அகில இலங்கை திறமை (All-Island Merit)'
-              : '100% All-Island Merit Selection'}
+      <div
+        className={`w-full rounded-2xl border border-[#E5DDFD] bg-white/85 ${
+          compact ? 'p-3 text-[11px]' : 'p-5 sm:p-6 text-xs'
+        }`}
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span className="inline-flex items-center gap-1.5 font-extrabold text-[#534AC9]">
+            <Award className="h-4 w-4" />
+            <span>
+              {isSi
+                ? '100% සමස්ත දිවයිනේ කුසලතා (All-Island Merit)'
+                : isTa
+                ? '100% அகில இலங்கை திறமை (All-Island Merit)'
+                : '100% All-Island Merit Selection — National Intake'}
+            </span>
           </span>
-          <span className="font-mono font-bold text-[#1A172B]">
-            {quota.intake} {isSi ? 'ආසන' : isTa ? 'ஆசனங்கள்' : 'seats'}
+          <span className="rounded-full bg-[#ECEAFE] px-3 py-1 font-mono text-xs font-extrabold text-[#1A172B]">
+            {quota.intake.toLocaleString()} {isSi ? 'ආසන' : isTa ? 'ஆசனங்கள்' : 'seats'}
           </span>
         </div>
-        <p className="mt-1 text-[#534D6B]">
+        <div className={`mt-3 w-full overflow-hidden rounded-full bg-[#ECEAFE] ${compact ? 'h-2' : 'h-3'}`}>
+          <div className="h-full w-full bg-[#6258DC]" />
+        </div>
+        <p className="mt-2.5 text-[#534D6B]">
           {isSi
             ? 'මෙම කලා පාඨමාලාව සඳහා දිස්ත්‍රික් කෝටාව අදාළ නොවේ — සියලුම සිසුන් සමස්ත දිවයිනේ Z-Score අනුව තරඟ කරයි.'
             : isTa
@@ -62,62 +75,149 @@ export default function QuotaBreakdownBox({
   const sd = quota.selectedDistrict;
 
   return (
-    <div className="rounded-xl border border-[#E5DDFD] bg-[#F8F6FF] p-3 text-[11px]">
-      {/* Title Row */}
+    <div
+      className={`w-full rounded-2xl border border-[#E5DDFD] bg-white/85 ${
+        compact ? 'p-3 text-[11px]' : 'p-5 sm:p-6 text-xs'
+      }`}
+    >
+      {/* Top Row: Title + Total Intake Badge */}
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="inline-flex items-center gap-1.5 font-bold text-[#534AC9]">
-          <PieChart className="h-3.5 w-3.5" />
-          {isSi
-            ? 'UGC 40 / 55 / 5 ආසන බෙදීම (ජාතික බඳවාගැනීම)'
-            : isTa
-            ? 'UGC 40 / 55 / 5 ஆசனப் பகிர்வு (தேசிய சேர்க்கை)'
-            : 'UGC 40 / 55 / 5 Seat Split (National Intake)'}
+        <span
+          className={`inline-flex items-center gap-1.5 font-extrabold text-[#1A172B] ${
+            compact ? 'text-[11px] text-[#534AC9]' : 'text-sm sm:text-base'
+          }`}
+        >
+          <PieChart className="h-4 w-4 text-[#584ED4]" />
+          <span>
+            {isSi
+              ? 'UGC 40 / 55 / 5 ආසන බෙදීම — ජාතික බඳවාගැනීම'
+              : isTa
+              ? 'UGC 40 / 55 / 5 ஆசனப் பகிர்வு — தேசிய சேர்க்கை'
+              : 'UGC 40 / 55 / 5 Seat Split — National Intake'}
+          </span>
+          <TermTooltip term="quota" />
         </span>
-        <span className="font-mono font-bold text-[#1A172B]">
-          {quota.intake} {isSi ? 'ආසන' : isTa ? 'ஆசனங்கள்' : 'seats'}
+
+        <span className="rounded-full bg-[#ECEAFE] px-3 py-1 font-mono text-xs font-extrabold text-[#1A172B]">
+          {quota.intake.toLocaleString()} {isSi ? 'ආසන' : isTa ? 'ஆசனங்கள்' : 'seats'}
         </span>
       </div>
 
-      {/* Visual 3-Part Proportional Bar */}
-      <div className="mt-2 flex h-2 w-full overflow-hidden rounded-full bg-white">
+      {/* Middle: Full-Width Segmented Progress Bar */}
+      <div
+        className={`mt-3 flex w-full overflow-hidden rounded-full bg-[#F1EEFA] ${
+          compact ? 'h-2' : 'h-3'
+        }`}
+      >
         <div className="bg-[#6258DC]" style={{ width: '40%' }} title="40% All-Island Merit" />
         <div className="bg-[#0E8A96]" style={{ width: '55%' }} title="55% District Quota" />
         <div className="bg-[#D98218]" style={{ width: '5%' }} title="5% EDD Quota" />
       </div>
 
-      {/* 3 Pool Numbers */}
-      <div className="mt-2 grid grid-cols-3 gap-1.5 text-center">
-        <div className="rounded-lg bg-white/90 px-1.5 py-1.5">
-          <div className="font-mono text-xs font-extrabold text-[#534AC9]">
-            {quota.meritSeats}
+      {/* Bottom: 3-Column Horizontal Metrics Strip */}
+      <div
+        className={`mt-3.5 grid gap-3 ${
+          compact ? 'grid-cols-3 gap-1.5 text-center' : 'grid-cols-1 sm:grid-cols-3'
+        }`}
+      >
+        <div
+          className={`rounded-xl border border-[#ECE8FA] bg-[#FAF8FF] ${
+            compact ? 'px-1.5 py-1.5' : 'flex items-center justify-between gap-3 px-4 py-3'
+          }`}
+        >
+          <div className={compact ? '' : 'min-w-0'}>
+            <div className="flex items-center gap-1.5 text-[11px] font-bold text-[#4B42B8]">
+              {!compact && <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#6258DC]" />}
+              <span>{isSi ? '40% කුසලතා' : isTa ? '40% திறமை' : '40% All-Island Merit'}</span>
+            </div>
+            {!compact && (
+              <p className="mt-0.5 text-[11px] text-[#6E6886]">
+                {isSi
+                  ? 'දිවයිනේ ඉහළම Z-Score අගයන් සඳහා'
+                  : isTa
+                  ? 'அகில இலங்கை உயர்ந்த Z-Score மாணவர்களுக்கு'
+                  : 'Top Z-Scores islandwide, regardless of district'}
+              </p>
+            )}
           </div>
-          <div className="text-[10px] font-semibold text-[#6E6886]">
-            {isSi ? '40% කුසලතා' : isTa ? '40% திறமை' : '40% Merit'}
+          <div
+            className={`font-mono font-extrabold text-[#534AC9] ${
+              compact ? 'text-xs' : 'shrink-0 text-base sm:text-lg'
+            }`}
+          >
+            {quota.meritSeats.toLocaleString()}
           </div>
         </div>
 
-        <div className="rounded-lg bg-white/90 px-1.5 py-1.5">
-          <div className="font-mono text-xs font-extrabold text-[#116470]">
-            {quota.districtPoolSeats}
+        <div
+          className={`rounded-xl border border-[#DDF3F5] bg-[#F4FCFD] ${
+            compact ? 'px-1.5 py-1.5' : 'flex items-center justify-between gap-3 px-4 py-3'
+          }`}
+        >
+          <div className={compact ? '' : 'min-w-0'}>
+            <div className="flex items-center gap-1.5 text-[11px] font-bold text-[#0E6D77]">
+              {!compact && <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#0E8A96]" />}
+              <span>{isSi ? '55% දිස්ත්‍රික් කෝටාව' : isTa ? '55% மாவட்ட ஒதுக்கீடு' : '55% District Quota'}</span>
+            </div>
+            {!compact && (
+              <p className="mt-0.5 text-[11px] text-[#6E6886]">
+                {isSi
+                  ? 'දිස්ත්‍රික් 25 අතර ජනගහන අනුපාතයට'
+                  : isTa
+                  ? '25 மாவட்டங்களின் மக்கள்தொகை விகிதப்படி'
+                  : 'Shared across all 25 districts by population'}
+              </p>
+            )}
           </div>
-          <div className="text-[10px] font-semibold text-[#6E6886]">
-            {isSi ? '55% දිස්ත්‍රික්' : isTa ? '55% மாவட்டம்' : '55% District'}
+          <div
+            className={`font-mono font-extrabold text-[#116470] ${
+              compact ? 'text-xs' : 'shrink-0 text-base sm:text-lg'
+            }`}
+          >
+            {quota.districtPoolSeats.toLocaleString()}
           </div>
         </div>
 
-        <div className="rounded-lg bg-white/90 px-1.5 py-1.5">
-          <div className="font-mono text-xs font-extrabold text-[#B4620A]">
-            {quota.eddPoolSeats}
+        <div
+          className={`rounded-xl border border-[#F8E2C4] bg-[#FFFBF2] ${
+            compact ? 'px-1.5 py-1.5' : 'flex items-center justify-between gap-3 px-4 py-3'
+          }`}
+        >
+          <div className={compact ? '' : 'min-w-0'}>
+            <div
+              className={`flex items-center gap-1 text-[11px] font-bold text-[#9A5508] ${
+                compact ? 'justify-center' : ''
+              }`}
+            >
+              {!compact && <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#D98218]" />}
+              <span>
+                {isSi ? '5% EDD (16)' : isTa ? '5% EDD (16)' : '5% EDD (16 Districts)'}
+              </span>
+              <TermTooltip term="edd" />
+            </div>
+            {!compact && (
+              <p className="mt-0.5 text-[11px] text-[#6E6886]">
+                {isSi
+                  ? 'අධ්‍යාපනිකව පසුගාමී දිස්ත්‍රික් 16 සඳහා අමතර ආසන'
+                  : isTa
+                  ? 'பின்தங்கிய 16 மாவட்டங்களுக்கான கூடுதல் ஆசனங்கள்'
+                  : 'Extra seats reserved for 16 disadvantaged districts'}
+              </p>
+            )}
           </div>
-          <div className="text-[10px] font-semibold text-[#6E6886]">
-            {isSi ? '5% දුෂ්කර (EDD)' : isTa ? '5% பின்தங்கிய' : '5% EDD (16)'}
+          <div
+            className={`font-mono font-extrabold text-[#B4620A] ${
+              compact ? 'text-xs' : 'shrink-0 text-base sm:text-lg'
+            }`}
+          >
+            {quota.eddPoolSeats.toLocaleString()}
           </div>
         </div>
       </div>
 
       {/* Personalized District Estimate */}
       {sd && (
-        <div className="mt-2 flex items-start gap-1.5 rounded-lg bg-white/95 px-2.5 py-2 text-[11px] leading-snug text-[#2D2842]">
+        <div className="mt-3 flex items-start gap-1.5 rounded-xl bg-[#F8F6FF] px-3 py-2 text-[11px] leading-snug text-[#2D2842]">
           <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#0E8A96]" />
           <div>
             <strong>{trDistrict(sd.district, lang)}</strong>{' '}

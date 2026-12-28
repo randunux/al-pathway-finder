@@ -10,6 +10,7 @@ import {
 import { StudentInput } from '@/engine/matcher';
 import { matchNcoeCourses, NcoeMedium } from '@/data/ncoeCourses';
 import { useLanguage } from '@/i18n/LanguageContext';
+import { getBalancedGridCols } from '@/lib/balancedGrid';
 
 interface Props {
   studentInput: StudentInput;
@@ -140,11 +141,18 @@ export default function NcoeMatcherCard({ studentInput }: Props) {
           </div>
 
           {/* Matched Courses Grid */}
-          <div className="mt-4 grid grid-cols-1 gap-2.5 md:grid-cols-2">
-            {filtered.map((course) => (
+          <div className={`mt-4 grid gap-2.5 ${getBalancedGridCols(filtered.length, 2)}`}>
+            {filtered.map((course, idx) => {
+              const isOddLast =
+                filtered.length > 1 &&
+                filtered.length % 2 === 1 &&
+                idx === filtered.length - 1;
+              return (
               <div
                 key={course.no}
-                className="rounded-2xl border border-[#DCEFE2] bg-white/90 p-3.5 shadow-2xs"
+                className={`rounded-2xl border border-[#DCEFE2] bg-white/90 p-3.5 shadow-2xs ${
+                  isOddLast ? 'sm:col-span-2' : ''
+                }`}
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="rounded-md bg-[#1A172B] px-2 py-0.5 font-mono text-[10px] font-bold text-white">
@@ -161,7 +169,8 @@ export default function NcoeMatcherCard({ studentInput }: Props) {
                   <strong>NCoEs:</strong> {course.colleges}
                 </div>
               </div>
-            ))}
+              );
+            })}
           </div>
 
           {/* Official Footer */}

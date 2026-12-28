@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { ExternalLink, GraduationCap, Lock } from 'lucide-react';
+import { ExternalLink, GraduationCap, Lock, ShieldCheck } from 'lucide-react';
 import { useLanguage } from '@/i18n/LanguageContext';
 
 interface Props {
@@ -18,8 +18,8 @@ export default function Footer({ withMobileDockOffset = false }: Props) {
 
   return (
     <footer
-      className={`mt-16 w-full border-t border-[#E5DDFD]/80 bg-white/45 backdrop-blur-md print:hidden ${
-        withMobileDockOffset ? 'pb-28 pt-10 xl:pb-10' : 'pb-10 pt-10'
+      className={`mt-10 w-full border-t border-[#E5DDFD]/80 bg-white/45 backdrop-blur-md print:hidden ${
+        withMobileDockOffset ? 'pb-28 pt-8 md:pb-10' : 'pb-24 pt-8 md:pb-8'
       }`}
     >
       <div className="mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-8">
@@ -48,15 +48,27 @@ export default function Footer({ withMobileDockOffset = false }: Props) {
                 : 'Free trilingual guide helping Sri Lankan GCE A/L students and parents match Z-Scores against 4 years of official UGC cutoffs (2022–2025) across 255 Uni-Codes and Section B pathways.'}
             </p>
 
-            <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#176B46]">
-              <Lock className="h-3.5 w-3.5 shrink-0" />
-              <span>
-                {isSi
-                  ? '100% පුද්ගලිකයි · ඔබේ ප්‍රතිඵල දත්ත කිසිදු සේවාදායකයක සුරකින්නේ නැත'
-                  : isTa
-                  ? '100% தனியுரிமை · உங்கள் முடிவுகள் எந்த சேவையகத்திலும் சேமிக்கப்படாது'
-                  : '100% Private · Your A/L results stay on your device & are never stored'}
-              </span>
+            <div className="space-y-1.5">
+              <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[#176B46]">
+                <Lock className="h-3.5 w-3.5 shrink-0" />
+                <span>
+                  {isSi
+                    ? '100% පුද්ගලිකයි · ඔබේ ප්‍රතිඵල දත්ත කිසිදු සේවාදායකයක සුරකින්නේ නැත'
+                    : isTa
+                    ? '100% தனியுரிமை · உங்கள் முடிவுகள் எந்த சேவையகத்திலும் சேமிக்கப்படாது'
+                    : '100% Private · Your A/L results stay on your device & are never stored'}
+                </span>
+              </div>
+              <div className="inline-flex items-center gap-1.5 rounded-full border border-[#DFD8FA] bg-white/80 px-2.5 py-1 text-[11px] font-semibold text-[#4B42B8]">
+                <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-[#584ED4]" />
+                <span>
+                  {isSi
+                    ? 'නිල UGC අත්පොත 2025/2026 සහ 2022–2025 කඩඉම් ලකුණු අනුව දත්ත තහවුරු කර ඇත'
+                    : isTa
+                    ? 'அதிகாரப்பூர்வ UGC கையேடு 2025/2026 & 2022–2025 வெட்டுப்புள்ளிகளின்படி சரிபார்க்கப்பட்டது'
+                    : 'Data verified against Official UGC Handbook 2025/2026 & 2022–2025 Cutoffs'}
+                </span>
+              </div>
             </div>
           </div>
 
@@ -68,6 +80,11 @@ export default function Footer({ withMobileDockOffset = false }: Props) {
             <ul className="space-y-2 text-xs font-medium text-[#534D6B]">
               <li>
                 <Link href="/" className="transition hover:text-[#584ED4]">
+                  {isSi ? 'මුල් පිටුව' : isTa ? 'முகப்பு' : 'Home'}
+                </Link>
+              </li>
+              <li>
+                <Link href="/finder" className="transition hover:text-[#584ED4]">
                   {isSi ? 'Z-Score ගැලපුම්කරු' : isTa ? 'Z-Score பொருத்தி' : 'Z-Score Pathway Finder'}
                 </Link>
               </li>

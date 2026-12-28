@@ -11,6 +11,7 @@ import {
 import { StudentInput } from '@/engine/matcher';
 import { analyzeMissedByOneGrade } from '@/engine/reScrutinyHint';
 import { useLanguage } from '@/i18n/LanguageContext';
+import { getBalancedGridCols } from '@/lib/balancedGrid';
 
 interface Props {
   studentInput: StudentInput;
@@ -149,11 +150,18 @@ export default function MissedByOneGradeCard({ studentInput }: Props) {
 
           {/* Missed Courses Grid */}
           {report.items.length > 0 && (
-            <div className="mt-3.5 grid grid-cols-1 gap-3 md:grid-cols-2">
-              {report.items.map((item) => (
+            <div className={`mt-3.5 grid gap-3 ${getBalancedGridCols(report.items.length, 2)}`}>
+              {report.items.map((item, idx) => {
+                const isOddLast =
+                  report.items.length > 1 &&
+                  report.items.length % 2 === 1 &&
+                  idx === report.items.length - 1;
+                return (
                 <div
                   key={item.id}
-                  className="rounded-2xl border border-[#F1E2C6] bg-white/95 p-3.5 shadow-2xs"
+                  className={`rounded-2xl border border-[#F1E2C6] bg-white/95 p-3.5 shadow-2xs ${
+                    isOddLast ? 'sm:col-span-2' : ''
+                  }`}
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span
@@ -194,7 +202,8 @@ export default function MissedByOneGradeCard({ studentInput }: Props) {
                     <div className="mt-0.5 text-[#7A6340]">{item.ruleQuote}</div>
                   </div>
                 </div>
-              ))}
+                );
+              })}
             </div>
           )}
 

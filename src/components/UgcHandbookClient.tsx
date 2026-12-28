@@ -4,8 +4,12 @@ import React from 'react';
 import Link from 'next/link';
 import { ArrowRight, BookOpen, Download, ExternalLink, FileText } from 'lucide-react';
 import { useLanguage } from '@/i18n/LanguageContext';
+import Navbar from '@/components/Navbar';
 import BlogTopBar from '@/components/BlogTopBar';
+import UgcChecklistCard from '@/components/UgcChecklistCard';
+import DynamicSeoFaq from '@/components/DynamicSeoFaq';
 import Footer from '@/components/Footer';
+import { getPageFaqs } from '@/lib/dynamicFaqs';
 
 export default function UgcHandbookClient() {
   const { lang } = useLanguage();
@@ -14,10 +18,11 @@ export default function UgcHandbookClient() {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <main className="mx-auto w-full max-w-[1600px] flex-1 px-4 pb-16 pt-8 sm:px-6 lg:px-8">
+      <Navbar />
+      <main className="mx-auto w-full max-w-[1600px] flex-1 px-4 pb-16 pt-4 sm:px-6 lg:px-8">
         <BlogTopBar
           backHref="/"
-          backLabel={isSi ? 'මුල් පිටුවට' : isTa ? 'முகப்புக்கு' : 'Z-Score Finder'}
+          backLabel={isSi ? 'මුල් පිටුවට' : isTa ? 'முகப்புக்கு' : 'Home'}
         />
 
         <header className="mt-10">
@@ -112,6 +117,11 @@ export default function UgcHandbookClient() {
           </a>
         </section>
 
+        {/* Interactive UGC Application Readiness Checklist */}
+        <div className="mt-10">
+          <UgcChecklistCard />
+        </div>
+
         {/* Quick Links into Your App */}
         <section className="mt-12 border-t border-[#E6E0F5] pt-8">
           <h2 className="text-lg font-extrabold text-[#1A172B]">
@@ -122,7 +132,7 @@ export default function UgcHandbookClient() {
               : 'Explore Faster Than the PDF'}
           </h2>
           <div className="mt-4 flex flex-wrap gap-3">
-            <Link href="/" className="btn-primary-pill inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-xs font-bold">
+            <Link href="/finder" className="btn-primary-pill inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-xs font-bold">
               <span>{isSi ? 'Z-Score ගලපා බලන්න' : isTa ? 'Z-Score பொருத்திப் பார்' : 'Run Z-Score Finder'}</span>
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
@@ -147,6 +157,8 @@ export default function UgcHandbookClient() {
           </div>
         </section>
       </main>
+
+      <DynamicSeoFaq {...getPageFaqs('ugc-handbook')} />
 
       <Footer />
     </div>

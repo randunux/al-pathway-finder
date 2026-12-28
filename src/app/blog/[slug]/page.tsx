@@ -20,6 +20,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!post) return {};
 
   const url = `https://zcore.randunu.com/blog/${post.slug}`;
+  const ogImage = post.image || '/og-image.png?v=2';
+  const ogAlt = post.imageAlt?.en ?? post.title.en;
+
   return {
     title: `${post.title.en} | A/L Pathway Finder`,
     description: post.excerpt.en,
@@ -31,6 +34,20 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       url,
       type: 'article',
       publishedTime: post.publishedAt,
+      images: [
+        {
+          url: ogImage,
+          width: 1200,
+          height: 675,
+          alt: ogAlt,
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: post.title.en,
+      description: post.excerpt.en,
+      images: [ogImage],
     },
   };
 }

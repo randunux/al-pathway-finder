@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useMemo, useState } from 'react';
+import Link from 'next/link';
 import {
   Building2,
   Search,
@@ -11,12 +12,23 @@ import {
   Plus,
   Check,
   ArrowUpRight,
+  ExternalLink,
   X,
   Sparkles,
   BookOpen,
 } from 'lucide-react';
+import BookmarkButton from '@/components/BookmarkButton';
 import ugcCoursesRaw from '@/data/ugcCourses.json';
 import { getUniversityLocation, CampusLocation } from '@/data/careerBriefs';
+import { getUniversityMeta } from '@/data/universitiesMeta';
+import { getDegreeVisual } from '@/data/degreeVisuals';
+import { getBalancedCardSpan } from '@/lib/balancedGrid';
+import { DegreeArtBackdrop } from '@/components/DegreeVisuals';
+import {
+  UniCampusBackdrop,
+  UniLinksRow,
+  UniLogoAvatar,
+} from '@/components/UniversityVisuals';
 import { MatchedUGCCourse } from '@/engine/matcher';
 import { useLanguage } from '@/i18n/LanguageContext';
 import { getLocalized } from '@/i18n/translations';
@@ -263,75 +275,64 @@ export default function UniversityDirectory({
   };
 
   // =========================================================================
-  // FOCUSED UNIVERSITY PROFILE VIEW
+  // FOCUSED UNIVERSITY PROFILE VIEW (Baked-In, Box-Free Editorial Header)
   // =========================================================================
   if (focusedProfile) {
+    const meta = getUniversityMeta(focusedProfile.name);
     return (
       <div className="space-y-6">
-        <section className="glass-panel rounded-[26px] p-5 sm:p-7">
-          <div className="flex flex-wrap items-start justify-between gap-3">
-            <div className="flex items-start gap-3">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#ECEAFE] text-[#584ED4]">
-                <Building2 className="h-6 w-6" />
-              </div>
-              <div>
-                <h2 className="text-lg font-bold text-[#1A172B] sm:text-xl">
-                  {trUniversity(focusedProfile.name, lang)}
-                </h2>
-                <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-[#6E6886]">
-                  <span className="inline-flex items-center gap-1 rounded-full bg-white/85 px-2.5 py-0.5 font-semibold text-[#3C3656]">
-                    <MapPin className="h-3.5 w-3.5 text-[#6258DC]" />
+        <header className="relative border-b border-[#E6E0F5] pb-6 pt-2">
+          <div className="flex items-center justify-between gap-6">
+            <div className="min-w-0 flex-1">
+              <div className="flex flex-wrap items-center gap-2 text-xs text-[#6E6886]">
+                <span className="inline-flex items-center gap-1 rounded-full bg-white/90 px-2.5 py-0.5 font-semibold text-[#3C3656] shadow-2xs">
+                  <MapPin className="h-3.5 w-3.5 text-[#6258DC]" />
+                  <span>
                     {isSi
                       ? `${SI_CITIES[focusedProfile.location.city] || focusedProfile.location.city} · ${SI_PROVINCES[focusedProfile.location.province] || focusedProfile.location.province}`
                       : isTa
                       ? `${TA_CITIES[focusedProfile.location.city] || focusedProfile.location.city} · ${TA_PROVINCES[focusedProfile.location.province] || focusedProfile.location.province}`
                       : `${focusedProfile.location.city} · ${focusedProfile.location.province} Province`}
                   </span>
-                  <span className="rounded-full bg-[#ECEAFE] px-2.5 py-0.5 font-bold text-[#534AC9]">
-                    {isSi
-                      ? `පාඨමාලා ${focusedProfile.courses.length}`
-                      : `${focusedProfile.courses.length} UGC Courses`}
-                  </span>
-                </div>
+                </span>
+                <span className="rounded-full bg-[#ECEAFE] px-2.5 py-0.5 font-bold text-[#534AC9]">
+                  {isSi
+                    ? `පාඨමාලා ${focusedProfile.courses.length}`
+                    : `${focusedProfile.courses.length} UGC Courses`}
+                </span>
+                <BookmarkButton type="university" id={meta.slug} />
               </div>
+
+              <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-[#1A172B] sm:text-3xl">
+                {trUniversity(focusedProfile.name, lang)}
+              </h2>
+
+              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#46405E]">
+                {trUniversityHighlight(focusedProfile.name, focusedProfile.highlight, lang)}
+              </p>
             </div>
 
-            <button
-              type="button"
-              onClick={handleCloseProfile}
-              className="btn-secondary-pill inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold"
-            >
-              <X className="h-3.5 w-3.5" />
-              {isSi
-                ? 'සියලුම විශ්වවිද්‍යාල'
-                : isTa
-                ? 'அனைத்து பல்கலைக்கழகங்கள்'
-                : 'All Universities'}
-            </button>
+            <UniLogoAvatar meta={meta} lang={lang} size="hero" />
           </div>
 
-          {/* Known For Highlight */}
-          <div className="mt-4 flex items-start gap-2 rounded-2xl bg-[#F4F1FC] p-3.5 text-xs leading-relaxed text-[#3C3656]">
-            <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-[#6258DC]" />
-            <p>{trUniversityHighlight(focusedProfile.name, focusedProfile.highlight, lang)}</p>
-          </div>
+          <UniLinksRow meta={meta} lang={lang} />
+        </header>
 
-          {/* Search courses within this university */}
-          <div className="relative mt-4">
-            <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#857FA0]" />
-            <input
-              type="text"
-              value={profileQuery}
-              onChange={(e) => setProfileQuery(e.target.value)}
-              placeholder={
-                isSi
-                  ? 'මෙම විශ්වවිද්‍යාලයේ පාඨමාලා සොයන්න...'
-                  : `Filter courses offered at ${focusedProfile.name}...`
-              }
-              className="input-soft min-h-[44px] w-full rounded-2xl py-2 pl-11 pr-4"
-            />
-          </div>
-        </section>
+        {/* Search courses within this university (directly below baked-in header) */}
+        <div className="relative">
+          <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#857FA0]" />
+          <input
+            type="text"
+            value={profileQuery}
+            onChange={(e) => setProfileQuery(e.target.value)}
+            placeholder={
+              isSi
+                ? 'මෙම විශ්වවිද්‍යාලයේ පාඨමාලා සොයන්න...'
+                : `Filter courses offered at ${focusedProfile.name}...`
+            }
+            className="input-soft min-h-[44px] w-full rounded-2xl py-2 pl-11 pr-4"
+          />
+        </div>
 
         {/* Courses Grouped by Category */}
         {groupedProfileCourses.length === 0 ? (
@@ -351,7 +352,7 @@ export default function UniversityDirectory({
                   </span>
                 </div>
 
-                <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2">
+                <div className="grid grid-cols-1 items-stretch gap-4 md:grid-cols-2 lg:grid-cols-3">
                   {courses.map((c) => {
                     const isCompared = compareCodes.includes(c.uniCode);
                     const compareDisabled = !isCompared && compareCodes.length >= 3;
@@ -360,34 +361,45 @@ export default function UniversityDirectory({
                     return (
                       <div
                         key={c.uniCode}
-                        className="glass-card flex flex-col justify-between rounded-[22px] p-4 sm:p-5"
+                        className="glass-card group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl p-4 sm:p-5"
                       >
-                        <div>
+                        <DegreeArtBackdrop
+                          visual={getDegreeVisual(String(c.courseCode), c.category)}
+                          lang={lang}
+                          variant="card"
+                        />
+
+                        <div className="relative z-10">
                           <div className="flex flex-wrap items-center justify-between gap-2">
                             <span className="rounded-lg bg-[#1A172B] px-2 py-0.5 font-mono text-[11px] font-bold text-white">
                               {c.uniCode}
                             </span>
                             <div className="flex flex-wrap items-center gap-1.5 text-[10px] font-semibold text-[#6E6886]">
-                              <span className="rounded-full bg-[#F4F1FC] px-2 py-0.5">
+                              <span className="rounded-full bg-[#F4F1FC]/95 px-2 py-0.5">
                                 {isSi
                                   ? SI_UI.yearsUnit(c.durationYears || 4)
                                   : `${c.durationYears || 4} yrs`}
                               </span>
                               {c.proposedIntake && (
-                                <span className="rounded-full bg-[#F4F1FC] px-2 py-0.5">
+                                <span className="rounded-full bg-[#F4F1FC]/95 px-2 py-0.5">
                                   {c.proposedIntake} {isSi ? SI_UI.seats : 'seats'}
                                 </span>
                               )}
                               {c.requiresAptitudeTest && (
-                                <span className="rounded-full bg-[#F3E8FF] px-2 py-0.5 text-[#6B21A8]">
+                                <span className="rounded-full bg-[#F3E8FF]/95 px-2 py-0.5 text-[#6B21A8]">
                                   {isSi ? 'අභියෝග්‍යතා' : 'Aptitude'}
                                 </span>
                               )}
                             </div>
                           </div>
 
-                          <h4 className="mt-2 text-sm font-bold text-[#1A172B] sm:text-base">
-                            {isSi || isTa ? trCourseName(c.name.en, lang) : getLocalized(c.name, lang)}
+                          <h4 className="mt-2 max-w-[78%] text-sm font-bold text-[#1A172B] sm:text-base">
+                            <Link
+                              href={`/degrees/${String(c.courseCode).padStart(3, '0')}`}
+                              className="transition hover:text-[#584ED4] hover:underline"
+                            >
+                              {isSi || isTa ? trCourseName(c.name.en, lang) : getLocalized(c.name, lang)}
+                            </Link>
                           </h4>
 
                           <div className="mt-1 text-[11px] text-[#6E6886]">
@@ -399,15 +411,14 @@ export default function UniversityDirectory({
                         </div>
 
                         {/* 3 Instant Cross-Link Actions */}
-                        <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-[#EFEBF9] pt-3">
-                          <button
-                            type="button"
-                            onClick={() => onOpenCareerBrief(String(c.courseCode))}
+                        <div className="relative z-10 mt-4 flex flex-wrap items-center gap-2 border-t border-[#EFEBF9] pt-3">
+                          <Link
+                            href={`/degrees/${String(c.courseCode).padStart(3, '0')}`}
                             className="inline-flex min-h-[34px] flex-1 items-center justify-center gap-1 rounded-full bg-[#F4F1FC] px-3 py-1 text-[11px] font-bold text-[#534AC9] transition hover:bg-[#ECEAFE]"
                           >
                             <Briefcase className="h-3.5 w-3.5" />
                             <span>{isSi ? 'උපාධි විස්තර' : 'Degree Brief'}</span>
-                          </button>
+                          </Link>
 
                           <button
                             type="button"
@@ -457,7 +468,7 @@ export default function UniversityDirectory({
   // =========================================================================
   return (
     <div className="space-y-6">
-      <section className="glass-panel rounded-[26px] p-5 sm:p-7">
+      <header className="border-b border-[#E6E0F5] pb-6 pt-2">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
             <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#ECEAFE] text-[#584ED4]">
@@ -534,7 +545,7 @@ export default function UniversityDirectory({
             );
           })}
         </div>
-      </section>
+      </header>
 
       {/* University Cards Grid */}
       {filteredUniversities.length === 0 ? (
@@ -542,75 +553,95 @@ export default function UniversityDirectory({
           No universities match &ldquo;{query}&rdquo;.
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-          {filteredUniversities.map((u) => (
-            <button
-              key={u.name}
-              type="button"
-              onClick={() => {
-                if (onSelectUniversity) {
-                  onSelectUniversity(u.name);
-                } else {
-                  setInternalFocusUni(u.name);
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
-                }
-              }}
-              className="glass-card group flex flex-col justify-between rounded-[24px] p-5 text-left transition hover:-translate-y-0.5 hover:shadow-md"
-            >
-              <div>
-                <div className="flex items-start justify-between gap-2">
-                  <span className="inline-flex items-center gap-1 rounded-full bg-[#F4F1FC] px-2.5 py-0.5 text-[10px] font-bold text-[#534AC9]">
-                    <MapPin className="h-3 w-3" />
+        <div className="grid grid-cols-1 items-stretch gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {filteredUniversities.map((u) => {
+            const meta = getUniversityMeta(u.name);
+            const handleSelectUni = () => {
+              if (onSelectUniversity) {
+                onSelectUniversity(u.name);
+              } else {
+                setInternalFocusUni(u.name);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }
+            };
+            return (
+              <div
+                key={u.name}
+                role="button"
+                tabIndex={0}
+                onClick={handleSelectUni}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    handleSelectUni();
+                  }
+                }}
+                className="glass-card group relative flex h-full w-full cursor-pointer flex-col justify-between overflow-hidden rounded-2xl p-5 text-left transition hover:-translate-y-0.5 hover:shadow-md"
+              >
+                <UniCampusBackdrop meta={meta} lang={lang} variant="card" />
+
+                <div className="relative z-10">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-[#F4F1FC]/95 px-2.5 py-0.5 text-[10px] font-bold text-[#534AC9]">
+                        <MapPin className="h-3 w-3" />
+                        {isSi
+                          ? SI_CITIES[u.location.city] || u.location.city
+                          : isTa
+                          ? TA_CITIES[u.location.city] || u.location.city
+                          : u.location.city}
+                      </span>
+                      <span className="inline-flex items-center gap-1 rounded-full bg-[#E1F7EC]/95 px-2.5 py-0.5 text-[10px] font-bold text-[#176B46]">
+                        <GraduationCap className="h-3 w-3" />
+                        {isSi ? `පාඨමාලා ${u.courses.length}` : `${u.courses.length} Degrees`}
+                      </span>
+                    </div>
+
+                    <div className="flex items-center gap-1.5">
+                      <BookmarkButton type="university" id={meta.slug} compact />
+                      <UniLogoAvatar meta={meta} lang={lang} size="card" />
+                    </div>
+                  </div>
+
+                  <h3 className="mt-2.5 pr-4 text-base font-bold text-[#1A172B] group-hover:text-[#584ED4]">
+                    {trUniversity(u.name, lang)}
+                  </h3>
+                  <p className="mt-1.5 max-w-[85%] text-xs leading-relaxed text-[#46405E]">
+                    {trUniversityHighlight(u.name, u.highlight, lang)}
+                  </p>
+
+                  {/* Category preview pills */}
+                  <div className="mt-3 flex flex-wrap gap-1">
+                    {u.categories.slice(0, 4).map((cat) => (
+                      <span
+                        key={cat}
+                        className="rounded-lg bg-white/90 px-2 py-0.5 text-[10px] font-semibold text-[#534D6B]"
+                      >
+                        {trCategory(cat, lang)}
+                      </span>
+                    ))}
+                    {u.categories.length > 4 && (
+                      <span className="rounded-lg bg-white/80 px-2 py-0.5 text-[10px] font-semibold text-[#7A7492]">
+                        +{u.categories.length - 4}
+                      </span>
+                    )}
+                  </div>
+                </div>
+
+                <div className="relative z-10 mt-4 flex items-center justify-between border-t border-[#EFEBF9] pt-3 text-xs font-bold text-[#584ED4]">
+                  <span className="inline-flex items-center gap-1.5">
+                    <BookOpen className="h-3.5 w-3.5" />
                     {isSi
-                      ? SI_CITIES[u.location.city] || u.location.city
+                      ? 'සියලුම උපාධි බලන්න'
                       : isTa
-                      ? TA_CITIES[u.location.city] || u.location.city
-                      : u.location.city}
+                      ? 'அனைத்து பட்டங்களையும் பார்க்க'
+                      : 'Explore Offered Degrees'}
                   </span>
-                  <span className="inline-flex items-center gap-1 rounded-full bg-[#E1F7EC] px-2.5 py-0.5 text-[10px] font-bold text-[#176B46]">
-                    <GraduationCap className="h-3 w-3" />
-                    {isSi ? `පාඨමාලා ${u.courses.length}` : `${u.courses.length} Degrees`}
-                  </span>
-                </div>
-
-                <h3 className="mt-2.5 text-base font-bold text-[#1A172B] group-hover:text-[#584ED4]">
-                  {trUniversity(u.name, lang)}
-                </h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-[#534D6B]">
-                  {trUniversityHighlight(u.name, u.highlight, lang)}
-                </p>
-
-                {/* Category preview pills */}
-                <div className="mt-3 flex flex-wrap gap-1">
-                  {u.categories.slice(0, 4).map((cat) => (
-                    <span
-                      key={cat}
-                      className="rounded-lg bg-white/85 px-2 py-0.5 text-[10px] font-semibold text-[#534D6B]"
-                    >
-                      {trCategory(cat, lang)}
-                    </span>
-                  ))}
-                  {u.categories.length > 4 && (
-                    <span className="rounded-lg bg-white/70 px-2 py-0.5 text-[10px] font-semibold text-[#7A7492]">
-                      +{u.categories.length - 4}
-                    </span>
-                  )}
+                  <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </div>
               </div>
-
-              <div className="mt-4 flex items-center justify-between border-t border-[#EFEBF9] pt-3 text-xs font-bold text-[#584ED4]">
-                <span className="inline-flex items-center gap-1.5">
-                  <BookOpen className="h-3.5 w-3.5" />
-                  {isSi
-                    ? 'සියලුම උපාධි බලන්න'
-                    : isTa
-                    ? 'அனைத்து பட்டங்களையும் பார்க்க'
-                    : 'Explore Offered Degrees'}
-                </span>
-                <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </div>
-            </button>
-          ))}
+            );
+          })}
         </div>
       )}
     </div>

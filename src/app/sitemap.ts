@@ -28,6 +28,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     { url: `${BASE_URL}/`, lastModified, changeFrequency: 'weekly', priority: 1.0 },
+    { url: `${BASE_URL}/finder`, lastModified, changeFrequency: 'weekly', priority: 0.95 },
     { url: `${BASE_URL}/how-to`, lastModified, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${BASE_URL}/degrees`, lastModified, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${BASE_URL}/universities`, lastModified, changeFrequency: 'monthly', priority: 0.9 },

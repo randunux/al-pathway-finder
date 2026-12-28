@@ -243,7 +243,7 @@ export const BLOG_POSTS: BlogPost[] = [
         si: 'ඔයාට ගැලපෙන නොමිලේ NCoE, DTET සහ රජයේ කෝස් බලන්න →',
         ta: 'உங்களுக்குப் பொருந்தும் இலவச NCoE, DTET & Section B வழிகளைப் பார்க்கவும் →',
       },
-      href: '/',
+      href: '/finder',
     },
     usefulLinks: [
       {
@@ -474,7 +474,7 @@ export const BLOG_POSTS: BlogPost[] = [
         si: 'ඔයාගේ UGC Uni-Code මනාප ලැයිස්තුව හදාගන්න →',
         ta: 'உங்கள் UGC Uni-Code பட்டியலை உருவாக்கவும் →',
       },
-      href: '/',
+      href: '/finder',
     },
     usefulLinks: [
       {
@@ -689,7 +689,7 @@ export const BLOG_POSTS: BlogPost[] = [
         si: 'ඔයාට 1 සාමාර්ථයකින් මිස් වුණ උපාධි මොනවද බලන්න →',
         ta: '1 சித்தியில் தவறிய பட்டங்களைப் பரிசோதிக்கவும் →',
       },
-      href: '/',
+      href: '/finder',
     },
     usefulLinks: [
       {
@@ -905,7 +905,7 @@ export const BLOG_POSTS: BlogPost[] = [
         si: 'ඔයාට ආරක්ෂිත 2nd-Shy සහ UGC විකල්ප බලන්න →',
         ta: 'உங்கள் பாதுகாப்பான 2nd-Shy & UGC வாய்ப்புகளைப் பார்க்கவும் →',
       },
-      href: '/',
+      href: '/finder',
     },
     usefulLinks: [
       {
@@ -1117,7 +1117,7 @@ export const BLOG_POSTS: BlogPost[] = [
         si: 'ඔයාගේ දිස්ත්‍රික්කයේ 40/55/5 ආසන බෙදෙන හැටි බලන්න →',
         ta: 'உங்கள் மாவட்டத்தின் 40/55/5 ஆசனப் பகிர்வைப் பார்க்கவும் →',
       },
-      href: '/',
+      href: '/finder',
     },
     usefulLinks: [
       {
@@ -1328,7 +1328,7 @@ export const BLOG_POSTS: BlogPost[] = [
         si: 'ඔබේ නිවැරදි A/L විෂය සංයෝජනයට ගැලපෙන උපාධි බලන්න →',
         ta: 'உங்கள் A/L பாடச் சேர்க்கைக்குப் பொருந்தும் பட்டங்களைப் பார்க்கவும் →',
       },
-      href: '/',
+      href: '/finder',
     },
   },
   {
@@ -1521,7 +1521,7 @@ export const BLOG_POSTS: BlogPost[] = [
         si: 'ඔබේ O/L ප්‍රතිඵල අනුව UGC උපාධි පරීක්ෂා කරන්න →',
         ta: 'உங்கள் O/L சித்திகளுடன் UGC பட்டங்களைப் பார்க்கவும் →',
       },
-      href: '/',
+      href: '/finder',
     },
   },
   {
@@ -1714,7 +1714,7 @@ export const BLOG_POSTS: BlogPost[] = [
         si: 'ඔබේ Z-Score සහ UGC සුදුසුකම් පරීක්ෂා කරන්න →',
         ta: 'உங்கள் Z-Score & UGC தகுதியைச் சரிபார்க்கவும் →',
       },
-      href: '/',
+      href: '/finder',
     },
   },
   {
@@ -2100,7 +2100,7 @@ export const BLOG_POSTS: BlogPost[] = [
         si: 'ඔබේ සුදුසුකම් සහ ක්‍රීඩා කෝටා විකල්ප පරීක්ෂා කරන්න →',
         ta: 'உங்கள் தகுதி & விளையாட்டு ஒதுக்கீட்டு வாய்ப்புகளைப் பார்க்கவும் →',
       },
-      href: '/',
+      href: '/finder',
     },
   },
 ];

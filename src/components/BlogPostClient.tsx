@@ -2,11 +2,16 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, Check, ExternalLink, Share2 } from 'lucide-react';
+import { ArrowRight, ExternalLink, Share2 } from 'lucide-react';
 import { BLOG_POSTS, BlogPost } from '@/data/blogPosts';
 import { getAutoUsefulLinks } from '@/lib/autoUsefulLinks';
+import { getBalancedGridCols } from '@/lib/balancedGrid';
 import { useLanguage } from '@/i18n/LanguageContext';
+import Navbar from '@/components/Navbar';
 import BlogTopBar from '@/components/BlogTopBar';
+import ReadingProgressBar from '@/components/ReadingProgressBar';
+import BookmarkButton from '@/components/BookmarkButton';
+import SriLankaDistrictMap from '@/components/SriLankaDistrictMap';
 import Footer from '@/components/Footer';
 
 interface Props {
@@ -17,49 +22,40 @@ export default function BlogPostClient({ post }: Props) {
   const { lang } = useLanguage();
   const isSi = lang === 'si';
   const isTa = lang === 'ta';
-  const [copied, setCopied] = useState(false);
   const [imgFailed, setImgFailed] = useState(false);
 
   const related = BLOG_POSTS.filter((p) => p.slug !== post.slug).slice(0, 3);
   const usefulLinks = getAutoUsefulLinks(post);
 
-  const handleShare = async () => {
-    const url = `https://zcore.randunu.com/blog/${post.slug}`;
-    if (typeof navigator !== 'undefined' && navigator.share) {
-      try {
-        await navigator.share({ title: post.title[lang], url });
-        return;
-      } catch {
-        // Fallback to clipboard
-      }
-    }
-    if (typeof navigator !== 'undefined' && navigator.clipboard) {
-      await navigator.clipboard.writeText(url);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    }
-  };
-
   return (
     <div className="min-h-screen flex flex-col">
-      <main className="mx-auto w-full max-w-4xl flex-1 px-5 pb-20 pt-8 sm:px-8">
-        {/* Top Bar with Share, Language Switcher & Check Your Results */}
+      <ReadingProgressBar />
+      <Navbar />
+      <main className="mx-auto w-full max-w-4xl flex-1 px-5 pb-20 pt-4 sm:px-8">
+        {/* Top Bar with Save, WhatsApp, Language Switcher & Check Your Results */}
         <BlogTopBar
           backHref="/blog"
           backLabel={isSi ? 'සියලු ලිපි' : isTa ? 'அனைத்து கட்டுரைகள்' : 'All Articles'}
           rightSlot={
-            <button
-              type="button"
-              onClick={handleShare}
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#E2DCF2] bg-white/85 px-3 py-1.5 text-xs font-bold text-[#534D6B] transition hover:text-[#584ED4]"
-            >
-              {copied ? (
-                <Check className="h-3.5 w-3.5 text-[#179B63]" />
-              ) : (
+            <>
+              <BookmarkButton
+                type="post"
+                id={post.slug}
+                label={isSi ? 'සුරකින්න' : isTa ? 'சேமி' : 'Save'}
+                savedLabel={isSi ? 'සුරැකුණා' : isTa ? 'சேமிக்கப்பட்டது' : 'Saved'}
+              />
+              <a
+                href={`https://wa.me/?text=${encodeURIComponent(
+                  `${post.title[lang]} https://zcore.randunu.com/blog/${post.slug}`
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#1FAF5B] px-3 py-1.5 text-xs font-bold text-white shadow-2xs transition hover:bg-[#19964D]"
+              >
                 <Share2 className="h-3.5 w-3.5" />
-              )}
-              <span>{copied ? 'Copied!' : isSi ? 'බෙදාගන්න' : isTa ? 'பகிர்' : 'Share'}</span>
-            </button>
+                <span>WhatsApp</span>
+              </a>
+            </>
           }
         />
 
@@ -126,6 +122,13 @@ export default function BlogPostClient({ post }: Props) {
                 )}
               </section>
             ))}
+
+            {/* Interactive 25-District Quota Map on the 40/55/5 Quota Article */}
+            {post.slug === 'ugc-40-55-5-quota-explained' && (
+              <div className="pt-2">
+                <SriLankaDistrictMap />
+              </div>
+            )}
 
             {/* Clean Divider + FAQ */}
             {post.faq.length > 0 && (
@@ -227,7 +230,7 @@ export default function BlogPostClient({ post }: Props) {
               </Link>
             </div>
 
-            <div className="mt-5 grid grid-cols-1 gap-6 sm:grid-cols-3">
+            <div className={`mt-5 grid gap-6 ${getBalancedGridCols(related.length, 3)}`}>
               {related.map((r) => (
                 <Link key={r.slug} href={`/blog/${r.slug}`} className="group block">
                   <div className="aspect-[16/10] w-full overflow-hidden rounded-xl bg-gradient-to-br from-[#ECEAFE] via-[#F4EEFF] to-[#E5F6F8]">

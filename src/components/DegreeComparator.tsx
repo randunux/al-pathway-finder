@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useMemo, useState } from 'react';
+import Link from 'next/link';
 import {
   Scale,
   X,
@@ -31,6 +32,9 @@ import {
 import { CutoffTrend, MatchedUGCCourse, StudentInput } from '@/engine/matcher';
 import { District } from '@/types';
 import { useLanguage } from '@/i18n/LanguageContext';
+import { getDegreeVisual } from '@/data/degreeVisuals';
+import { DegreeArtBackdrop } from '@/components/DegreeVisuals';
+import { getUniShortName } from '@/lib/universityShortNames';
 import {
   SI_CITIES,
   SI_DEMAND,
@@ -400,6 +404,7 @@ export default function DegreeComparator({
   const { lang, t } = useLanguage();
   const isSi = lang === 'si';
   const isTa = lang === 'ta';
+  const [selectedRowKey, setSelectedRowKey] = useState<string | null>(null);
   const trStream = (s: NormalizedStream) =>
     isSi ? SI_STREAMS[s] || STREAM_LABELS[s] : isTa ? TA_STREAMS[s] || STREAM_LABELS[s] : STREAM_LABELS[s];
 
@@ -844,16 +849,13 @@ export default function DegreeComparator({
   const renderRealityCell = (item: EnrichedCompareItem) => (
     <div className="space-y-2 text-[11px] leading-relaxed text-[#534D6B]">
       <p>{item.brief.realityCheck}</p>
-      {onOpenCareerBrief && (
-        <button
-          type="button"
-          onClick={() => onOpenCareerBrief(item.brief.id)}
-          className="inline-flex items-center gap-1 font-bold text-[#584ED4] hover:underline"
-        >
-          <Briefcase className="h-3 w-3" />
-          {isSi ? SI_UI.fullCareerBrief : 'Full Career Brief →'}
-        </button>
-      )}
+      <Link
+        href={`/degrees/${String(item.course.courseCode).padStart(3, '0')}`}
+        className="inline-flex items-center gap-1 font-bold text-[#584ED4] hover:underline"
+      >
+        <Briefcase className="h-3 w-3" />
+        {isSi ? SI_UI.fullCareerBrief : 'Full Degree Guide & 25-District Map →'}
+      </Link>
     </div>
   );
 
@@ -909,8 +911,8 @@ export default function DegreeComparator({
 
   return (
     <div className="space-y-6">
-      {/* Header & Course Picker Panel */}
-      <section className="glass-panel rounded-[26px] p-5 sm:p-7">
+      {/* Header & Course Picker */}
+      <header className="border-b border-[#E6E0F5] pb-6 pt-2">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
             <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#ECEAFE] text-[#584ED4]">
@@ -1047,30 +1049,34 @@ export default function DegreeComparator({
         {/* Active Selected Chips */}
         {items.length > 0 && (
           <div className="mt-4 flex flex-wrap gap-2">
-            {items.map((item, idx) => (
-              <div
-                key={item.course.uniCode}
-                className="inline-flex items-center gap-2 rounded-full border border-white/90 bg-white/85 py-1.5 pl-3 pr-2 text-xs shadow-sm"
-              >
-                <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${SLOT_ACCENTS[idx].pill}`}>
-                  {item.course.uniCode}
-                </span>
-                <span className="max-w-[180px] truncate font-semibold text-[#1A172B]">
-                  {trCourseName(item.course.name.en, lang)}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => onRemoveCompare(item.course.uniCode)}
-                  aria-label={`Remove ${item.course.uniCode}`}
-                  className="flex h-5 w-5 items-center justify-center rounded-full bg-[#FFE6EC] text-[#C82850] transition hover:bg-[#FFD4DF]"
+            {items.map((item, idx) => {
+              const shortName = getUniShortName(item.course.university.en);
+              return (
+                <div
+                  key={item.course.uniCode}
+                  title={`${item.course.university.en} (${item.course.uniCode})`}
+                  className="inline-flex items-center gap-2 rounded-full border border-white/90 bg-white/85 py-1.5 pl-3 pr-2 text-xs shadow-sm"
                 >
-                  <X className="h-3 w-3" />
-                </button>
-              </div>
-            ))}
+                  <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${SLOT_ACCENTS[idx].pill}`}>
+                    {shortName} · <span className="font-mono opacity-85">{item.course.uniCode}</span>
+                  </span>
+                  <span className="max-w-[180px] truncate font-semibold text-[#1A172B]">
+                    {trCourseName(item.course.name.en, lang)}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => onRemoveCompare(item.course.uniCode)}
+                    aria-label={`Remove ${item.course.uniCode}`}
+                    className="flex h-5 w-5 items-center justify-center rounded-full bg-[#FFE6EC] text-[#C82850] transition hover:bg-[#FFD4DF]"
+                  >
+                    <X className="h-3 w-3" />
+                  </button>
+                </div>
+              );
+            })}
           </div>
         )}
-      </section>
+      </header>
 
       {/* Empty State */}
       {items.length === 0 ? (
@@ -1101,13 +1107,23 @@ export default function DegreeComparator({
                     {items.map((item, idx) => {
                       const isAdded = selectedUniCodes.includes(item.course.uniCode);
                       return (
-                        <th key={item.course.uniCode} className="p-5">
+                        <th key={item.course.uniCode} className="group relative overflow-hidden p-5">
+                          <DegreeArtBackdrop
+                            visual={getDegreeVisual(item.course.courseCode, item.course.category)}
+                            lang={lang}
+                            variant="card"
+                          />
+                          <div className="relative z-10">
                           <div className="flex items-center justify-between gap-2">
-                            <span
-                              className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold ${SLOT_ACCENTS[idx].pill}`}
+                            <div
+                              title={`${item.course.university.en} (${item.course.uniCode})`}
+                              className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[10px] font-bold ${SLOT_ACCENTS[idx].pill}`}
                             >
-                              {SLOT_ACCENTS[idx].label} · {item.course.uniCode}
-                            </span>
+                              <span>{getUniShortName(item.course.university.en)}</span>
+                              <span className="font-mono text-[10px] opacity-80">
+                                {item.course.uniCode}
+                              </span>
+                            </div>
                             <button
                               type="button"
                               onClick={() => onRemoveCompare(item.course.uniCode)}
@@ -1151,24 +1167,44 @@ export default function DegreeComparator({
                             )}
                             {isAdded ? t.addedToTable : t.addToTable}
                           </button>
+                          </div>
                         </th>
                       );
                     })}
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#EFEBF9]">
-                  {comparisonRows.map((row) => (
-                    <tr key={row.id} className="align-top transition hover:bg-white/50">
-                      <td className="bg-white/40 p-5 text-xs font-bold text-[#46405E]">
-                        {row.title}
-                      </td>
-                      {items.map((item) => (
-                        <td key={item.course.uniCode} className="p-5">
-                          {row.render(item)}
+                  {comparisonRows.map((row) => {
+                    const isSelected = selectedRowKey === row.id;
+                    return (
+                      <tr
+                        key={row.id}
+                        onClick={() =>
+                          setSelectedRowKey((prev) => (prev === row.id ? null : row.id))
+                        }
+                        className={`group/row cursor-pointer align-top transition-colors ${
+                          isSelected
+                            ? 'bg-[#584ED4]/[0.14]'
+                            : 'even:bg-[#F8F7FF]/70 hover:bg-[#584ED4]/[0.09]'
+                        }`}
+                      >
+                        <td
+                          className={`border-l-2 p-5 text-xs font-bold transition-colors ${
+                            isSelected
+                              ? 'border-l-[#584ED4] bg-[#E3E0FD]/80 text-[#1E193B]'
+                              : 'border-l-transparent bg-white/40 text-[#46405E] group-hover/row:border-l-[#584ED4]/50 group-hover/row:bg-[#ECEAFE]/60'
+                          }`}
+                        >
+                          {row.title}
                         </td>
-                      ))}
-                    </tr>
-                  ))}
+                        {items.map((item) => (
+                          <td key={item.course.uniCode} className="p-5">
+                            {row.render(item)}
+                          </td>
+                        ))}
+                      </tr>
+                    );
+                  })}
                 </tbody>
               </table>
             </div>
