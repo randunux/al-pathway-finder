@@ -5,6 +5,9 @@ import { chromium } from 'playwright';
 const OUT_DIR = path.resolve('public/og');
 fs.mkdirSync(OUT_DIR, { recursive: true });
 
+const BRAIN_DIR =
+  '/Users/randunux/.gemini/antigravity/brain/8d6e9e7a-04aa-47c7-996b-eaf92f31085c';
+
 const CARDS = [
   {
     file: 'home.png',
@@ -14,6 +17,8 @@ const CARDS = [
     route: 'zcore.randunu.com',
     accent: '#584ED4',
     accentSoft: 'rgba(88, 78, 212, 0.14)',
+    backdrop: `${BRAIN_DIR}/al_pathway_og_backdrop_1798532845244.jpg`,
+    backdropOpacity: 0.92,
   },
   {
     file: 'finder.png',
@@ -23,6 +28,8 @@ const CARDS = [
     route: 'zcore.randunu.com/finder',
     accent: '#584ED4',
     accentSoft: 'rgba(88, 78, 212, 0.14)',
+    backdrop: `${BRAIN_DIR}/og_zscore_backdrop_1798532837990.jpg`,
+    backdropOpacity: 0.92,
   },
   {
     file: 'degrees.png',
@@ -32,6 +39,8 @@ const CARDS = [
     route: 'zcore.randunu.com/degrees',
     accent: '#0E8A96',
     accentSoft: 'rgba(14, 138, 150, 0.14)',
+    backdrop: `${BRAIN_DIR}/og_ugc_degrees_backdrop_1798532840943.jpg`,
+    backdropOpacity: 0.92,
   },
   {
     file: 'universities.png',
@@ -41,6 +50,8 @@ const CARDS = [
     route: 'zcore.randunu.com/universities',
     accent: '#179B63',
     accentSoft: 'rgba(23, 155, 99, 0.14)',
+    backdrop: `${BRAIN_DIR}/sl_universities_og_backdrop_1798532839055.jpg`,
+    backdropOpacity: 0.92,
   },
   {
     file: 'blog.png',
@@ -50,6 +61,8 @@ const CARDS = [
     route: 'zcore.randunu.com/blog',
     accent: '#6258DC',
     accentSoft: 'rgba(98, 88, 220, 0.14)',
+    backdrop: path.resolve('public/blog/3-s-passes.jpg'),
+    backdropOpacity: 0.42,
   },
   {
     file: 'how-to.png',
@@ -59,6 +72,8 @@ const CARDS = [
     route: 'zcore.randunu.com/how-to',
     accent: '#E69A28',
     accentSoft: 'rgba(230, 154, 40, 0.16)',
+    backdrop: path.resolve('public/blog/uni-code-order.jpg'),
+    backdropOpacity: 0.42,
   },
   {
     file: 'handbook.png',
@@ -68,10 +83,21 @@ const CARDS = [
     route: 'zcore.randunu.com/ugc-handbook',
     accent: '#4F46E5',
     accentSoft: 'rgba(79, 70, 229, 0.14)',
+    backdrop: path.resolve('public/blog/ugc-checklist.jpg'),
+    backdropOpacity: 0.42,
   },
 ];
 
+function toDataUri(filePath) {
+  if (!filePath || !fs.existsSync(filePath)) return '';
+  const ext = path.extname(filePath).toLowerCase();
+  const mime = ext === '.png' ? 'image/png' : 'image/jpeg';
+  const buf = fs.readFileSync(filePath);
+  return `data:${mime};base64,${buf.toString('base64')}`;
+}
+
 function renderCardHtml(card) {
+  const bgUri = toDataUri(card.backdrop);
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -88,7 +114,6 @@ function renderCardHtml(card) {
     position: relative;
   }
 
-  /* Soft brand aurora mesh */
   .aurora {
     position: absolute;
     inset: 0;
@@ -96,27 +121,29 @@ function renderCardHtml(card) {
       radial-gradient(circle at 18% 20%, rgba(98, 88, 220, 0.22) 0%, transparent 48%),
       radial-gradient(circle at 84% 22%, rgba(167, 139, 250, 0.24) 0%, transparent 46%),
       radial-gradient(circle at 78% 82%, rgba(45, 212, 191, 0.18) 0%, transparent 45%),
-      radial-gradient(circle at 22% 84%, rgba(240, 171, 252, 0.18) 0%, transparent 44%),
       linear-gradient(135deg, #F8F6FF 0%, #EFEBFF 52%, #F4F8FF 100%);
   }
 
-  /* Subtle architectural dot grid */
-  .dots {
+  .backdrop-img {
     position: absolute;
     inset: 0;
-    background-image: radial-gradient(rgba(88, 78, 212, 0.16) 1.25px, transparent 1.25px);
-    background-size: 28px 28px;
-    opacity: 0.55;
+    width: 1200px;
+    height: 630px;
+    object-fit: cover;
+    opacity: ${card.backdropOpacity ?? 0.9};
   }
 
-  /* Soft outer framing border */
-  .frame {
+  /* Soft radial lavender-white veil in the center safe zone so typography pops with maximum contrast */
+  .center-veil {
     position: absolute;
-    inset: 22px;
-    border-radius: 30px;
-    border: 1.5px solid rgba(98, 88, 220, 0.16);
-    background: rgba(255, 255, 255, 0.42);
-    backdrop-filter: blur(8px);
+    inset: 0;
+    background: radial-gradient(
+      ellipse 52% 66% at 50% 50%,
+      rgba(248, 246, 255, 0.94) 0%,
+      rgba(248, 246, 255, 0.86) 54%,
+      rgba(248, 246, 255, 0.28) 82%,
+      rgba(248, 246, 255, 0) 100%
+    );
   }
 
   /* STRICT 900x480 CENTER SAFE ZONE so square/WhatsApp crops never clip text */
@@ -138,30 +165,34 @@ function renderCardHtml(card) {
     display: inline-flex;
     align-items: center;
     gap: 14px;
+    padding: 8px 20px 8px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.88);
+    border: 1.5px solid rgba(98, 88, 220, 0.16);
+    box-shadow: 0 8px 22px rgba(26, 23, 43, 0.06);
   }
 
   .z-logo {
-    width: 54px;
-    height: 54px;
-    border-radius: 16px;
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
     background: linear-gradient(135deg, #6A5FF0 0%, #4E44C8 100%);
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 10px 24px rgba(88, 78, 212, 0.30);
-    border: 2px solid rgba(255, 255, 255, 0.85);
+    box-shadow: 0 6px 16px rgba(88, 78, 212, 0.28);
   }
 
   .z-letter {
     color: #FFFFFF;
-    font-size: 31px;
+    font-size: 27px;
     font-weight: 900;
     letter-spacing: -0.04em;
     line-height: 1;
   }
 
   .brand-name {
-    font-size: 22px;
+    font-size: 21px;
     font-weight: 800;
     color: #251F47;
     letter-spacing: -0.02em;
@@ -171,8 +202,8 @@ function renderCardHtml(card) {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 18px;
-    max-width: 820px;
+    gap: 16px;
+    max-width: 780px;
   }
 
   .eyebrow {
@@ -183,26 +214,26 @@ function renderCardHtml(card) {
     background: ${card.accentSoft};
     border: 1.5px solid ${card.accent}33;
     color: ${card.accent};
-    font-size: 14px;
+    font-size: 13.5px;
     font-weight: 800;
     letter-spacing: 0.08em;
     text-transform: uppercase;
   }
 
   h1 {
-    font-size: 54px;
+    font-size: 52px;
     font-weight: 900;
-    line-height: 1.1;
+    line-height: 1.08;
     letter-spacing: -0.03em;
     color: #1A172B;
   }
 
   .subtitle {
-    font-size: 24px;
+    font-size: 23px;
     font-weight: 600;
-    line-height: 1.38;
-    color: #463F66;
-    max-width: 760px;
+    line-height: 1.36;
+    color: #3E375D;
+    max-width: 720px;
   }
 
   .footer-pill {
@@ -213,7 +244,7 @@ function renderCardHtml(card) {
     border-radius: 999px;
     background: #FFFFFF;
     border: 1.5px solid rgba(88, 78, 212, 0.22);
-    box-shadow: 0 8px 22px rgba(26, 23, 43, 0.07);
+    box-shadow: 0 8px 22px rgba(26, 23, 43, 0.08);
     font-size: 18px;
     font-weight: 800;
     color: #584ED4;
@@ -230,8 +261,8 @@ function renderCardHtml(card) {
 </head>
 <body>
   <div class="aurora"></div>
-  <div class="dots"></div>
-  <div class="frame"></div>
+  ${bgUri ? `<img class="backdrop-img" src="${bgUri}" alt="" />` : ''}
+  <div class="center-veil"></div>
   <div class="safe-zone">
     <div class="brand-row">
       <div class="z-logo"><span class="z-letter">Z</span></div>
